@@ -66,7 +66,7 @@ structure Unknown where
 deriving BEq, Hashable, Ord, DecidableEq, Inhabited, TypeName
 
 instance : Subsingleton Unknown where
-  allEq := by intros; rfl
+  allEq := by intro a b; cases a; cases b; rfl
 
 private def fromBinaryElab (vals : DocstringValues) (label : String) : Deserializer (Dynamic ⊕ Nat) := do
   match (← Deserializer.byte) with
