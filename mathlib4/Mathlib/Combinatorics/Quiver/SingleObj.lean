@@ -73,6 +73,11 @@ arrows types.
 def toPrefunctor : (α → β) ≃ SingleObj α ⥤q SingleObj β where
   toFun f := ⟨id, f⟩
   invFun f a := f.map (toHom a)
+  right_inv f := by
+    obtain ⟨obj, map⟩ := f
+    have : id = obj := funext fun _ => Subsingleton.elim _ _
+    subst this
+    rfl
 
 theorem toPrefunctor_id : toPrefunctor id = 𝟭q (SingleObj α) :=
   rfl

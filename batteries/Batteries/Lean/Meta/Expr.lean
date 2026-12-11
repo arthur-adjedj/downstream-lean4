@@ -15,5 +15,10 @@ instance : Ord Literal where
   compare
     | natVal n₁, natVal n₂ => compare n₁ n₂
     | strVal s₁, strVal s₂ => compare s₁ s₂
+    | byteArrayVal b₁, byteArrayVal b₂ => compare b₁ b₂
     | natVal _, strVal _ => .lt
+    | natVal _, byteArrayVal _ => .lt
+    | strVal _, byteArrayVal _ => .lt
     | strVal _, natVal _ => .gt
+    | byteArrayVal _, natVal _ => .gt
+    | byteArrayVal _, strVal _ => .gt

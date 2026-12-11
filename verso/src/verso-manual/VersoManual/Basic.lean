@@ -188,8 +188,10 @@ instance : FromJson Numbering where
     | v@(.str s) =>
       if h : s.length = 1 then
         return .letter <| s.startPos.get <| by
-          have : "".length = 0 := by rfl
-          grind => instantiate only [String.startPos_eq_endPos_iff]
+          rw [ne_eq, String.startPos_eq_endPos_iff]
+          intro heq
+          subst heq
+          simp at h
       else throw s!"Expected one-character string for {v.compress}"
     | other => throw s!"Expected number or string, got {other.compress}"
 

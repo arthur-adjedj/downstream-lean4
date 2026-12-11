@@ -109,6 +109,7 @@ def emitArg : Arg -> EmitM Unit
 def emitLit : LitVal -> EmitM Unit
   | .num value => emitU8 PackageIRTags.litNum *> emitString (toString value)
   | .str value => emitU8 PackageIRTags.litString *> emitString value
+  | .byteArray _ => throw "unsupported IR literal: byte array literals are not encoded by the demo package yet"
 
 def emitCtorInfo (info : CtorInfo) : EmitM Unit := do
   emitName info.name
