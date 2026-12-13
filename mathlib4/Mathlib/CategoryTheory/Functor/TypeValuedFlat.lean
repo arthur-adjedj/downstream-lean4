@@ -93,10 +93,14 @@ def fromOverFunctorElementsEquivalence :
   inverse.obj u :=
     Functor.elementsMk _ (Over.mk u.hom.hom) ⟨u.left.val, u.hom.map_val⟩
   inverse.map f := homMk (Over.homMk f.left.hom (congr_arg Hom.hom (Over.w f)))
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun u ↦ isoMk (Over.isoMk (Iso.refl _) (by simp))
+    (Subtype.ext (by simp)))
+    (by intros; ext; simp)
+  counitIso := NatIso.ofComponents
+    (fun u ↦ Over.isoMk (isoMk (Iso.refl _) (by simp)) (by ext; simp))
+    (by intros; ext; simp)
   -- `cat_disch` can fill in this proof, but is unfortunately quite slow.
-  functor_unitIso_comp X := by simp_all; rfl
+  functor_unitIso_comp X := by ext; simp
 
 instance [IsCofiltered F.Elements] : IsCofiltered (fromOverFunctor F x).Elements :=
   .of_equivalence (fromOverFunctorElementsEquivalence F x).symm

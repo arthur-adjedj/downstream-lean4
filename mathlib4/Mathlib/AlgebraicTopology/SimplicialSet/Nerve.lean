@@ -37,7 +37,10 @@ def nerve (C : Type u) [Category.{v} C] : SSet.{max u v} where
   obj Δ := ComposableArrows C (Δ.unop.len)
   map f := ↾fun x ↦ x.whiskerLeft (SimplexCategory.toCat.map f.unop).toFunctor
   -- `aesop` can prove these but is slow, help it out:
-  map_id _ := rfl
+  map_id _ := by
+    ext x
+    exact Functor.ext (fun _ ↦ rfl) (fun _ _ _ ↦ (congrArg x.map (Subsingleton.elim _ _)).trans
+      ((Category.id_comp _).trans (Category.comp_id _)).symm)
   map_comp _ _ := rfl
 
 attribute [simp] nerve_obj

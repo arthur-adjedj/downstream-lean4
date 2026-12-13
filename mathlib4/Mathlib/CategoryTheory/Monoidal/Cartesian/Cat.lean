@@ -34,7 +34,9 @@ abbrev chosenTerminal : Cat.{v, u} := ↧(ULift (ULiftHom (Discrete Unit)))
 attribute [local instance] uliftCategory in
 /-- The chosen terminal object in `Cat` is terminal. -/
 def chosenTerminalIsTerminal : IsTerminal chosenTerminal.{v, u} :=
-  IsTerminal.ofUniqueHom (fun C ↦ ((Functor.const C).obj ⟨⟨⟨⟩⟩⟩).toCatHom) fun _ _ ↦ rfl
+  IsTerminal.ofUniqueHom (fun C ↦ ((Functor.const C).obj ⟨⟨⟨⟩⟩⟩).toCatHom) fun _ _ ↦
+    Cat.Hom.ext <| Functor.ext (fun _ ↦ ULift.ext (Discrete.ext (Subsingleton.elim _ _)))
+      (fun _ _ _ ↦ ULift.ext (Subsingleton.elim _ _))
 
 /-- The type of functors out of the chosen terminal category is equivalent to the type of objects
 in the target category. TODO: upgrade to an equivalence of categories. -/
@@ -46,7 +48,7 @@ def fromChosenTerminalEquiv {C : Type u} [Category.{v} C] : Cat.chosenTerminal �
     · rintro ⟨⟨⟨⟩⟩⟩ ⟨⟨⟨⟩⟩⟩ ⟨⟨⟨⟨⟩⟩⟩⟩
       simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
       exact (Functor.map_id _ _).symm
-    · intro; rfl
+    · rintro ⟨⟨⟨⟩⟩⟩; rfl
   right_inv _ := rfl
 
 /-- The chosen product of categories `C × D` yields a product cone in `Cat`. -/
@@ -115,10 +117,12 @@ lemma associator_inv (X : Cat) (Y : Cat) (Z : Cat) :
 
 lemma leftUnitor_hom (C : Cat.{v, u}) : (λ_ C).hom = (Prod.snd _ _).toCatHom := rfl
 
-lemma leftUnitor_inv (C : Cat.{v, u}) : (λ_ C).inv = (Prod.sectR ⟨⟨⟨⟩⟩⟩ _).toCatHom := rfl
+lemma leftUnitor_inv (C : Cat.{v, u}) : (λ_ C).inv = (Prod.sectR ⟨⟨⟨⟩⟩⟩ _).toCatHom :=
+  CartesianMonoidalCategory.hom_ext _ _ (Cat.chosenTerminalIsTerminal.hom_ext _ _) rfl
 
 lemma rightUnitor_hom (C : Cat.{v, u}) : (ρ_ C).hom = (Prod.fst _ _).toCatHom := rfl
 
-lemma rightUnitor_inv (C : Cat.{v, u}) : (ρ_ C).inv = (Prod.sectL _ ⟨⟨⟨⟩⟩⟩).toCatHom := rfl
+lemma rightUnitor_inv (C : Cat.{v, u}) : (ρ_ C).inv = (Prod.sectL _ ⟨⟨⟨⟩⟩⟩).toCatHom :=
+  CartesianMonoidalCategory.hom_ext _ _ rfl (Cat.chosenTerminalIsTerminal.hom_ext _ _)
 
 end CategoryTheory.Monoidal

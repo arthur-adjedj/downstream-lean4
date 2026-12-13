@@ -147,7 +147,7 @@ def natTransEquiv : (𝟙_ (C ⥤ Type (max v' v u)) ⟶ F.functorHom G) ≃ (F 
     aesop ⟩
   invFun f := { app _ := ↾fun _ ↦ HomObj.ofNatTrans f }
   left_inv f := by
-    ext X a Y φ
+    ext X ⟨⟩ Y φ
     have := HomObj.congr_app congr($(f.naturality φ) PUnit.unit) Y (𝟙 Y)
     dsimp [functorHom, homObjFunctor] at this
     aesop

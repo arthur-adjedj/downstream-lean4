@@ -206,7 +206,8 @@ theorem snd_invApp_t_app' (i j k : D.J) (U : Opens (pullback (D.f i j) (D.f i k)
     simp_rw [Category.assoc]
     rw [IsOpenImmersion.inv_naturality, IsOpenImmersion.inv_naturality_assoc,
       IsOpenImmersion.app_inv_app'_assoc]
-    · simp_rw [← (𝖣.V (k, i)).presheaf.map_comp]; rfl
+    · simp_rw [← (𝖣.V (k, i)).presheaf.map_comp]
+      exact congrArg (_ ≫ (D.V (k, i)).presheaf.map ·) (Subsingleton.elim _ _)
     rintro x ⟨y, -, eq⟩
     replace eq := congr((𝖣.t i k).base $eq)
     change ((π₂ i, j, k) ≫ D.t i k).base y = (D.t k i ≫ D.t i k).base x at eq
@@ -411,7 +412,7 @@ theorem ιInvApp_π {i : D.J} (U : Opens (D.U i).carrier) :
   rw [congr_app (D.t_id _), id_c_app, ← Functor.map_comp]
   erw [IsOpenImmersion.inv_naturality_assoc, IsOpenImmersion.app_inv_app'_assoc]
   · simp only [eqToHom_op, ← Functor.map_comp]
-    rfl
+    exact congrArg (D.U i).presheaf.map (Subsingleton.elim _ _)
   · rw [Set.range_eq_univ.mpr _]
     · simp
     · rw [← TopCat.epi_iff_surjective]
@@ -446,6 +447,7 @@ theorem π_ιInvApp_π (i j : D.J) (U : Opens (D.U i).carrier) :
     convert!
       limit.w (componentwiseDiagram 𝖣.diagram.multispan _)
         (Quiver.Hom.op (WalkingMultispan.Hom.fst (i, j)))
+    exact congrArg (_ ≫ (D.V (i, j)).presheaf.map ·) (Subsingleton.elim _ _)
   · rw [Category.comp_id]
     apply +allowSynthFailures mono_comp
     change Mono ((_ ≫ D.f j i).c.app _)

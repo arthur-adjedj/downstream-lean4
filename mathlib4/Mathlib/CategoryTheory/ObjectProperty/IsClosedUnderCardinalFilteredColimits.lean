@@ -80,6 +80,7 @@ lemma isClosedUnderIsomorphisms : P.IsClosedUnderIsomorphisms where
       { diag := (Functor.const _).obj X
         ι.app _ := e.hom
         isColimit.desc s := e.inv ≫ s.ι.app .unit
+        isColimit.fac s := by rintro ⟨⟩; simp
         isColimit.uniq s m hm := by simp [← hm .unit]
         prop_diag_obj _ := hX }
     p.prop

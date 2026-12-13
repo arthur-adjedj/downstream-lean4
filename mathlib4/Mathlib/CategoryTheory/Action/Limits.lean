@@ -82,7 +82,7 @@ private lemma SingleObj.preservesLimit (F : C ⥤ SingleObj G ⥤ V)
     (h : PreservesLimit K (F ⋙ (evaluation (SingleObj G) V).obj (SingleObj.star G))) :
     PreservesLimit K F := by
   apply preservesLimit_of_evaluation
-  intro _
+  rintro ⟨⟩
   exact h
 
 /-- `F : C ⥤ Action V G` preserves the limit of some `K : J ⥤ C` if
@@ -121,7 +121,7 @@ private lemma SingleObj.preservesColimit (F : C ⥤ SingleObj G ⥤ V)
     (h : PreservesColimit K (F ⋙ (evaluation (SingleObj G) V).obj (SingleObj.star G))) :
     PreservesColimit K F := by
   apply preservesColimit_of_evaluation
-  intro _
+  rintro ⟨⟩
   exact h
 
 /-- `F : C ⥤ Action V G` preserves the colimit of some `K : J ⥤ C` if

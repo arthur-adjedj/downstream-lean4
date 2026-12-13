@@ -111,7 +111,7 @@ theorem isConnected_iff_colimit_constPUnitFunctor_iso_pUnit
   have : Nonempty C := nonempty_of_nonempty_colimit <| Nonempty.map h.inv inferInstance
   refine zigzag_isConnected <| fun c d => ?_
   refine zigzag_of_eqvGen_colimitTypeRel _ (constPUnitFunctor C) ⟨c, PUnit.unit⟩ ⟨d, PUnit.unit⟩ ?_
-  exact colimit_eq <| h.toEquiv.injective rfl
+  exact colimit_eq <| h.toEquiv.injective (Subsingleton.elim _ _)
 
 theorem isConnected_iff_isColimit_pUnitCocone :
     IsConnected C ↔ Nonempty (IsColimit (pUnitCocone.{w} C)) := by

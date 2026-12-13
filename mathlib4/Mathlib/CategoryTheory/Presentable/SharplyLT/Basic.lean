@@ -427,9 +427,8 @@ noncomputable def coconeDesc : Cocone p.diag where
   pt := s.pt
   ι.app j := colimit.ι _ _ _ _ _ (by simp) ≫ s.ι.app (singleton κ₁ κ₂ j)
   ι.naturality j j' f := by
-    simpa [← s.w (homOfLE (le_pair κ₁ κ₂ (leOfHom f))),
-        ← s.w (homOfLE (le_pair' κ₁ κ₂ (leOfHom f)))]
-      using! colimit.w_assoc ..
+    obtain ⟨h, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
+    simp [← s.w (homOfLE (le_pair κ₁ κ₂ h)), ← s.w (homOfLE (le_pair' κ₁ κ₂ h))]
 
 /-- Auxiliary definition for `isColimit`. -/
 noncomputable def desc : X ⟶ s.pt := p.isColimit.desc (coconeDesc s)

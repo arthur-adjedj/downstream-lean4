@@ -98,7 +98,8 @@ def presheafHomSectionsEquiv : (presheafHom F G).sections ≃ (F ⟶ G) where
   left_inv s := by
     dsimp
     ext ⟨X⟩ ⟨Y : Over X⟩
-    have H := s.property Y.hom.op
+    obtain ⟨Y, g, rfl⟩ := Y.mk_surjective
+    have H := s.property g.op
     dsimp at H ⊢
     rw [← H]
     apply presheafHom_map_app_op_mk_id
@@ -119,11 +120,11 @@ lemma PresheafHom.isAmalgamation_iff {X : C} (S : Sieve X)
   · intro h Y g hg
     dsimp
     ext ⟨W : Over Y⟩
-    refine (h W.left (W.hom ≫ g) (S.downward_closed hg _)).trans ?_
-    have H := hx (𝟙 _) W.hom (S.downward_closed hg W.hom) hg (by simp)
+    obtain ⟨W, p, rfl⟩ := W.mk_surjective
+    refine (h W (p ≫ g) (S.downward_closed hg _)).trans ?_
+    have H := hx (𝟙 _) p (S.downward_closed hg p) hg (by simp)
     simp only [op_id, Functor.map_id, id_apply] at H
-    rw [H, presheafHom_map_app _ _ W.hom (by simp)]
-    rfl
+    rw [H, presheafHom_map_app _ _ p (by simp)]
 
 section
 

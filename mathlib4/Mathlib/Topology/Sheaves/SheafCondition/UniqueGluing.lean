@@ -200,7 +200,8 @@ theorem existsUnique_gluing' (V : Opens X) (iUV : ∀ i : ι, U i ⟶ V) (hcover
     convert congr_arg _ (gl_uniq (F.obj.map (eqToHom V_eq_iSup_U.symm).op gl') fun i => _) <;>
       rw [← ConcreteCategory.comp_apply, ← F.obj.map_comp]
     · simp
-    · exact gl'_spec i
+    · convert gl'_spec i
+      exact Subsingleton.elim _ _
 
 @[ext]
 theorem eq_of_locally_eq (s t : ToType (F.obj.obj (op (iSup U))))
@@ -234,7 +235,7 @@ theorem eq_of_locally_eq' (V : Opens X) (iUV : ∀ i : ι, U i ⟶ V) (hcover : 
   apply eq_of_locally_eq
   intro i
   rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← F.obj.map_comp]
-  exact h i
+  convert h i <;> exact Subsingleton.elim _ _
 
 theorem eq_of_locally_eq₂ {U₁ U₂ V : Opens X} (i₁ : U₁ ⟶ V) (i₂ : U₂ ⟶ V) (hcover : V ≤ U₁ ⊔ U₂)
     (s t : ToType (F.obj.obj (op V))) (h₁ : F.obj.map i₁.op s = F.obj.map i₁.op t)
@@ -247,8 +248,12 @@ theorem eq_of_locally_eq₂ {U₁ U₂ V : Opens X} (i₁ : U₁ ⟶ V) (i₂ : 
     · exact le_iSup (fun t : Bool => if t then U₁ else U₂) true
     · exact le_iSup (fun t : Bool => if t then U₁ else U₂) false
   · rintro ⟨_ | _⟩
-    · exact h₂
-    · exact h₁
+    · have e (j : U₂ ⟶ V) : F.obj.map j.op s = F.obj.map j.op t := by
+        rwa [Subsingleton.elim j i₂]
+      exact e _
+    · have e (j : U₁ ⟶ V) : F.obj.map j.op s = F.obj.map j.op t := by
+        rwa [Subsingleton.elim j i₁]
+      exact e _
 
 variable {F} {U} in
 theorem eq_app_of_locally_eq {V : Opens X} {G : Sheaf C X} {f : F ⟶ G}

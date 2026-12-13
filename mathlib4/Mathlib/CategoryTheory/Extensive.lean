@@ -294,12 +294,12 @@ noncomputable def finitaryExtensiveTopCatAux (Z : TopCat.{u})
   have h₁ : Set.range (TopCat.pullbackFst f (TopCat.binaryCofan ↧PUnit ↧PUnit).inl) =
       f ⁻¹' Set.range Sum.inl := by
     apply le_antisymm
-    · rintro _ ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
+    · rintro _ ⟨x, rfl⟩; exact ⟨x.val.2, x.property.symm⟩
     · rintro x ⟨⟨⟩, hx⟩; refine ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
   have h₂ : Set.range (TopCat.pullbackFst f (TopCat.binaryCofan ↧PUnit ↧PUnit).inr) =
       f ⁻¹' Set.range Sum.inr := by
     apply le_antisymm
-    · rintro _ ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
+    · rintro _ ⟨x, rfl⟩; exact ⟨x.val.2, x.property.symm⟩
     · rintro x ⟨⟨⟩, hx⟩; refine ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
   refine ((TopCat.binaryCofan_isColimit_iff _).mpr ⟨?_, ?_, ?_⟩).some
   · refine ⟨(Homeomorph.prodPUnit Z).isEmbedding.comp .subtypeVal, ?_⟩

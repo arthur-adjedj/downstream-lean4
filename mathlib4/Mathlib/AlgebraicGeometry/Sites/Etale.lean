@@ -85,7 +85,8 @@ lemma ofArrows_mem_smallEtaleTopology_iff
     have (w : W.left) : Etale (V.X w ↘ X) := (Z (i w)).prop
     refine ⟨V, inferInstance, inferInstance, ?_⟩
     rintro _ _ ⟨w⟩
-    refine ⟨_, 𝟙 _, _, ⟨i w⟩, by cat_disch⟩
+    exact ⟨_, MorphismProperty.Over.homMk (B := Z (i w)) (𝟙 _) (Category.id_comp _), _, ⟨i w⟩,
+      MorphismProperty.Over.Hom.ext (Category.id_comp _)⟩
 
 instance {S : Scheme.{u}} (𝒰 : S.Cover (precoverage @Etale)) (i : 𝒰.I₀) : Etale (𝒰.f i) :=
   𝒰.map_prop i

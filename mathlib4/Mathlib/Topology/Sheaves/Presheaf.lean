@@ -159,7 +159,10 @@ theorem pushforward_map_app' {X Y : TopCat.{w}} (f : X ⟶ Y) {ℱ 𝒢 : X.Pres
     {U : (Opens Y)ᵒᵖ} : ((pushforward C f).map α).app U = α.app (op <| (Opens.map f).obj U.unop) :=
   rfl
 
-lemma id_pushforward (X : TopCat.{w}) : pushforward C (𝟙 X) = 𝟭 (X.Presheaf C) := rfl
+lemma id_pushforward (X : TopCat.{w}) : pushforward C (𝟙 X) = 𝟭 (X.Presheaf C) := by
+  unfold pushforward
+  rw [Opens.map_id_eq]
+  rfl
 
 variable {C}
 
@@ -167,7 +170,10 @@ namespace Pushforward
 
 /-- The natural isomorphism between the pushforward of a presheaf along the identity continuous map
 and the original presheaf. -/
-def id {X : TopCat.{w}} (ℱ : X.Presheaf C) : 𝟙 X _* ℱ ≅ ℱ := Iso.refl _
+def id {X : TopCat.{w}} (ℱ : X.Presheaf C) : 𝟙 X _* ℱ ≅ ℱ :=
+  NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦
+    (Category.comp_id _).trans
+      ((congrArg ℱ.map (Subsingleton.elim _ _)).trans (Category.id_comp _).symm)
 
 @[simp]
 theorem id_hom_app {X : TopCat.{w}} (ℱ : X.Presheaf C) (U) : (id ℱ).hom.app U = 𝟙 _ := rfl
@@ -176,7 +182,8 @@ theorem id_hom_app {X : TopCat.{w}} (ℱ : X.Presheaf C) (U) : (id ℱ).hom.app 
 theorem id_inv_app {X : TopCat.{w}} (ℱ : X.Presheaf C) (U) :
     (id ℱ).inv.app U = 𝟙 _ := rfl
 
-theorem id_eq {X : TopCat.{w}} (ℱ : X.Presheaf C) : 𝟙 X _* ℱ = ℱ := rfl
+theorem id_eq {X : TopCat.{w}} (ℱ : X.Presheaf C) : 𝟙 X _* ℱ = ℱ :=
+  congrArg (·.obj ℱ) (id_pushforward C X)
 
 /-- The natural isomorphism between
 the pushforward of a presheaf along the composition of two continuous maps and
@@ -355,9 +362,10 @@ def pullbackObjIso {X Y : TopCat.{v}} {f : X ⟶ Y} (hf : IsOpenMap f) (ℱ : Y.
     (pullback C f).obj ℱ ≅ hf.functor.op ⋙ ℱ :=
   NatIso.ofComponents
     (fun U ↦ pullbackObjObjOfImageOpen f ℱ U.unop (hf (unop U).carrier (unop U).is_open'))
-    (fun {U V} i ↦ (pullbackObjObjOfImageOpen_hom_naturality f ℱ
-      (hf (unop V).carrier (unop V).is_open') (hf (unop U).carrier (unop U).is_open')
-      (leOfHom i.unop)))
+    (fun {U V} i ↦ by
+      obtain ⟨h, rfl⟩ : ∃ h, i = (homOfLE h).op := ⟨leOfHom i.unop, Subsingleton.elim _ _⟩
+      exact pullbackObjObjOfImageOpen_hom_naturality f ℱ
+        (hf (unop V).carrier (unop V).is_open') (hf (unop U).carrier (unop U).is_open') h)
 
 set_option backward.isDefEq.respectTransparency false in
 /--

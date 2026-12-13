@@ -100,7 +100,8 @@ lemma ind_iff_ind_underMk {X Y : C} (f : X ⟶ Y) :
 lemma underObj_ind_eq_ind_underObj (X : C) :
     underObj (ind.{w} P) (X := X) = ObjectProperty.ind.{w} P.underObj := by
   ext f
-  simp [underObj, show f = CategoryTheory.Under.mk f.hom from rfl, ind_iff_ind_underMk]
+  obtain ⟨_, f, rfl⟩ := f.mk_surjective
+  simp [underObj, ind_iff_ind_underMk]
 
 variable (Q : MorphismProperty C)
 
@@ -135,7 +136,9 @@ instance [P.ContainsIdentities] : (ind.{w} P).ContainsIdentities where
 lemma ind_ind (hp : P ≤ isFinitelyPresentable.{w} C) [LocallySmall.{w} C] :
     ind.{w} (ind.{w} P) = ind.{w} P := by
   refine le_antisymm (fun X Y f hf ↦ ?_) P.ind.le_ind
-  have : P.underObj ≤ ObjectProperty.isFinitelyPresentable.{w} (Under X) := fun f hf ↦ hp _ hf
+  have : P.underObj ≤ ObjectProperty.isFinitelyPresentable.{w} (Under X) := fun f hf ↦ by
+    obtain ⟨_, f, rfl⟩ := f.mk_surjective
+    exact hp _ hf
   simpa [ind_iff_ind_underMk, underObj_ind_eq_ind_underObj,
     ObjectProperty.ind_ind.{w} this] using hf
 
@@ -151,10 +154,13 @@ lemma ind_iff_exists (H : P ≤ isFinitelyPresentable.{w} C) {X Y : C} (f : X �
         (V := CategoryTheory.Under.mk f) g hpg)
       use W.right, u.right, v.right, congr($(huv).right)
       rwa [show p ≫ u.right = W.hom from CategoryTheory.Under.w u]
-    · obtain ⟨W, u, v, huv, hW⟩ := H Z.hom g.right hZ (CategoryTheory.Under.w g)
-      exact ⟨CategoryTheory.Under.mk (Z.hom ≫ u), CategoryTheory.Under.homMk u,
-          CategoryTheory.Under.homMk v, by ext; simpa, hW⟩
+    · obtain ⟨_, p, rfl⟩ := Z.mk_surjective
+      obtain ⟨W, u, v, huv, hW⟩ := H p g.right hZ (CategoryTheory.Under.w g)
+      exact ⟨CategoryTheory.Under.mk (p ≫ u), CategoryTheory.Under.homMk u,
+          CategoryTheory.Under.homMk v (by simpa [huv] using CategoryTheory.Under.w g),
+          by ext; simpa, hW⟩
   · intro Y hY
+    obtain ⟨_, p, rfl⟩ := Y.mk_surjective
     exact H _ hY
 
 /--

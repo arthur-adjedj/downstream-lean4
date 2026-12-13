@@ -207,6 +207,7 @@ private def coconeQuotientDiagIsColimit :
     IsColimit (coconeQuotientDiag h u hUinV) where
   desc := coconeQuotientDiagDesc h u hUinV
   fac s j := by
+    obtain ⟨⟩ := j
     apply (cancel_epi u.inv).mp
     apply Action.hom_ext
     ext (x : Aut F ⧸ U.toSubgroup)
@@ -217,7 +218,11 @@ private def coconeQuotientDiagIsColimit :
     apply Action.hom_ext
     ext (x : Aut F ⧸ V.toSubgroup)
     induction x using Quotient.inductionOn with | _ σ
-    simp [← hf (SingleObj.star _), ← ConcreteCategory.comp_apply]
+    change f.hom ⟦σ⟧ = (s.ι.app (SingleObj.star _)).hom (u.inv.hom ⟦σ⟧)
+    rw [← hf (SingleObj.star _)]
+    change f.hom ⟦σ⟧ = f.hom ((u.inv ≫ u.hom ≫ quotientToQuotientOfLE V.toSubgroup U.toSubgroup
+      hUinV).hom ⟦σ⟧)
+    simp
 
 end
 

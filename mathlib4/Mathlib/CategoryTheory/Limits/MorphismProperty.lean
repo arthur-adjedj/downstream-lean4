@@ -167,8 +167,9 @@ instance hasPullbacks : HasPullbacks (P.CostructuredArrow ⊤ L X) := by
 instance : PreservesLimitsOfShape WalkingCospan (CostructuredArrow.toOver P L X) :=
   have : PreservesLimitsOfShape WalkingCospan
       (CostructuredArrow.toOver P L X ⋙ Over.forget P ⊤ X) :=
-    inferInstanceAs <| PreservesLimitsOfShape WalkingCospan <|
-      CostructuredArrow.forget P ⊤ L X ⋙ CategoryTheory.CostructuredArrow.toOver L X
+    preservesLimitsOfShape_of_natIso (F := CostructuredArrow.forget P ⊤ L X ⋙
+      CategoryTheory.CostructuredArrow.toOver L X)
+      (NatIso.ofComponents (fun _ ↦ CategoryTheory.Over.isoMk (Iso.refl _)))
   preservesLimitsOfShape_of_reflects_of_preserves _ (Over.forget _ _ X)
 
 end MorphismProperty.CostructuredArrow

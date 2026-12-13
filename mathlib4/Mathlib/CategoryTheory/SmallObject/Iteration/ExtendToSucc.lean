@@ -173,6 +173,7 @@ def extendToSuccRestrictionLEIso :
     SmallObject.restrictionLE (extendToSucc hj F τ) (Order.le_succ j) ≅ F :=
   NatIso.ofComponents (fun i ↦ extendToSuccObjIso hj F τ i.val i.property) (by
     rintro ⟨i₁, h₁⟩ ⟨i₂, h₂⟩ f
+    obtain ⟨h, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
     apply extendToSuccObjIso_hom_naturality)
 
 lemma extendToSucc_map (i₁ i₂ : J) (hi : i₁ ≤ i₂) (hi₂ : i₂ ≤ j) :

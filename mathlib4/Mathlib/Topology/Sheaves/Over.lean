@@ -69,7 +69,8 @@ instance : U.overEquivalence.functor.IsDenseSubsite
     · intro H x hxV
       obtain ⟨W, f, ⟨W', hW'V, hWW', hSW'V, rfl⟩, hxW⟩ := H x hxV
       exact ⟨_, U.overEquivalence.functor.map hW'V,
-        S.downward_closed hSW'V (U.overEquivalence.unitInv.app W'), hWW'.le hxW⟩
+        (U.overEquivalence.unitInv.naturality hW'V).symm ▸
+          S.downward_closed hSW'V (U.overEquivalence.unitInv.app W'), hWW'.le hxW⟩
 
 instance : U.overEquivalence.symm.inverse.IsDenseSubsite
       ((Opens.grothendieckTopology X).over U) (Opens.grothendieckTopology U) :=

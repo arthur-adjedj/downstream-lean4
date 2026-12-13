@@ -75,8 +75,8 @@ public theorem runFrom_forwardWork (inpos : Fin (input.length + 2)) (w : List Sy
         ⟨some (forwardWork Symbol).q₀, inpos, fun _ => tapeOfList w, fun _ => (p : ℤ), out⟩
         (n + 1) =
       ⟨none, inpos, fun _ => tapeOfList w, fun _ => (w.length : ℤ), out⟩ := by
-  rw [runFrom, Function.iterate_succ_apply', ← runFrom, runFrom_walk _ hpn.le,
-    show (p : ℤ) + n = w.length by lia, step_of_state rfl]
+  rw [show (forwardWork Symbol).q₀ = () from rfl, runFrom, Function.iterate_succ_apply', ← runFrom,
+    runFrom_walk _ hpn.le, show (p : ℤ) + n = w.length by lia, step_of_state rfl]
   simp [forwardWork, Action.apply, Cfg.workTapeSymbols]
 
 /-- At every step, the head is within `[p, w.length]`. -/
@@ -86,7 +86,7 @@ public theorem workTapePos_runFrom_forwardWork (inpos : Fin (input.length + 2))
         ⟨some (forwardWork Symbol).q₀, inpos, fun _ => tapeOfList w, fun _ => (p : ℤ), out⟩
         m).workTapePos 0 ∈ Set.Icc (p : ℤ) w.length := by
   rcases Nat.lt_or_ge m (w.length - p + 1) with hlt | hge
-  · rw [ForwardWork.runFrom_walk m (by lia)]
+  · rw [show (forwardWork Symbol).q₀ = () from rfl, ForwardWork.runFrom_walk m (by lia)]
     simp only [Set.mem_Icc]
     constructor <;> lia
   · have hrun := runFrom_forwardWork inpos w out (Nat.add_sub_cancel' hp)

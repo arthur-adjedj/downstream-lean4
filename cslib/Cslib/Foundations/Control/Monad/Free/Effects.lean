@@ -72,7 +72,8 @@ instance : MonadStateOf σ (FreeState σ) where
 lemma get_def : (get : FreeState σ σ) = .lift .get := rfl
 
 @[simp]
-lemma set_def (s : σ) : (set s : FreeState σ PUnit) = .lift (.set s) := rfl
+lemma set_def (s : σ) : (set s : FreeState σ PUnit) = .lift (.set s) :=
+  congrArg (FreeM.liftBind _) (funext fun ⟨⟩ => rfl)
 
 /-- Interpret `StateF` operations into `StateM`. -/
 @[simp]

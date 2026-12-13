@@ -440,7 +440,7 @@ Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMe
 example : ∀ a b : Unit, a = b := by
   intro a
   intro b
-  rfl
+  exact Subsingleton.elim _ _
 
 /--
 warning: Try this: intro _ b
@@ -451,7 +451,7 @@ Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMe
 example : ∀ a b : Unit, a = b := by
   intro
   intro b
-  rfl
+  exact Subsingleton.elim _ _
 
 /--
 warning: Try this: intro a _
@@ -462,7 +462,7 @@ Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMe
 example : ∀ a b : Unit, a = b := by
   intro a
   intro _
-  rfl
+  exact Subsingleton.elim _ _
 
 /--
 warning: Try this: intro a b
@@ -473,7 +473,7 @@ Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMe
 example : ∀ a b : Unit, a = b := by
   intros a
   intros b
-  rfl
+  exact Subsingleton.elim _ _
 
 /--
 warning: Try this: intro a b c
@@ -495,7 +495,7 @@ Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMe
 example : ∀ a b : Unit, a = b := by
   rintro a
   rintro b
-  rfl
+  exact Subsingleton.elim _ _
 
 /--
 warning: Try this: intro a _ c
@@ -511,17 +511,17 @@ example : ∀ a b c : Unit, True := by
 #guard_msgs in
 example : ∀ a b : Unit, a = b := by
   intro a b
-  rfl
+  exact Subsingleton.elim _ _
 
 #guard_msgs in
 example : ∀ a b : Unit, a = b := by
   intros a b
-  rfl
+  exact Subsingleton.elim _ _
 
 #guard_msgs in
 example : ∀ a b : Unit, a = b := by
   rintro a b
-  rfl
+  exact Subsingleton.elim _ _
 
 #guard_msgs in
 example : ∀ a b c : Unit, True := by

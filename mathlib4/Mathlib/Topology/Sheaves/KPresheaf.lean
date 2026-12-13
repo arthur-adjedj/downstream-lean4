@@ -128,7 +128,8 @@ def ιToKPresheafObj (U : K.openNhds) :
 @[reassoc (attr := simp)]
 lemma toKPresheafObj_w {U V : K.openNhds} (i : op U ⟶ op V) :
     F.map i ≫ F.ιToKPresheafObj V = F.ιToKPresheafObj U :=
-  colimit.w ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) i
+  (congrArg (F.map · ≫ _) (Subsingleton.elim _ _)).trans
+    (colimit.w ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) i)
 
 variable (K) in
 /-- The cocone structure of `F.toKPresheafObj K` over all values of opens subset
@@ -172,7 +173,8 @@ abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
 @[reassoc (attr := simp)]
 lemma toKPresheafObjRc_w {U V : K.openRcNhds} (i : op U ⟶ op V) :
     F.map i ≫ F.ιToKPresheafObjRc V = F.ιToKPresheafObjRc U :=
-  F.toKPresheafObj_w <| op (K.openRcNhdsToOpenNhds_mono.functor.map i.unop)
+  (congrArg (F.map · ≫ _) (Subsingleton.elim _ _)).trans
+    (F.toKPresheafObj_w <| op (K.openRcNhdsToOpenNhds_mono.functor.map i.unop))
 
 variable (K) in
 /-- The cocone structure of `F.toKPresheafObj K` over all values of relatively compacts opens subset
@@ -299,7 +301,9 @@ def πToPresheafObj (K : U.compactsInside) :
 
 @[reassoc (attr := simp)]
 lemma toPresheafObj_w {K L : U.compactsInside} (i : op K ⟶ op L) :
-    G.πToPresheafObj K ≫ G.map i = G.πToPresheafObj L := limit.w _ i
+    G.πToPresheafObj K ≫ G.map i = G.πToPresheafObj L :=
+  (congrArg (_ ≫ G.map ·) (Subsingleton.elim _ _)).trans
+    (limit.w ((Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G) i)
 
 variable (U) in
 /-- The cone structure of `G.toPresheafObj U` over all values of compact subsets

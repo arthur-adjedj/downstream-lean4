@@ -415,7 +415,7 @@ theorem Functor.final_of_isFiltered_of_pUnit [IsFiltered C] (F : C ⥤ Discrete 
     Final F := by
   refine final_of_exists_of_isFiltered F (fun _ => ?_) (fun {_} {c} _ _ => ?_)
   · use Classical.choice IsFiltered.nonempty
-    exact ⟨Discrete.eqToHom (by simp)⟩
+    exact ⟨Discrete.eqToHom (Subsingleton.elim _ _)⟩
   · use c; use 𝟙 c
     apply Subsingleton.elim
 
@@ -424,7 +424,7 @@ theorem Functor.initial_of_isCofiltered_pUnit [IsCofiltered C] (F : C ⥤ Discre
     Initial F := by
   refine initial_of_exists_of_isCofiltered F (fun _ => ?_) (fun {_} {c} _ _ => ?_)
   · use Classical.choice IsCofiltered.nonempty
-    exact ⟨Discrete.eqToHom (by simp)⟩
+    exact ⟨Discrete.eqToHom (Subsingleton.elim _ _)⟩
   · use c; use 𝟙 c
     apply Subsingleton.elim
 

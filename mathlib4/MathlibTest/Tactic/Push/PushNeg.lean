@@ -76,7 +76,7 @@ example (x y : α) (h : x = y) : ¬ (x ≠ y) := by
 example : ¬∃ (y : Unit), (y ≠ ()) := by
   push Not
   guard_target = ∀ (y : Unit), y = ()
-  simp
+  simp [eq_iff_true_of_subsingleton]
 
 example (h : ∃ y : Nat, ¬(y=1)): ¬∀ (y : Nat), (y = 1) := by
   push Not

@@ -255,8 +255,12 @@ lemma isIso_mapFourδ₂Toδ₁' (n₀ n₁ n₂ : ℤ)
     (h₂ : IsIso ((X'.H n₂).map (twoδ₂Toδ₁' i₀ i₁ i₂ hi₀₁ hi₁₂)))
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     IsIso (X'.mapFourδ₂Toδ₁' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄ n₀ n₁ n₂ hn₁ hn₂) :=
-  X'.isIso_map _ _ _ _ _ _ _ _ _ _
-    (by exact (inferInstanceAs (IsIso ((X'.H n₀).map (𝟙 _))))) h₁ h₂
+  have : IsIso ((functorArrows ι' 2 3 3).map
+      (fourδ₂Toδ₁' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄)) := by
+    rw [NatTrans.isIso_iff_isIso_app]
+    intro i
+    fin_cases i <;> exact inferInstanceAs (IsIso (𝟙 _))
+  X'.isIso_map _ _ _ _ _ _ _ _ _ _ inferInstance h₁ h₂
 
 end
 

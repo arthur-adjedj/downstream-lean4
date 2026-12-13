@@ -131,7 +131,7 @@ def mapHom : (M →* N) ≃ SingleObj M ⥤ SingleObj N where
   left_inv := by cat_disch
   right_inv F := Functor.ext (fun _ => Subsingleton.elim _ _) fun ⟨⟩ ⟨⟩ f => by
     rw [eqToHom_eq_one, eqToHom_eq_one]
-    show (F.map f : N) = 1 * (F.map f : N) * 1
+    change (F.map f : N) = 1 * (F.map f : N) * 1
     rw [one_mul, mul_one]
 
 theorem mapHom_id : mapHom M M (MonoidHom.id M) = 𝟭 _ :=

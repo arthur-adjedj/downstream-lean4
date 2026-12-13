@@ -151,8 +151,12 @@ def generateEquivalenceOpensLe (hY : Y = iSup U) :
     OpensLeCover U where
   functor := generateEquivalenceOpensLe_functor' _
   inverse := generateEquivalenceOpensLe_inverse' _ hY
-  unitIso := eqToIso <| CategoryTheory.Functor.ext (by cat_disch)
-  counitIso := eqToIso <| CategoryTheory.Functor.ext (by cat_disch)
+  unitIso := eqToIso <| CategoryTheory.Functor.ext
+    (fun ⟨⟨_, ⟨⟨⟩⟩, _⟩, _⟩ => ObjectProperty.FullSubcategory.ext
+      (congrArg (Over.mk ·) (Subsingleton.elim _ _)))
+    (fun _ _ _ => by ext; exact Subsingleton.elim _ _)
+  counitIso := eqToIso <| CategoryTheory.Functor.ext (fun _ => rfl)
+    (fun _ _ _ => ObjectProperty.hom_ext _ (Subsingleton.elim _ _))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Given a family of opens `opensLeCoverCocone U` is essentially the natural cocone
@@ -173,7 +177,7 @@ def whiskerIsoMapGenerateCocone (hY : Y = iSup U) :
       w := fun j => by
         dsimp
         rw [← F.map_comp]
-        congr 1 }
+        exact congrArg F.map (Subsingleton.elim _ _) }
   hom_inv_id := by
     ext
     simp [eqToHom_map]

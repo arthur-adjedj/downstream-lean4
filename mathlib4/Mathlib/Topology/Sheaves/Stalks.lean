@@ -104,7 +104,8 @@ def Γgerm (F : X.Presheaf C) (x : X) : F.obj (op ⊤) ⟶ stalk F x :=
 theorem germ_res (F : X.Presheaf C) {U V : Opens X} (i : U ⟶ V) (x : X) (hx : x ∈ U) :
     F.map i.op ≫ F.germ U x hx = F.germ V x (i.le hx) :=
   let i' : (⟨U, hx⟩ : OpenNhds x) ⟶ ⟨V, i.le hx⟩ := i
-  colimit.w ((OpenNhds.inclusion x).op ⋙ F) i'.op
+  (congrArg (F.map ·.op ≫ _) (Subsingleton.elim i ((OpenNhds.inclusion x).map i'))).trans
+    (colimit.w ((OpenNhds.inclusion x).op ⋙ F) i'.op)
 
 /-- A variant of `germ_res` with `op V ⟶ op U`
 so that the LHS is more general and simp fires more easier. -/
@@ -112,7 +113,8 @@ so that the LHS is more general and simp fires more easier. -/
 theorem germ_res' (F : X.Presheaf C) {U V : Opens X} (i : op V ⟶ op U) (x : X) (hx : x ∈ U) :
     F.map i ≫ F.germ U x hx = F.germ V x (i.unop.le hx) :=
   let i' : (⟨U, hx⟩ : OpenNhds x) ⟶ ⟨V, i.unop.le hx⟩ := i.unop
-  colimit.w ((OpenNhds.inclusion x).op ⋙ F) i'.op
+  (congrArg (F.map · ≫ _) (Subsingleton.elim i ((OpenNhds.inclusion x).map i').op)).trans
+    (colimit.w ((OpenNhds.inclusion x).op ⋙ F) i'.op)
 
 @[reassoc]
 lemma map_germ_eq_Γgerm (F : X.Presheaf C) {U : Opens X} {i : U ⟶ ⊤} (x : X) (hx : x ∈ U) :
@@ -264,9 +266,10 @@ lemma pullback_obj_obj_ext {Z : C} {f : X ⟶ Y} {F : Y.Presheaf C} (U : (Opens 
       ((pullbackPushforwardAdjunction C f).unit.app F).app (op V) ≫
         ((pullback C f).obj F).map (homOfLE hV).op ≫ ψ) : φ = ψ := by
   apply ((Opens.map f).op.isPointwiseLeftKanExtensionLeftKanExtensionUnit F _).hom_ext
-  rintro ⟨⟨V⟩, ⟨⟩, ⟨b⟩⟩
+  rintro ⟨⟨V⟩, ⟨⟨⟩⟩, ⟨b⟩⟩
+  obtain ⟨hb, rfl⟩ : ∃ h, b = homOfLE h := ⟨leOfHom b, Subsingleton.elim _ _⟩
   simpa [pullbackPushforwardAdjunction, Functor.lanAdjunction_unit]
-    using! h V (leOfHom b)
+    using! h V hb
 
 @[reassoc (attr := simp)]
 lemma pullbackPushforwardAdjunction_unit_pullback_map_germToPullbackStalk
@@ -447,7 +450,8 @@ theorem germ_eq (F : X.Presheaf C) {U V : Opens X} (x : X) (mU : x ∈ U) (mV : 
     (h : F.germ U x mU s = F.germ V x mV t) :
     ∃ (W : Opens X) (_m : x ∈ W) (iU : W ⟶ U) (iV : W ⟶ V), F.map iU.op s = F.map iV.op t := by
   obtain ⟨W, iU, iV, e⟩ := (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)).eq_iff.mp h
-  exact ⟨(unop W).val, (unop W).property, iU.unop, iV.unop, e⟩
+  obtain ⟨⟨W, hW⟩⟩ := W
+  exact ⟨W, hW, (OpenNhds.inclusion x).map iU.unop, (OpenNhds.inclusion x).map iV.unop, e⟩
 
 theorem stalkFunctor_map_injective_of_app_injective {F G : Presheaf C X} {f : F ⟶ G}
     (h : ∀ U : Opens X, Function.Injective (f.app (op U))) (x : X) :

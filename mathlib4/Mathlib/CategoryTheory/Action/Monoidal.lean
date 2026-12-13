@@ -141,19 +141,27 @@ instance functorCategoryEquivalenceInverseMonoidal :
 
 @[simp]
 lemma FunctorCategoryEquivalence.functor_ε :
-    ε (FunctorCategoryEquivalence.functor (V := V) (G := G)) = 𝟙 _ := rfl
+    ε (FunctorCategoryEquivalence.functor (V := V) (G := G)) = 𝟙 _ := by
+  ext ⟨⟩
+  rfl
 
 @[simp]
 lemma FunctorCategoryEquivalence.functor_η :
-    η (FunctorCategoryEquivalence.functor (V := V) (G := G)) = 𝟙 _ := rfl
+    η (FunctorCategoryEquivalence.functor (V := V) (G := G)) = 𝟙 _ := by
+  ext ⟨⟩
+  rfl
 
 @[simp]
 lemma FunctorCategoryEquivalence.functor_μ (A B : Action V G) :
-    μ FunctorCategoryEquivalence.functor A B = 𝟙 _ := rfl
+    μ FunctorCategoryEquivalence.functor A B = 𝟙 _ := by
+  ext ⟨⟩
+  rfl
 
 @[simp]
 lemma FunctorCategoryEquivalence.functor_δ (A B : Action V G) :
-    δ FunctorCategoryEquivalence.functor A B = 𝟙 _ := rfl
+    δ FunctorCategoryEquivalence.functor A B = 𝟙 _ := by
+  ext ⟨⟩
+  rfl
 
 variable (H : Type*) [Group H]
 

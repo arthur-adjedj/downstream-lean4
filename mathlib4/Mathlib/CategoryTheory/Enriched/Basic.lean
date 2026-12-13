@@ -183,6 +183,13 @@ def enrichedCategoryTypeEquivCategory (C : Type u₁) :
     EnrichedCategory (Type v) C ≃ Category.{v} C where
   toFun _ := categoryOfEnrichedCategoryType C
   invFun _ := enrichedCategoryTypeOfCategory C
+  left_inv e := by
+    obtain ⟨_, _, _, _, _, _⟩ := e
+    dsimp only [enrichedCategoryTypeOfCategory]
+    congr
+    ext X ⟨⟩
+    rfl
+  right_inv _ := rfl
 
 section
 

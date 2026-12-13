@@ -90,6 +90,16 @@ variable {C ι κ : Type*} [Category* C] [Abelian C] [Preorder ι]
   (X : SpectralObject C ι)
   {c : ℤ → ComplexShape κ} {r₀ : ℤ}
 
+instance (i₀ i₁ i₂ i₃ i₄ : ι) (hi₀₁ : i₀ ≤ i₁) (hi₁₂ : i₁ ≤ i₂) (hi₂₃ : i₂ ≤ i₃)
+    (hi₃₄ : i₃ ≤ i₄) (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
+    Mono (X.mapFourδ₁Toδ₀' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄ n₀ n₁ n₂ hn₁ hn₂) :=
+  X.mono_map _ _ _ _ _ _ _ _ rfl rfl rfl _ _
+
+instance (i₀ i₁ i₂ i₃ i₄ : ι) (hi₀₁ : i₀ ≤ i₁) (hi₁₂ : i₁ ≤ i₂) (hi₂₃ : i₂ ≤ i₃)
+    (hi₃₄ : i₃ ≤ i₄) (n₀ n₁ n₂ : ℤ) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
+    Epi (X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄ n₀ n₁ n₂ hn₁ hn₂) :=
+  X.epi_map _ _ _ _ _ _ _ _ rfl rfl rfl _ _
+
 variable (data : SpectralSequenceDataCore ι c r₀)
 
 namespace SpectralSequence
@@ -132,15 +142,16 @@ noncomputable def pageD (r : ℤ) (pq pq' : κ) (hr : r₀ ≤ r := by lia) :
     else 0
 
 lemma pageD_eq (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ) (hpq : (c r).Rel pq pq')
-    {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃)
-    (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)
+    {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (hi₀₁ : i₀ ≤ i₁) (hi₁₂ : i₁ ≤ i₂) (hi₂₃ : i₂ ≤ i₃)
+    (hi₃₄ : i₃ ≤ i₄) (hi₄₅ : i₄ ≤ i₅)
     (h₀ : i₀ = data.i₀ r pq') (h₁ : i₁ = data.i₁ pq') (h₂ : i₂ = data.i₀ r pq)
     (h₃ : i₃ = data.i₁ pq) (h₄ : i₄ = data.i₂ pq) (h₅ : i₅ = data.i₃ r pq)
     (n₀ n₁ n₂ n₃ : ℤ) (hn₁' : n₁ = data.deg pq)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) (hn₃ : n₂ + 1 = n₃ := by lia) :
     pageD X data r pq pq' =
       (pageXIso _ _ _ _ _ _ _ _ _ h₂ h₃ h₄ h₅ _ _ _ hn₁' _ _).hom ≫
-        X.d f₁ f₂ f₃ f₄ f₅ n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃ ≫
+        X.d (homOfLE hi₀₁) (homOfLE hi₁₂) (homOfLE hi₂₃) (homOfLE hi₃₄) (homOfLE hi₄₅)
+          n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃ ≫
         (pageXIso _ _ _ _ _ _ _ _ _ h₀ h₁ (by rw [h₂, data.hc₀₂ r pq pq' hpq])
           (by rw [h₃, data.hc₁₃ r pq pq' hpq]) _ _ _
           (by simpa only [← hn₂, hn₁'] using data.hc r pq pq' hpq) _ _).inv := by
@@ -150,23 +161,22 @@ lemma pageD_eq (r : ℤ) (hr : r₀ ≤ r) (pq pq' : κ) (hpq : (c r).Rel pq pq'
   obtain rfl : n₃ = data.deg pq + 2 := by lia
   dsimp [pageD, pageXIso]
   rw [dite_eq_left hpq, Category.id_comp]
-  rfl
 
 @[reassoc (attr := simp)]
 lemma pageD_pageD (r : ℤ) (hr : r₀ ≤ r) (pq pq' pq'' : κ) :
     pageD X data r pq pq' hr ≫ pageD X data r pq' pq'' hr = 0 := by
   by_cases hpq : (c r).Rel pq pq'
   · by_cases hpq' : (c r).Rel pq' pq''
-    · rw [pageD_eq X data r hr pq pq' hpq (homOfLE (data.le₂₃ r pq''))
-          (homOfLE (data.le₁₂' pq' (data.hc₁₃ r pq' pq'' hpq').symm
-          (data.hc₀₂ r pq pq' hpq))) (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq))
-          (homOfLE (data.le₂₃ r pq))
+    · rw [pageD_eq X data r hr pq pq' hpq (data.le₂₃ r pq'')
+          (data.le₁₂' pq' (data.hc₁₃ r pq' pq'' hpq').symm
+          (data.hc₀₂ r pq pq' hpq)) (data.le₀₁ r pq) (data.le₁₂ pq)
+          (data.le₂₃ r pq)
           (data.hc₀₂ r pq' pq'' hpq').symm (data.hc₁₃ r pq' pq'' hpq').symm rfl rfl rfl rfl
           (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) (data.deg pq + 2) rfl,
-        pageD_eq X data r hr pq' pq'' hpq' (homOfLE (data.le₀₁ r pq''))
-          (homOfLE (data.le₁₂ pq'')) (homOfLE (data.le₂₃ r pq''))
-          (homOfLE (data.le₁₂' pq' (data.hc₁₃ r pq' pq'' hpq').symm (data.hc₀₂ r pq pq' hpq)))
-          (homOfLE (data.le₀₁ r pq)) rfl rfl
+        pageD_eq X data r hr pq' pq'' hpq' (data.le₀₁ r pq'')
+          (data.le₁₂ pq'') (data.le₂₃ r pq'')
+          (data.le₁₂' pq' (data.hc₁₃ r pq' pq'' hpq').symm (data.hc₀₂ r pq pq' hpq))
+          (data.le₀₁ r pq) rfl rfl
           (data.hc₀₂ r pq' pq'' hpq').symm (data.hc₁₃ r pq' pq'' hpq').symm
           (data.hc₀₂ r pq pq' hpq) (data.hc₁₃ r pq pq' hpq)
           _ _ (data.deg pq + 2) _ (data.hc r pq pq' hpq) rfl (by lia) rfl,
@@ -240,11 +250,12 @@ lemma kf_w (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by li
   by_cases h : (c r).Rel pq' pq''
   · dsimp
     rw [pageD_eq X data r hr pq' pq'' h
-      (homOfLE (by simpa only [hi₀', data.i₀_prev r r' _ _ h] using data.le₀₁ r pq''))
-      (homOfLE (data.i₀_le' hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-      (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃)) rfl
+      (by simpa only [hi₀', data.i₀_prev r r' _ _ h] using data.le₀₁ r pq'')
+      (data.i₀_le' hrr' hr pq' hi₀' hi₀) (data.le₀₁' r hr pq' hi₀ hi₁)
+      (data.le₁₂' pq' hi₁ hi₂) (data.le₂₃' r hr pq' hi₂ hi₃) rfl
       (by rw [hi₀', data.i₀_prev r r' pq' pq'' h]) hi₀ hi₁ hi₂ hi₃ _ _ _ _ hn₁' hn₁ hn₂ rfl,
-      Category.assoc, Iso.inv_hom_id_assoc, map_fourδ₁Toδ₀_d_assoc .., zero_comp]
+      Category.assoc, Iso.inv_hom_id_assoc,
+      X.map_fourδ₁Toδ₀_d_assoc _ _ _ _ _ (homOfLE _) (Subsingleton.elim _ _) .., zero_comp]
   · rw [HomologicalComplex.shape _ _ _ h, comp_zero]
 
 /-- A (limit) kernel fork of the differential on the `r`th page whose point
@@ -291,8 +302,9 @@ lemma kfSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
         (homOfLE (show data.i₀ r pq'' ≤ i₀' by
           simpa only [hi₀', data.i₀_prev r r' _ _ h] using data.le₀₁ r pq''))
         (homOfLE (data.i₀_le' hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-        (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃)) _ rfl
-        n₀ n₁ n₂ (n₂ + 1) hn₁ hn₂ rfl)
+        (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
+        (homOfLE ((data.i₀_le' hrr' hr pq' hi₀' hi₀).trans (data.le₀₁' r hr pq' hi₀ hi₁)))
+        (Subsingleton.elim _ _) n₀ n₁ n₂ (n₂ + 1) hn₁ hn₂ rfl)
     refine ShortComplex.isoMk (Iso.refl _)
       (pageXIso X data _ hr _ _ _ _ _ hi₀ hi₁ hi₂ hi₃ _ _ _ hn₁')
       (pageXIso X data _ hr _ _ _ _ _ rfl (by rw [hi₀', data.i₀_prev r r' _ _ h])
@@ -301,9 +313,9 @@ lemma kfSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
     · simp
     · dsimp
       rw [pageD_eq X data r hr pq' pq'' h
-        (homOfLE (data.le₀₁' r hr pq'' rfl (by simpa [← data.i₀_prev r r' _ _ h])))
-        (homOfLE (data.i₀_le' hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-        (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
+        (data.le₀₁' r hr pq'' rfl (by simpa [← data.i₀_prev r r' _ _ h]))
+        (data.i₀_le' hrr' hr pq' hi₀' hi₀) (data.le₀₁' r hr pq' hi₀ hi₁)
+        (data.le₁₂' pq' hi₁ hi₂) (data.le₂₃' r hr pq' hi₂ hi₃)
         rfl (by rw [hi₀', data.i₀_prev r r' _ _ h]) hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ (n₂ + 1) hn₁',
         Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   · rw [ShortComplex.exact_iff_epi _ ((page X data r hr).shape _ _ h)]
@@ -327,15 +339,15 @@ lemma cc_w (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by li
         (data.le₃₃' hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ = 0 := by
   by_cases h : (c r).Rel pq pq'
   · dsimp
-    rw [pageD_eq X data r hr pq pq' h (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-      (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
-      (homOfLE (data.le₃₃' hrr' hr pq' hi₃ hi₃'))
-      (homOfLE (by simpa only [hi₃', data.i₃_next r r' _ _ h] using data.le₂₃ r pq))
+    rw [pageD_eq X data r hr pq pq' h (data.le₀₁' r hr pq' hi₀ hi₁)
+      (data.le₁₂' pq' hi₁ hi₂) (data.le₂₃' r hr pq' hi₂ hi₃)
+      (data.le₃₃' hrr' hr pq' hi₃ hi₃')
+      (by simpa only [hi₃', data.i₃_next r r' _ _ h] using data.le₂₃ r pq)
       hi₀ hi₁ (by rw [hi₂, data.hc₀₂ r _ _ h])
       (by rw [hi₃, data.hc₁₃ r _ _ h]) (by rw [hi₃', data.i₃_next r r' _ _ h]) rfl
       (n₀ - 1) n₀ n₁ n₂ (by have := data.hc r pq pq' h; lia) (by simp) hn₁ hn₂,
       Category.assoc, Category.assoc, Iso.inv_hom_id_assoc,
-      d_map_fourδ₄Toδ₃ .., comp_zero]
+      X.d_map_fourδ₄Toδ₃ _ _ _ _ _ (homOfLE _) (Subsingleton.elim _ _) .., comp_zero]
   · rw [HomologicalComplex.shape _ _ _ h, zero_comp]
 
 /-- A (limit) cokernel cofork of the differential on the `r`th page whose point
@@ -383,8 +395,9 @@ lemma ccSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
       (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
       (homOfLE (data.le₃₃' hrr' hr pq' hi₃ hi₃'))
       (show i₃' ⟶ data.i₃ r pq from homOfLE (by
-        simpa only [hi₃', data.i₃_next r r' _ _ h] using data.le₂₃ r pq)) _ rfl
-      (n₀ - 1) n₀ n₁ n₂ (by simp) hn₁ hn₂)
+        simpa only [hi₃', data.i₃_next r r' _ _ h] using data.le₂₃ r pq))
+      (homOfLE ((data.le₂₃' r hr pq' hi₂ hi₃).trans (data.le₃₃' hrr' hr pq' hi₃ hi₃')))
+      (Subsingleton.elim _ _) (n₀ - 1) n₀ n₁ n₂ (by simp) hn₁ hn₂)
     refine ShortComplex.isoMk
       (pageXIso X data _ hr _ _ _ _ _
         (by rw [hi₂, data.hc₀₂ r _ _ h]) (by rw [hi₃, data.hc₁₃ r _ _ h])
@@ -392,9 +405,9 @@ lemma ccSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
       (pageXIso X data _ hr _ _ _ _ _ hi₀ hi₁ hi₂ hi₃ _ _ _ hn₁') (Iso.refl _) ?_ (by simp)
     dsimp
     rw [pageD_eq X data r hr pq pq' h
-          (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁)) (homOfLE (data.le₁₂' pq' hi₁ hi₂))
-          (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃)) (homOfLE (data.le₃₃' hrr' hr pq' hi₃ hi₃'))
-          (homOfLE (data.le₂₃' r hr pq (by rw [hi₃', data.i₃_next r r' pq pq' h]) rfl))
+          (data.le₀₁' r hr pq' hi₀ hi₁) (data.le₁₂' pq' hi₁ hi₂)
+          (data.le₂₃' r hr pq' hi₂ hi₃) (data.le₃₃' hrr' hr pq' hi₃ hi₃')
+          (data.le₂₃' r hr pq (by rw [hi₃', data.i₃_next r r' pq pq' h]) rfl)
           hi₀ hi₁ (hi₂.trans (data.hc₀₂ r pq pq' h).symm)
           (hi₃.trans (data.hc₁₃ r pq pq' h).symm) (hi₃'.trans (data.i₃_next r r' pq pq' h)) rfl
           (n₀ - 1) n₀ n₁ n₂ (by have := data.hc r _ _ h; lia),
@@ -491,8 +504,8 @@ noncomputable def spectralSequencePageXIso (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
 unseal spectralSequence in
 lemma spectralSequence_page_d_eq (r : ℤ) (hr : r₀ ≤ r)
     (pq pq' : κ) (hpq : (c r).Rel pq pq')
-    {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃)
-    (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)
+    {i₀ i₁ i₂ i₃ i₄ i₅ : ι} (hi₀₁ : i₀ ≤ i₁) (hi₁₂ : i₁ ≤ i₂) (hi₂₃ : i₂ ≤ i₃)
+    (hi₃₄ : i₃ ≤ i₄) (hi₄₅ : i₄ ≤ i₅)
     (h₀ : i₀ = data.i₀ r pq') (h₁ : i₁ = data.i₁ pq')
     (h₂ : i₂ = data.i₀ r pq)
     (h₃ : i₃ = data.i₁ pq) (h₄ : i₄ = data.i₂ pq) (h₅ : i₅ = data.i₃ r pq)
@@ -500,7 +513,8 @@ lemma spectralSequence_page_d_eq (r : ℤ) (hr : r₀ ≤ r)
     (hn₂ : n₁ + 1 = n₂ := by lia) (hn₃ : n₂ + 1 = n₃ := by lia) :
     ((X.spectralSequence data).page r).d pq pq' =
       (X.spectralSequencePageXIso data r hr _ _ _ _ _ h₂ h₃ h₄ h₅ _ _ _ hn₁').hom ≫
-        X.d f₁ f₂ f₃ f₄ f₅ n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃ ≫
+        X.d (homOfLE hi₀₁) (homOfLE hi₁₂) (homOfLE hi₂₃) (homOfLE hi₃₄) (homOfLE hi₄₅)
+          n₀ n₁ n₂ n₃ hn₁ hn₂ hn₃ ≫
           (X.spectralSequencePageXIso data r hr _ _ _ _ _ h₀ h₁
             (by rw [h₂, ← data.hc₀₂ r pq pq' hpq]) (by rw [h₃, data.hc₁₃ r pq pq' hpq]) _ _ _
               (by simpa only [← hn₂, hn₁'] using data.hc r pq pq' hpq)).inv :=

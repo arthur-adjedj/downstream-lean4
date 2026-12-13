@@ -108,6 +108,7 @@ theorem eval_typesGlue {S hs α} (f) : eval.{u} S α (typesGlue S hs α f) = f :
   funext x
   apply (IsSheafFor.valid_glue _ _ _ ⟨PUnit.unit, fun _ => Subsingleton.elim _ _⟩).trans
   convert! congr($(S.map_id _) _)
+  exact congrArg Quiver.Hom.op (show _ = 𝟙 PUnit by ext)
 
 theorem typesGlue_eval {S hs α} (s) : typesGlue.{u} S hs α (eval S α s) = s := by
   apply (hs.isSheafFor _ (generate_discretePresieve_mem α)).isSeparatedFor.ext
@@ -170,7 +171,8 @@ noncomputable def typeEquiv : Type u ≌ Sheaf typesGrothendieckTopology (Type u
   unitIso := dsimp% NatIso.ofComponents
       (fun _α => -- α ≅ PUnit ⟶ α
         { hom := ↾fun x => ↾fun _ => x
-          inv := ↾fun f => f.hom PUnit.unit })
+          inv := ↾fun f => f.hom PUnit.unit
+          inv_hom_id := by ext f; apply ConcreteCategory.hom_ext; rintro ⟨⟩; rfl })
       fun _ => rfl
   counitIso := Iso.symm <|
       NatIso.ofComponents (fun S => equivYoneda' S) (fun {S₁ S₂} f => by

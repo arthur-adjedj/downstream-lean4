@@ -72,7 +72,8 @@ commutative groups. -/
 noncomputable def commGrpTypeEquivalenceCommGrp : CommGrp (Type u) ≌ CommGrpCat.{u} where
   functor := CommGrpTypeEquivalenceCommGrp.functor
   inverse := CommGrpTypeEquivalenceCommGrp.inverse
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents
+    (fun A => CommGrp.mkIso (Iso.refl _) (by ext ⟨⟩; rfl) (by ext ⟨_, _⟩; rfl)) (by cat_disch)
   counitIso := NatIso.ofComponents
     (fun A => MulEquiv.toCommGrpIso { Equiv.refl _ with map_mul' := fun _ _ => rfl })
     (by cat_disch)

@@ -205,7 +205,8 @@ def Etale.rec {motive : X.Etale → Sort*}
     (mk : ∀ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : Etale f), motive (Etale.mk f))
     (T : X.Etale) :
     motive T :=
-  mk _ _ T.prop
+  match T with
+  | ⟨⟨Y, ⟨⟨⟩⟩, f⟩, h⟩ => mk Y f h
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance : PreservesFiniteLimits (Etale.forget X) :=

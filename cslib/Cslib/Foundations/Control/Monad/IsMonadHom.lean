@@ -112,7 +112,7 @@ private theorem map_seqLeft_of_map_seq_map_map
     ∀ {α β} (x : m α) (y : Unit → m β),
       f (SeqLeft.seqLeft x y) = SeqLeft.seqLeft (f x) (f <| y ·) := by
   intros α β x y
-  let y' := y (); have hy : y = fun _ => y' := rfl; clear_value y'; subst y
+  let y' := y (); have hy : y = fun _ => y' := funext fun ⟨⟩ => rfl; clear_value y'; subst y
   simp [seqLeft_eq, map_seq, map_map]
 
 private theorem map_seqRight_of_map_seq_map_map
@@ -123,7 +123,7 @@ private theorem map_seqRight_of_map_seq_map_map
     ∀ {α β} (x : m α) (y : Unit → m β),
       f (SeqRight.seqRight x y) = SeqRight.seqRight (f x) (f <| y ·) := by
   intros α β x y
-  let y' := y (); have hy : y = fun _ => y' := rfl; clear_value y'; subst y
+  let y' := y (); have hy : y = fun _ => y' := funext fun ⟨⟩ => rfl; clear_value y'; subst y
   simp [seqRight_eq, map_seq, map_map]
 
 /-- Construct an `IsApplicativeHom` for lawful applicatives from `map_pure` and `map_seq`. -/
@@ -190,7 +190,7 @@ private theorem map_seq_of_map_pure_map_bind
     ∀ {α β} (x : m (α → β)) (y : Unit → m α),
       f (Seq.seq x y) = Seq.seq (f x) (f <| y ·) := by
   intros α β x y
-  let y' := y (); have hy : y = fun _ => y' := rfl; clear_value y'; subst y
+  let y' := y (); have hy : y = fun _ => y' := funext fun ⟨⟩ => rfl; clear_value y'; subst y
   simp [seq_eq_bind_map, map_map_of_map_pure_map_bind f map_pure, map_bind]
 
 /-- Construct an `IsMonadHom` for lawful monads from `map_pure` and `map_bind`. -/

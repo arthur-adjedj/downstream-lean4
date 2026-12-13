@@ -150,7 +150,10 @@ when `c : Cocone F`. -/
 def restrictionLTOfCoconeIso :
     SmallObject.restrictionLT (ofCocone c) (le_refl j) ≅ F :=
   NatIso.ofComponents (fun ⟨i, hi⟩ ↦ ofCoconeObjIso c i hi)
-    (by intros; apply ofCoconeObjIso_hom_naturality)
+    (by
+      rintro ⟨i₁, h₁⟩ ⟨i₂, h₂⟩ f
+      obtain ⟨h, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
+      apply ofCoconeObjIso_hom_naturality)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

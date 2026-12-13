@@ -126,6 +126,7 @@ def yoneda (X : C) : IndObjectPresentation (yoneda.obj X) where
   ι := { app := fun _ => 𝟙 _ }
   isColimit :=
     { desc := fun s => s.ι.app ⟨PUnit.unit⟩
+      fac := fun _ ⟨⟨⟩⟩ => Category.id_comp _
       uniq := fun _ _ h => h ⟨PUnit.unit⟩ }
 
 end IndObjectPresentation

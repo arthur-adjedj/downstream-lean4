@@ -42,7 +42,7 @@ lemma loop_run_left_left {xs : ωSequence Symbol} {ss : ωSequence (Unit ⊕ Sta
   have h_init := h.start
   simp only [FinAcc.loop, Set.mem_singleton_iff] at h_init
   have h_step := h.trans 0
-  obtain ⟨t, h_t⟩ := isLeft_iff.mp h1
+  obtain ⟨⟨⟩, h_t⟩ := isLeft_iff.mp h1
   simp only [FinAcc.loop, h_init, h_t] at h_step
   obtain ⟨s, t, _⟩ := h_step
   refine ⟨s, ?_, t, ?_⟩ <;> grind
@@ -179,7 +179,7 @@ def finLoop (na : FinAcc State Symbol) : NA (Unit ⊕ Option State) Symbol :=
 /-- `finLoop na` is total, assuming that `na` has at least one start state. -/
 instance [h : Nonempty na.start] : na.finLoop.Total where
   total s x := match s with
-    | inl _ => ⟨inr none, by simpa [finLoop, loop, NA.totalize, LTS.totalize] using h⟩
+    | inl () => ⟨inr none, by simpa [finLoop, loop, NA.totalize, LTS.totalize] using h⟩
     | inr _ => ⟨inr none, by grind [finLoop, loop, NA.totalize, LTS.totalize]⟩
 
 /-- `finLoop na` accepts the Kleene star of the language of `na`, assuming that

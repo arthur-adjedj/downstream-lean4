@@ -137,7 +137,9 @@ def compileInductiveOnly (iv : InductiveVal) (rv : RecursorVal) (warn := true) :
   if ← isProp rv.type then
     if warn then logWarning m!"not compiling {rv.name}"
     return
-  if !iv.isRec && rv.numMotives == 1 && iv.numCtors == 1 && iv.numIndices == 0 then
+  -- The projection-based implementation is only type-correct for structures with definitional
+  -- eta; other single-constructor types (e.g. `PUnit`, `PLift`) go through `casesOn` below.
+  if iv.hasEta && rv.numMotives == 1 && iv.numCtors == 1 && iv.numIndices == 0 then
     compileStructOnly iv rv
     return
   let levels := rv.levelParams.map .param
@@ -155,7 +157,7 @@ def compileInductiveOnly (iv : InductiveVal) (rv : RecursorVal) (warn := true) :
           let .const iv levels' := head | throwError "not an inductive"
           let iv ← getConstInfoInduct iv
           let rv' ← getConstInfoRec <| mkRecName iv.name
-          if !iv.isRec && rv'.numMotives == 1 && iv.numCtors == 1 && iv.numIndices == 0 then
+          if iv.hasEta && rv'.numMotives == 1 && iv.numCtors == 1 && iv.numIndices == 0 then
             let rule := rv.rules[0]!
             let val := .beta (replaceConst repl rule.rhs) xs[:rv.getFirstIndexIdx]
             let val := .beta val ⟨.map (major.proj iv.name) <| .range rule.nfields⟩
@@ -249,6 +251,7 @@ compile_def% Nat.brecOn.go
 compile_def% Nat.brecOn
 compile_inductive% Prod
 compile_inductive% List
+compile_inductive% PUnit
 compile_inductive% PEmpty
 compile_inductive% Sum
 compile_inductive% PSum

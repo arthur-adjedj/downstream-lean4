@@ -95,7 +95,7 @@ theorem hext {X Y : PresheafedSpace C} (α β : Hom X Y) (w : α.base = β.base)
 /-- The identity morphism of a `PresheafedSpace`. -/
 def id (X : PresheafedSpace C) : Hom X X where
   base := 𝟙 (X : TopCat)
-  c := 𝟙 _
+  c := (Presheaf.Pushforward.id X.presheaf).inv
 
 instance homInhabited (X : PresheafedSpace C) : Inhabited (Hom X X) :=
   ⟨id X⟩
@@ -122,6 +122,10 @@ instance categoryOfPresheafedSpaces : Category (PresheafedSpace C) where
   Hom := Hom
   id := id
   comp := comp
+  id_comp f := by
+    refine Hom.ext _ _ (by simp) ?_
+    ext U
+    simp
 
 variable {C}
 
@@ -144,7 +148,7 @@ theorem id_base (X : PresheafedSpace C) : (𝟙 X : X ⟶ X).base = 𝟙 (X : To
   rfl
 
 theorem id_c (X : PresheafedSpace C) :
-    (𝟙 X : X ⟶ X).c = 𝟙 X.presheaf :=
+    (𝟙 X : X ⟶ X).c = (Presheaf.Pushforward.id X.presheaf).inv :=
   rfl
 
 @[simp]
@@ -239,7 +243,7 @@ def sheafIsoOfIso (H : X ≅ Y) : Y.presheaf ≅ H.hom.base _* X.presheaf where
     have eq₁ := congr_app H.hom_inv_id (op ((Opens.map H.hom.base).obj U.unop))
     have eq₂ := H.hom.c.naturality (eqToHom (congr_obj (congr_arg Opens.map
       ((forget C).congr_map H.inv_hom_id.symm)) U.unop)).op
-    rw [id_c, NatTrans.id_app, id_comp, eqToHom_map, comp_c_app] at eq₁
+    rw [id_c_app, map_id, id_comp, eqToHom_map, comp_c_app] at eq₁
     rw [eqToHom_op, eqToHom_map] at eq₂
     erw [eq₂, reassoc_of% eq₁]
     simp
@@ -320,14 +324,20 @@ theorem ofRestrict_top_c (X : PresheafedSpace C) :
       eqToHom
         (by
           rw [restrict_top_presheaf, ← Presheaf.Pushforward.comp_eq]
-          tauto) := by
+          exact (Presheaf.Pushforward.id_eq _).symm) := by
   /- another approach would be to prove the left-hand side
        is a natural isomorphism, but I encountered a universe
        issue when `apply NatIso.isIso_of_isIso_app`. -/
-  ext
+  ext U
   dsimp [ofRestrict]
-  erw [eqToHom_map, eqToHom_app]
-  simp
+  have h : (Opens.isOpenEmbedding ⊤).isOpenMap.functor.obj
+      ((Opens.map (Opens.inclusion' ⊤)).obj U.unop) = U.unop := by
+    ext
+    simp
+  rw [show (Opens.isOpenEmbedding ⊤).isOpenMap.adjunction.counit.app U.unop = eqToHom h from
+    Subsingleton.elim _ _]
+  rw [eqToHom_op, eqToHom_map]
+  erw [eqToHom_app]
 
 /-- The map to the restriction of a presheafed space along the canonical inclusion from the top
 subspace.
@@ -337,6 +347,7 @@ def toRestrictTop (X : PresheafedSpace C) : X ⟶ X.restrict (Opens.isOpenEmbedd
   base := (Opens.inclusionTopIso X.carrier).inv
   c := eqToHom (restrict_top_presheaf X)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism from the restriction to the top subspace.
 -/
 @[simps]
@@ -346,15 +357,11 @@ def restrictTopIso (X : PresheafedSpace C) : X.restrict (Opens.isOpenEmbedding �
   hom_inv_id := by
     ext
     · rfl
-    · erw [comp_c, toRestrictTop_c, whiskerRight_id',
-        comp_id, ofRestrict_top_c, eqToHom_map, eqToHom_trans, eqToHom_refl]
-      rfl
+    · simp [ofRestrict_top_c, eqToHom_app]
   inv_hom_id := by
     ext
     · rfl
-    · erw [comp_c, ofRestrict_top_c, toRestrictTop_c, eqToHom_map, whiskerRight_id', comp_id,
-        eqToHom_trans, eqToHom_refl]
-      rfl
+    · simp [ofRestrict_top_c, eqToHom_app]
 
 end Restrict
 

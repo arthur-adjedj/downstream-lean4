@@ -350,7 +350,7 @@ theorem map_obj_arrow (f : X ⟶ Y) [Mono f] (g : MonoOver X) : ((map f).obj g).
 set_option backward.isDefEq.respectTransparency.types false in
 instance full_map (f : X ⟶ Y) [Mono f] : Functor.Full (map f) where
   map_surjective {g h} e := by
-    refine ⟨homMk e.hom.left ?_, rfl⟩
+    refine ⟨homMk e.hom.left ?_, by ext; rfl⟩
     rw [← cancel_mono f, assoc]
     apply w e
 

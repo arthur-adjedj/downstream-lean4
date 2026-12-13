@@ -276,8 +276,8 @@ private lemma J.exists_hom {j j' : J κ f} (g₁ : j.fst ⟶ j'.fst) (g₂ : j.s
     ∃ (j'' : J κ f) (a : j ⟶ j'') (b : j' ⟶ j''),
       g₁.left.hom ≫ b.left.hom.left = a.left.hom.left ∧
       g₂.left.hom ≫ b.left.hom.right = a.left.hom.right := by
-  obtain ⟨j₂, a, ha⟩ := J.exists_hom' g₁ g₂
-  exact ⟨J.mk j'.fst j₂ (j'.left.obj.hom ≫ F₂.map a.left.hom)
+  obtain ⟨⟨j₂, ⟨⟨⟩⟩, hj₂⟩, a, ha⟩ := J.exists_hom' g₁ g₂
+  exact ⟨J.mk j'.fst (.mk hj₂) (j'.left.obj.hom ≫ F₂.map a.left.hom)
     (by simp [← dsimp% (CostructuredArrow.w a),
       -ObjectProperty.CostructuredArrow.left_hom_comp_hom]),
     J.homMk g₁ (g₂ ≫ a) (by simpa),
@@ -299,8 +299,9 @@ private lemma exists_of_j₁_of_j₂' (j₁ : J₁ κ f) (j₂ : J₂ κ f) :
 
 private lemma exists_of_j₁_of_j₂ (j₁ : J₁ κ f) (j₂ : J₂ κ f) :
     ∃ (j : J κ f) (_ : j₁ ⟶ j.fst), Nonempty (j₂ ⟶ j.snd) := by
-  obtain ⟨j₂', a, b, h⟩ := exists_of_j₁_of_j₂' j₁ j₂
-  exact ⟨J.mk j₁ j₂' b h, 𝟙 _, ⟨a⟩⟩
+  obtain ⟨j₁, ⟨⟨⟩⟩, hj₁⟩ := j₁
+  obtain ⟨⟨j₂', ⟨⟨⟩⟩, hj₂'⟩, a, b, h⟩ := exists_of_j₁_of_j₂' (.mk hj₁) j₂
+  exact ⟨J.mk (.mk hj₁) (.mk hj₂') b h, 𝟙 _, ⟨a⟩⟩
 
 private lemma exists_of_j₁ (j₁ : J₁ κ f) :
     ∃ (j : J κ f), Nonempty (j₁ ⟶ j.fst) := by
@@ -334,9 +335,9 @@ private instance : IsCardinalFiltered (J κ f) κ := by
     are `κ`-filtered in order to find `j₁` and `j₂`, and using `exists_of_j₁_of_j₂'`,
     we obtain a morphism `c : F₁.obj j₁.left.obj ⟶ F₂.obj j₂'.left.obj` which
     corresponds to an object `J.mk j₁ j₂' c : J κ f` -/
-    obtain ⟨j₁, ⟨a₁⟩⟩ := IsCardinalFiltered.exists_max (fun i ↦ (j i).fst) hι
+    obtain ⟨⟨j₁, ⟨⟨⟩⟩, hj₁⟩, ⟨a₁⟩⟩ := IsCardinalFiltered.exists_max (fun i ↦ (j i).fst) hι
     obtain ⟨j₂, ⟨a₂⟩⟩ := IsCardinalFiltered.exists_max (fun i ↦ (j i).snd) hι
-    obtain ⟨j₂', b, c, h₁⟩ := exists_of_j₁_of_j₂' j₁ j₂
+    obtain ⟨j₂', b, c, h₁⟩ := exists_of_j₁_of_j₂' (.mk hj₁) j₂
     /- for each `i : ι`, we find a `j₂'' i : J₂ κ f` such that
     we have a morphism from `j i` to `J.mk j₁ (j₂'' i) (c ≫ F₂.map (d i).left.hom)`. -/
     choose j₂'' d h₂ using
@@ -355,8 +356,8 @@ private instance : IsCardinalFiltered (J κ f) κ := by
     that `j₂'' i` for any `i : ι`. More precisely, we have morphisms `e i : j₂'' i ⟶ l`
     such that all the compositions `d i ≫ e i` are equal to the same morphism `g : j₂' ⟶ l`.
     The object `J.mk j₁ l (c ≫ F₂.map g.left.hom) : J κ f` is the expected object `k`. -/
-    obtain ⟨l, e, g, fac⟩ := wideSpan d hι
-    refine ⟨J.mk j₁ l (c ≫ F₂.map g.left.hom) ?_, fun i ↦ ⟨?_⟩⟩
+    obtain ⟨⟨l, ⟨⟨⟩⟩, hl⟩, e, g, fac⟩ := wideSpan d hι
+    refine ⟨J.mk (.mk hj₁) (.mk hl) (c ≫ F₂.map g.left.hom) ?_, fun i ↦ ⟨?_⟩⟩
     · dsimp
       rw [h₁, Category.assoc, ← Functor.map_comp, dsimp% CostructuredArrow.w g]
     · refine J.homMk (a₁ i) (a₂ i ≫ b ≫ g) (by simp [← fac i, reassoc_of% h₂])

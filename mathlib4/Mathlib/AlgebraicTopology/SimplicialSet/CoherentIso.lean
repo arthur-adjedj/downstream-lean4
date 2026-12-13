@@ -123,10 +123,15 @@ def equiv : (WalkingIso.{w} ⥤ C) ≃ Σ (X : C) (Y : C), (X ≅ Y) where
   right_inv := fun ⟨X, Y, e⟩ ↦ rfl
   left_inv F := Functor.ext (by rintro (_ | _) <;> rfl) <| by
       intro X Y f
-      induction X <;>
-      induction Y <;>
-      simp [Codiscrete.eq_id] <;>
-      rfl
+      induction X <;> induction Y
+      · simp [Codiscrete.eq_id]
+      · simp only [fromIso_zero, fromIso_one, fromIso_hom, toIso_hom, eqToHom_refl,
+          Category.comp_id, Category.id_comp]
+        exact congrArg _ (Subsingleton.elim _ _)
+      · simp only [fromIso_one, fromIso_zero, fromIso_inv, toIso_inv, eqToHom_refl,
+          Category.comp_id, Category.id_comp]
+        exact congrArg _ (Subsingleton.elim _ _)
+      · simp [Codiscrete.eq_id]
 
 end
 

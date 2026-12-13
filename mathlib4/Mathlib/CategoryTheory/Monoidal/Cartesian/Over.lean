@@ -35,8 +35,20 @@ abbrev cartesianMonoidalCategory (X : C) : CartesianMonoidalCategory (Over X) :=
   .ofChosenFiniteProducts
     ⟨asEmptyCone (Over.mk (𝟙 X)), IsTerminal.ofUniqueHom (fun Y ↦ Over.homMk Y.hom)
       fun Y m ↦ Over.OverMorphism.ext (by simpa using m.w)⟩
-    fun Y Z ↦ ⟨pullbackConeEquivBinaryFan.functor.obj (pullback.cone Y.hom Z.hom),
-    (pullback.isLimit _ _).pullbackConeEquivBinaryFanFunctor⟩
+    fun Y Z ↦ ⟨BinaryFan.mk (P := Over.mk (pullback.fst Y.hom Z.hom ≫ Y.hom))
+        (Over.homMk (pullback.fst Y.hom Z.hom))
+        (Over.homMk (pullback.snd Y.hom Z.hom) pullback.condition.symm),
+      BinaryFan.isLimitMk
+        (fun s ↦ Over.homMk
+          (pullback.lift s.fst.left s.snd.left (s.fst.w.trans s.snd.w.symm)) <| by
+            simp)
+        (fun s ↦ Over.OverMorphism.ext (pullback.lift_fst _ _ _))
+        (fun s ↦ Over.OverMorphism.ext (pullback.lift_snd _ _ _))
+        fun s m e₁ e₂ ↦ by
+          ext1
+          apply pullback.hom_ext
+          · simpa using! congr(($e₁).left)
+          · simpa using! congr(($e₂).left)⟩
 
 attribute [local instance] cartesianMonoidalCategory
 

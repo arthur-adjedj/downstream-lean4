@@ -78,7 +78,8 @@ is equivalent to the category of "native" bundled monoids.
 noncomputable def monTypeEquivalenceMon : Mon (Type u) ≌ MonCat.{u} where
   functor := functor
   inverse := inverse
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents
+    (fun A => Mon.mkIso (Iso.refl _) (by ext ⟨⟩; rfl) (by ext ⟨_, _⟩; rfl)) (by cat_disch)
   counitIso := NatIso.ofComponents
     (fun A => MulEquiv.toMonCatIso { Equiv.refl _ with map_mul' := fun _ _ => rfl })
     (by cat_disch)
@@ -124,7 +125,8 @@ is equivalent to the category of "native" bundled commutative monoids.
 noncomputable def commMonTypeEquivalenceCommMon : CommMon (Type u) ≌ CommMonCat.{u} where
   functor := functor
   inverse := inverse
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents
+    (fun A => CommMon.mkIso (Iso.refl _) (by ext ⟨⟩; rfl) (by ext ⟨_, _⟩; rfl)) (by cat_disch)
   counitIso := NatIso.ofComponents
     (fun A => MulEquiv.toCommMonCatIso { Equiv.refl _ with map_mul' := fun _ _ => rfl })
     (by cat_disch)

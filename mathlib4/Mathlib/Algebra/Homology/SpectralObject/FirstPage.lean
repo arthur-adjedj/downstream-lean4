@@ -124,10 +124,15 @@ lemma spectralSequence_first_page_d_eq (pq pq' : κ)
       (X.spectralSequenceFirstPageXIso data pq' i j hi
         (by rw [hj, ← data.hc₀₂ r₀ pq pq' hpq, data.hi₀₁ pq]) n'
         (by rw [← hn', hn, data.hc r₀ pq pq' hpq])).inv := by
+  have := spectralSequence_page_d_eq X data r₀ (by rfl) pq pq' hpq (le_refl i)
+    (by simpa only [hi, hj, data.hc₁₃ r₀ pq pq' hpq, ← data.hi₂₃ pq'] using data.le₁₂ pq')
+    (le_refl j) (by simpa only [hj, hk] using data.le₁₂ pq) (le_refl k)
+    (by rw [hi, ← data.hi₀₁]) hi (by rw [hj, ← data.hi₀₁]) hj hk (by rw [hk, data.hi₂₃])
+    (n - 1) n n' (n' + 1) hn
+  simp only [homOfLE_refl] at this
   simpa [X.spectralSequenceFirstPageXIso_hom data pq j k hj hk (n - 1) n n',
     ← X.d_EIsoH_hom_assoc _ _ (n - 1) n n' (n' + 1),
-    X.spectralSequenceFirstPageXIso_inv data pq' i j hi _ _ n' _ _ hn' _]
-    using spectralSequence_page_d_eq _ _ _ _ _ _ hpq ..
+    X.spectralSequenceFirstPageXIso_inv data pq' i j hi _ _ n' _ _ hn' _] using this
 
 end SpectralObject
 

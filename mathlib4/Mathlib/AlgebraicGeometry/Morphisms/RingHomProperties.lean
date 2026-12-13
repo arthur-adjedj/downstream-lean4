@@ -115,9 +115,11 @@ theorem sourceAffineLocally_respectsIso (h₁ : RingHom.RespectsIso P) :
     (sourceAffineLocally P).toProperty.RespectsIso := by
   apply AffineTargetMorphismProperty.respectsIso_mk
   · introv H U
-    have : IsIso (e.hom.appLE (e.hom ''ᵁ U) U.val (e.hom.preimage_image_eq _).ge) :=
-      inferInstanceAs (IsIso (e.hom.app _ ≫
-        X.presheaf.map (eqToHom (e.hom.preimage_image_eq _).symm).op))
+    have : IsIso (e.hom.appLE (e.hom ''ᵁ U) U.val (e.hom.preimage_image_eq _).ge) := by
+      have : homOfLE (e.hom.preimage_image_eq U.val).ge =
+          eqToHom (e.hom.preimage_image_eq U.val).symm := Subsingleton.elim _ _
+      rw [Scheme.Hom.appLE, this]
+      infer_instance
     rw [← Scheme.Hom.appLE_comp_appLE _ _ ⊤ (e.hom ''ᵁ U) U.val le_top
         (e.hom.preimage_image_eq _).ge,
       CommRingCat.hom_comp, h₁.cancel_right_isIso]
@@ -305,9 +307,11 @@ theorem comp_of_isOpenImmersion [IsOpenImmersion f] (H : P g) :
     P (f ≫ g) := by
   rw [eq_affineLocally P, affineLocally_iff_affineOpens_le] at H ⊢
   intro U V e
-  have : IsIso (f.appLE (f ''ᵁ V) V.val (f.preimage_image_eq _).ge) :=
-    inferInstanceAs (IsIso (f.app _ ≫
-      X.presheaf.map (eqToHom (f.preimage_image_eq _).symm).op))
+  have : IsIso (f.appLE (f ''ᵁ V) V.val (f.preimage_image_eq _).ge) := by
+    have : homOfLE (f.preimage_image_eq V.val).ge =
+        eqToHom (f.preimage_image_eq V.val).symm := Subsingleton.elim _ _
+    rw [Scheme.Hom.appLE, this]
+    infer_instance
   rw [← Scheme.Hom.appLE_comp_appLE _ _ _ (f ''ᵁ V) V.val
     (Set.image_subset_iff.mpr e) (f.preimage_image_eq _).ge,
     CommRingCat.hom_comp,

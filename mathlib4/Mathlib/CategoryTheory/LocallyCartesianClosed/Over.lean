@@ -67,7 +67,7 @@ variable {X : C} (Y Z : Over X)
 /-- The binary fan provided by `fst'` and `snd'`. -/
 abbrev binaryFan [ChosenPullbacksAlong Z.hom] : BinaryFan Y Z :=
   BinaryFan.mk (P := (pullback Z.hom ⋙ Over.map Z.hom).obj (Over.mk Y.hom))
-    (fst' Y.hom Z.hom) (snd' Y.hom Z.hom)
+    (Over.homMk (fst Y.hom Z.hom) condition) (Over.homMk (snd Y.hom Z.hom))
 
 /-- The binary fan provided by `fst'` and `snd'` is a binary product in `Over X`. -/
 def binaryFanIsBinaryProduct [ChosenPullbacksAlong Z.hom] :
@@ -121,11 +121,11 @@ lemma tensorUnit_left : (𝟙_ (Over X)).left = X := rfl
 lemma tensorUnit_hom : (𝟙_ (Over X)).hom = 𝟙 X := rfl
 
 lemma fst_eq_fst' (Y Z : Over X) :
-    CartesianMonoidalCategory.fst Y Z = fst' Y.hom Z.hom :=
+    CartesianMonoidalCategory.fst Y Z = Over.homMk (fst Y.hom Z.hom) condition :=
   rfl
 
 lemma snd_eq_snd' (Y Z : Over X) :
-    CartesianMonoidalCategory.snd Y Z = snd' Y.hom Z.hom :=
+    CartesianMonoidalCategory.snd Y Z = Over.homMk (snd Y.hom Z.hom) :=
   rfl
 
 @[simp]
@@ -357,7 +357,7 @@ iterated slice equivalence `Over (Over.mk f) ⥤ Over Y`. -/
 def toOverIteratedSliceForwardIsoPullback [ChosenPullbacks C] {X Y : C} (f : Y ⟶ X) :
     toOver (Over.mk f) ⋙ (Over.mk f).iteratedSliceForward ≅ pullback f :=
   conjugateIsoEquiv ((Over.mk f).iteratedSliceEquiv.symm.toAdjunction.comp (forgetAdjToOver _))
-  (mapPullbackAdj f) (eqToIso (Over.iteratedSliceBackward_forget (Over.mk f)))
+  (mapPullbackAdj f) (eqToIso (Over.iteratedSliceBackward_forget (Over.mk f)).symm)
 
 end ToOver
 

@@ -39,7 +39,8 @@ noncomputable def isColimitBinaryCofan (a b : Subobject X) :
       (pushout.desc (underlying.map (s.ι.app ⟨WalkingPair.left⟩))
       (underlying.map (s.ι.app ⟨WalkingPair.right⟩))
       (by ext; simp [pullback.condition])) (by cat_disch)).hom)
-    (by intros; rfl) (by intros; rfl) (by intros; rfl)
+    (by intros; exact Subsingleton.elim _ _) (by intros; exact Subsingleton.elim _ _)
+    (by intros; exact Subsingleton.elim _ _)
 
 instance : HasBinaryCoproducts (Subobject X) where
   has_colimit F := by

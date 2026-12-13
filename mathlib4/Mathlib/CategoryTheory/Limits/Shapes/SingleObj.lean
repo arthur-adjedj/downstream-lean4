@@ -63,7 +63,9 @@ induced action on `J.obj (SingleObj.star M)`. -/
 def Types.sections.equivFixedPoints :
     J.sections ≃ MulAction.fixedPoints M (J.obj (SingleObj.star M)) where
   toFun s := ⟨s.val _, s.property⟩
-  invFun p := ⟨fun _ ↦ p.val, p.property⟩
+  invFun p := ⟨fun ⟨⟩ ↦ p.val, fun {j j'} ↦ match j, j' with | ⟨⟩, ⟨⟩ => p.property⟩
+  left_inv _ := Subtype.ext (funext fun ⟨⟩ ↦ rfl)
+  right_inv _ := rfl
 
 /-- The limit of `J : SingleObj M ⥤ Type u` is equivalent to the fixed points of the
 induced action on `J.obj (SingleObj.star M)`. -/
@@ -92,11 +94,11 @@ equivalent to the quotient of `J.obj (SingleObj.star G)` by the induced action. 
 @[simps]
 def colimitTypeRelEquivOrbitRelQuotient :
     J.ColimitType ≃ MulAction.orbitRel.Quotient G (J.obj (SingleObj.star G)) where
-  toFun := Quot.lift (fun p => ⟦p.2⟧) <| fun a b h => Quotient.sound <|
-    (colimitTypeRel_iff_orbitRel J a.2 b.2).mp h
+  toFun := Quot.lift (fun ⟨⟨⟩, x⟩ => ⟦x⟧) <| fun ⟨⟨⟩, a⟩ ⟨⟨⟩, b⟩ h => Quotient.sound <|
+    (colimitTypeRel_iff_orbitRel J a b).mp h
   invFun := Quot.lift (fun x => Quot.mk _ ⟨SingleObj.star G, x⟩) <| fun a b h =>
     Quot.sound <| (colimitTypeRel_iff_orbitRel J a b).mpr h
-  left_inv := fun x => Quot.inductionOn x (fun _ ↦ rfl)
+  left_inv := fun x => Quot.inductionOn x (fun ⟨⟨⟩, _⟩ ↦ rfl)
   right_inv := fun x => Quot.inductionOn x (fun _ ↦ rfl)
 
 #adaptation_note

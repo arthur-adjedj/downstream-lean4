@@ -100,7 +100,9 @@ lemma structured_arrows_elements_sheaf_chains_bounded (c : Set (Under g s))
   have le₁ : iSup f ≤ U := iSup_le <| fun j => leOfHom j.val.hom.hom.unop
   have le₂ : ∀ i, i ∈ c → unop i.right.obj ≤ iSup f := fun i hi ↦ le_iSup f ⟨i, hi⟩
   use StructuredArrow.mk (Functor.Elements.homMk (homOfLE le₁).op (eq_app_of_locally_eq ht
-      (fun i ↦ leOfHom i.val.hom.hom.unop) (fun i ↦ (i.val.hom.map_val).symm)).symm :
+      (fun i ↦ leOfHom i.val.hom.hom.unop) (fun i ↦ (i.val.hom.map_val).symm.trans
+        (congrArg (fun k : op U ⟶ i.val.right.obj ↦ G.obj.map k s)
+          (Subsingleton.elim _ _)))).symm :
       Functor.elementsMk _ _ s ⟶ (Functor.whiskerRight g.hom
       (CategoryTheory.forget AddCommGrpCat)).mapElements.obj (Functor.elementsMk _ _ t))
   exact fun i hi => Nonempty.intro (StructuredArrow.homMk (Functor.Elements.homMk
@@ -119,6 +121,7 @@ theorem epi_of_shortExact {S : ShortComplex (Sheaf AddCommGrpCat.{u} X)} (hS : S
     (fun ⟨f⟩ ⟨g⟩ ↦ ⟨g ≫ f⟩)
   have tle : t.right.obj.unop ≤ U := leOfHom t.hom.hom.unop
   have tcomp : s |_ t.right.obj.unop = S.g.hom.app t.right.obj t.right.val :=
+    (congrArg (fun k : op U ⟶ t.right.obj ↦ S.X₃.obj.map k s) (Subsingleton.elim _ _)).trans
       t.hom.map_val
   -- We get a section `t.right.2` of `S.g` defined on an open subset `t.right.1.unop` of `U`,
   -- that is sent to the restriction of `s` by `S.g`.

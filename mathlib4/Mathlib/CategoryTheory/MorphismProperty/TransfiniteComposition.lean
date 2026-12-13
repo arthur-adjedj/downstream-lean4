@@ -251,7 +251,7 @@ attribute [local instance] IsCofiltered.isConnected
 
 include hJ in
 lemma mem_map_bot_le {j : J} (g : ⊥ ⟶ j) : W (hf.F.map g) := by
-  obtain rfl : g = homOfLE bot_le := rfl
+  obtain rfl : g = homOfLE bot_le := Subsingleton.elim _ _
   induction j using SuccOrder.limitRecOn with
   | isMin j hj =>
     obtain rfl := hj.eq_bot
@@ -407,8 +407,11 @@ variable [IsStableUnderTransfiniteComposition.{w} W]
   {X Y : C} {f : X ⟶ Y} (h : W.TransfiniteCompositionOfShape J f)
 
 lemma mem_map {i j : J} (φ : i ⟶ j) :
-    W (h.F.map φ) :=
-  W.transfiniteCompositionsOfShape_le _ _ ((h.iic j).ici ⟨i, leOfHom φ⟩).mem
+    W (h.F.map φ) := by
+  have : h.F.map φ = (h.iic j).incl.app ⟨i, leOfHom φ⟩ :=
+    congrArg h.F.map (Subsingleton.elim _ _)
+  rw [this]
+  exact W.transfiniteCompositionsOfShape_le _ _ ((h.iic j).ici ⟨i, leOfHom φ⟩).mem
 
 lemma mem_incl_app (j : J) :
     W (h.incl.app j) :=

@@ -127,14 +127,16 @@ lemma mem_ι_image_iff {x : U} {V : Opens U} : (x : X) ∈ U.ι ''ᵁ V ↔ x �
 set_option backward.isDefEq.respectTransparency false in
 instance : IsIso (U.ι.appLE U ⊤ U.ι_preimage_self.ge) := by
   simp only [ι, ofRestrict_appLE]
-  change IsIso (X.presheaf.map (eqToIso U.ι_image_top).hom.op)
+  rw [Subsingleton.elim (homOfLE _) (eqToIso U.ι_image_top).hom]
   infer_instance
 
-lemma ι_app_self : U.ι.app U = X.presheaf.map (eqToHom (X := U.ι ''ᵁ _) (by simp)).op := rfl
+lemma ι_app_self : U.ι.app U = X.presheaf.map (eqToHom (X := U.ι ''ᵁ _) (by simp)).op :=
+  congrArg (fun f ↦ X.presheaf.map (Quiver.Hom.op f)) (Subsingleton.elim _ _)
 
 lemma eq_presheaf_map_eqToHom {V W : Opens U} (e : U.ι ''ᵁ V = U.ι ''ᵁ W) :
     X.presheaf.map (eqToHom e).op =
-      U.toScheme.presheaf.map (eqToHom <| U.isOpenEmbedding.functor_obj_injective e).op := rfl
+      U.toScheme.presheaf.map (eqToHom <| U.isOpenEmbedding.functor_obj_injective e).op :=
+  congrArg (fun f ↦ X.presheaf.map (Quiver.Hom.op f)) (Subsingleton.elim _ _)
 
 @[simp]
 lemma nonempty_iff : Nonempty U.toScheme ↔ (U : Set X).Nonempty := by
@@ -673,9 +675,11 @@ theorem morphismRestrict_app {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V :
     (f ∣_ U).app V = f.app (U.ι ''ᵁ V) ≫
         X.presheaf.map (eqToHom (image_morphismRestrict_preimage f U V)).op := by
   obtain ⟨V, rfl⟩ : ∃ V', U.ι ⁻¹ᵁ U.ι ''ᵁ V' = V := ⟨_, U.ι.preimage_image_eq V⟩
-  simpa [← Functor.map_comp_assoc, ← Functor.map_comp] using!
-    congr(Y.presheaf.map (eqToHom (congr_arg (U.ι ''ᵁ ·) (U.ι.preimage_image_eq V).symm)).op ≫
+  have H := congr(Y.presheaf.map
+    (eqToHom (congr_arg (U.ι ''ᵁ ·) (U.ι.preimage_image_eq V).symm)).op ≫
       $(Scheme.Hom.congr_app (morphismRestrict_ι f U) (U.ι ''ᵁ V)))
+  simp [← Functor.map_comp_assoc, ← Functor.map_comp] at H
+  exact H.trans (congrArg (fun g ↦ f.app _ ≫ X.presheaf.map g) (Subsingleton.elim _ _))
 
 theorem morphismRestrict_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) :
     (f ∣_ U).appTop = f.app (U.ι ''ᵁ ⊤) ≫
@@ -685,7 +689,8 @@ theorem morphismRestrict_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) :
 @[simp]
 theorem morphismRestrict_app' {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : Opens U) :
     (f ∣_ U).app V = f.appLE _ _ (image_morphismRestrict_preimage f U V).le :=
-  morphismRestrict_app f U V
+  (morphismRestrict_app f U V).trans
+    (congrArg (fun g ↦ f.app _ ≫ X.presheaf.map (Quiver.Hom.op g)) (Subsingleton.elim _ _))
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]

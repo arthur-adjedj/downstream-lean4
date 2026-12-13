@@ -108,6 +108,7 @@ def isColimitOfEffectiveEpiStruct {X Y : C} (f : Y ⟶ X) (Hf : EffectiveEpiStru
       let g' : x ⟶ y := ObjectProperty.homMk (Over.homMk g)
       change F.map g' ≫ _ = _
       rw [S.w]
+      obtain ⟨_, ⟨⟨⟩⟩, _⟩ := T
       rfl
     uniq := by
       intro S m hm
@@ -221,6 +222,7 @@ def isColimitOfEffectiveEpiFamilyStruct {B : C} {α : Type*}
       let i : B ⟶ A := ObjectProperty.homMk (Over.homMk g)
       change F.map i ≫ _ = _
       rw [S.w]
+      obtain ⟨_, ⟨⟨⟩⟩, _⟩ := T
       rfl
     uniq := by
       intro S m hm; dsimp

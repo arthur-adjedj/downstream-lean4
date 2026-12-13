@@ -236,8 +236,10 @@ lemma map_ideal {U V : X.affineOpens} (h : U ≤ V) :
 
 /-- A form of `map_ideal` that is easier to rewrite with. -/
 lemma map_ideal' {U V : X.affineOpens} (h : Opposite.op V.val ⟶ .op U.val) :
-    (I.ideal V).map (X.presheaf.map h).hom = I.ideal U :=
-  map_ideal _ _
+    (I.ideal V).map (X.presheaf.map h).hom = I.ideal U := by
+  have : h = (homOfLE (leOfHom h.unop)).op := Subsingleton.elim _ _
+  rw [this]
+  exact I.map_ideal _
 
 lemma ideal_le_comap_ideal {U V : X.affineOpens} (h : U ≤ V) :
     I.ideal V ≤ (I.ideal U).comap (X.presheaf.map (homOfLE h).op).hom := by
@@ -792,7 +794,7 @@ lemma Hom.iInf_ker_openCover_map_comp_apply
     Set.image_preimage_subset (𝒰.f i) (f ⁻¹ᵁ U), ?_⟩
   apply ((𝒰.f i).appIso _).commRingCatIsoToRingEquiv.injective
   rw [map_zero, ← RingHom.coe_coe, Iso.commRingCatIsoToRingEquiv_toRingHom, Scheme.Hom.appIso_hom']
-  simp only [homOfLE_leOfHom, Scheme.Hom.app_eq_appLE, ← RingHom.comp_apply,
+  simp only [Scheme.Hom.app_eq_appLE, ← RingHom.comp_apply,
     ← CommRingCat.hom_comp, Scheme.Hom.appLE_map, Scheme.Hom.appLE_comp_appLE]
   simpa [Scheme.Hom.appLE] using! ideal_ker_le _ _ (Ideal.mem_iInf.mp hs i)
 
@@ -823,7 +825,9 @@ lemma ker_morphismRestrict_ideal (f : X.Hom Y) [QuasiCompact f]
     (U : Y.Opens) (V : U.toScheme.affineOpens) :
     (f ∣_ U).ker.ideal V = f.ker.ideal ⟨U.ι ''ᵁ V, V.property.image_of_isOpenImmersion _⟩ := by
   ext x
-  simpa [Scheme.Hom.appLE] using! map_eq_zero_iff _
+  have e : homOfLE (image_morphismRestrict_preimage f U V).le =
+      eqToHom (image_morphismRestrict_preimage f U V) := Subsingleton.elim _ _
+  simpa [Scheme.Hom.appLE, e] using! map_eq_zero_iff _
     (ConcreteCategory.bijective_of_isIso
       (X.presheaf.map (eqToHom (image_morphismRestrict_preimage f U V)).op)).1
 

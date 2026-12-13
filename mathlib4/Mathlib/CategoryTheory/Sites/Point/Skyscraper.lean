@@ -159,7 +159,7 @@ private lemma isSheaf_skyscraperPresheaf_aux
       ∀ ⦃Y : C⦄ (g : Y ⟶ X) (hg : R g) (y : Φ.fiber.obj Y) (hy : Φ.fiber.map g y = x),
         s.π.app (op (Presieve.categoryMk _ _ hg)) ≫ Pi.π _ y = l by
     choose l hl using this
-    exact ⟨Pi.lift l, fun j y ↦ by simpa using! (hl _ j.obj.hom  j.property y rfl).symm⟩
+    exact ⟨Pi.lift l, fun ⟨⟨_, ⟨⟨⟩⟩, g⟩, hg⟩ y ↦ by simpa using! (hl _ g hg y rfl).symm⟩
   intro x
   obtain ⟨Y₁, f₁, hf₁, y₁, hy₁⟩ := Φ.jointly_surjective _ hR x
   refine ⟨s.π.app (op (Presieve.categoryMk _ _ hf₁)) ≫ Pi.π _ y₁,

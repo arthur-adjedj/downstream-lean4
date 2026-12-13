@@ -80,8 +80,10 @@ def structuredArrowRightwardsOpEquivalence :
       w.CostructuredArrowDownwards g.unop where
   functor := structuredArrowRightwardsOpEquivalence.functor w g
   inverse := structuredArrowRightwardsOpEquivalence.inverse w g
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun X ↦ Iso.op (StructuredArrow.isoMk
+    (CostructuredArrow.isoMk (Iso.refl _)))) (fun f ↦ Quiver.Hom.unop_inj (by cat_disch))
+  counitIso := NatIso.ofComponents (fun X ↦ CostructuredArrow.isoMk
+    (StructuredArrow.isoMk (Iso.refl _)))
 
 end
 

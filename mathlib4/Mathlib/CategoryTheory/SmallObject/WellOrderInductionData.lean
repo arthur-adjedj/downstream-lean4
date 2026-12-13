@@ -273,7 +273,9 @@ variable [WellFoundedLT J]
 this is the section of `F` that is determined by `val₀ : F.obj (op ⊥)` -/
 noncomputable def sectionsMk (val₀ : F.obj (op ⊥)) : F.sections where
   val j := (default : d.Extension val₀ j.unop).val
-  property := fun f ↦ by apply Extension.compatibility
+  property := fun f ↦ by
+    rw [show f = (homOfLE (leOfHom f.unop)).op from Quiver.Hom.unop_inj (Subsingleton.elim _ _)]
+    apply Extension.compatibility
 
 lemma sectionsMk_val_op_bot (val₀ : F.obj (op ⊥)) :
     (d.sectionsMk val₀).val (op ⊥) = val₀ := by

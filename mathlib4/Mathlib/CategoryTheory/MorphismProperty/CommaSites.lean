@@ -51,7 +51,17 @@ lemma exists_map_eq_of_presieve (K : Precoverage C) (H : K ≤ P.precoverage)
     ⟨𝒰.I₀, fun i ↦ Over.mk _ (𝒰.X i).hom ?_, fun i ↦ Over.homMk (𝒰.f i).left (by simp) trivial⟩
   · use 𝒱.presieve₀
     rw [Presieve.map_ofArrows]
-    rfl
+    have key {I : Type _} {T : CategoryTheory.Over S} (Y : I → CategoryTheory.Over S)
+        (f : ∀ i, Y i ⟶ T) :
+        Presieve.ofArrows (fun i ↦ CategoryTheory.Over.mk (Y i).hom)
+          (fun i ↦ CategoryTheory.Over.homMk (f i).left (by simp)) = Presieve.ofArrows Y f := by
+      obtain ⟨Z, g, rfl⟩ : ∃ (Z : I → C) (g : ∀ i, Z i ⟶ S),
+          Y = fun i ↦ CategoryTheory.Over.mk (g i) :=
+        ⟨fun i ↦ (Y i).left, fun i ↦ (Y i).hom, funext fun i ↦ CostructuredArrow.eq_mk _⟩
+      congr 1
+      ext i : 2
+      rfl
+    exact key _ _
   · rw [← CategoryTheory.Over.w (𝒰.f i)]
     exact P.comp_mem _ _ (H _ 𝒰.mem₀ ⟨⟨i⟩⟩) X.prop
 

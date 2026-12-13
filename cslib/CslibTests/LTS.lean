@@ -61,7 +61,7 @@ def natInfiniteExecution : ωSequence ℕ := ⟨fun n => n⟩
 def τSequence : ωSequence TLabel := ⟨fun _ => .τ⟩
 
 theorem τSequence_divergentTrace : LTS.DivergentTrace τSequence := by
-  simp [LTS.DivergentTrace]
+  simp [LTS.DivergentTrace, τSequence, HasTau.τ]
 
 example : natDivLTS.Divergent 0 := by
   use natInfiniteExecution, τSequence

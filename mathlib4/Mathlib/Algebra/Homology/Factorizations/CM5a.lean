@@ -529,7 +529,9 @@ noncomputable abbrev cochainComplexFunctor : ℕᵒᵖ ⥤ CochainComplex C ℤ 
 
 lemma isEventuallyConstantTo (i : ℤ) (q : ℕ) (h : i ≤ n₀ + q := by lia) :
     (cochainComplexFunctor f n₀ ⋙ eval _ _ i).IsEventuallyConstantTo (op q) :=
-  fun _ _ ↦ isIso_functor_map_hom_h_f _ _ _ _ (by lia)
+  fun _ g ↦ by
+    rw [Subsingleton.elim g (homOfLE (leOfHom g.unop)).op]
+    exact isIso_functor_map_hom_h_f f n₀ (leOfHom g.unop) i h
 
 instance (i : ℤ) : HasLimit (cochainComplexFunctor f n₀ ⋙ eval _ _ i) :=
   (isEventuallyConstantTo f n₀ i (n₀ - i).natAbs).hasLimit

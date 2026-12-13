@@ -25,10 +25,12 @@ name = "Cslib"
 
 [[lean_lib]]
 name = "CslibTests"
-leanOptions = {weak.linter.style.header = false}
 # The test files do not use the module system, but they import Mathlib, whose package sets
 # `requiresModuleSystem`.
 allowNonModules = true
+# `notation3` (used by the `lts` and `reduction_sys` attributes) generates a Verso docstring, which
+# triggers "Code element could be more specific" suggestions in files not using the module system.
+leanOptions = {weak.linter.style.header = false, doc.verso.suggestions = false}
 
 [[lean_exe]]
 name = "checkInitImports"

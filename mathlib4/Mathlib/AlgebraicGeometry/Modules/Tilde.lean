@@ -531,7 +531,8 @@ def pushforwardCompModulesSpecToSheafIso :
       modulesSpecToSheaf ⋙ TopCat.Sheaf.pushforward (ModuleCat S) (Spec.map φ).base ⋙
       sheafCompose _ (ModuleCat.restrictScalars φ.hom) :=
   (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (SheafOfModules.pushforwardCompForgetToSheafModuleCat _ _ _
+    Functor.isoWhiskerRight (SheafOfModules.pushforwardCompForgetToSheafModuleCat
+      (Spec.map φ).toRingCatSheafHom (.op ⊤) (initialOpOfTerminal isTerminalTop)
     (initialOpOfTerminal isTerminalTop)) _ ≪≫ Functor.associator _ _ _ ≪≫
     (Functor.isoWhiskerLeft _ (Functor.associator _ _ _)) ≪≫
     Functor.isoWhiskerLeft _ (Scheme.Modules.sheafComposePushforwardComp φ) ≪≫

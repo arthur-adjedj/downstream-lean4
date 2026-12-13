@@ -104,6 +104,7 @@ noncomputable def topCatAdjunctionCounitEquiv (X : TopCat.{u + 1}) :
     X.toCondensedSet.toTopCat ≃ X where
   toFun := topCatAdjunctionCounit X
   invFun x := ContinuousMap.const _ x
+  left_inv x := ContinuousMap.ext fun ⟨⟩ ↦ rfl
 
 lemma topCatAdjunctionCounit_bijective (X : TopCat.{u + 1}) :
     Function.Bijective (topCatAdjunctionCounit X) :=
@@ -135,8 +136,10 @@ noncomputable def topCatAdjunction : condensedSetToTopCat.{u} ⊣ topCatToConden
   unit.app := topCatAdjunctionUnit
   counit.app := topCatAdjunctionCounit
   left_triangle_components Y := by
-    ext
-    change Y.obj.map (𝟙 _) _ = _
+    ext x
+    have h : (of PUnit.{u}).const PUnit.unit = 𝟙 _ := by ext
+    change Y.obj.map ((of PUnit.{u}).const PUnit.unit).op x = _
+    rw [h]
     simp
 
 instance (X : TopCat) : Epi (topCatAdjunction.counit.app X) := by

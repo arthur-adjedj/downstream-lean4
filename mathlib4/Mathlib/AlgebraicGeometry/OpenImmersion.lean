@@ -239,7 +239,8 @@ theorem appIso_hom (U) :
 /-- A variant of `appIso_hom` that uses `Hom.appLE`. -/
 theorem appIso_hom' (U) :
     (f.appIso U).hom = f.appLE (f ''ᵁ U) U (preimage_image_eq f U).ge :=
-  f.appIso_hom U
+  (f.appIso_hom U).trans
+    (congrArg (fun i ↦ f.app _ ≫ X.presheaf.map i) (Subsingleton.elim _ _))
 
 @[reassoc (attr := simp)]
 lemma appIso_hom_naturality {U V : X.Opens} (i : op U ⟶ op V) :
@@ -258,7 +259,7 @@ theorem app_appIso_inv (U) :
 theorem app_invApp' (U) (hU : U ≤ f.opensRange) :
     f.app U ≫ (f.appIso (f ⁻¹ᵁ U)).inv =
       Y.presheaf.map (eqToHom (Opens.ext <| by simpa [Set.image_preimage_eq_inter_range])).op :=
-  PresheafedSpace.IsOpenImmersion.app_invApp _ _
+  (f.app_appIso_inv U).trans (congrArg Y.presheaf.map (Subsingleton.elim _ _))
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp), elementwise nosimp]

@@ -112,7 +112,7 @@ def FGAlgCat.equivUnder (R : CommRingCat.{u}) :
   inverse.map {A B} f := ObjectProperty.homMk ((commAlgCatEquivUnder R).inverse.map f.hom)
   unitIso := NatIso.ofComponents fun A ↦
     ObjectProperty.isoMk _ (CommAlgCat.isoMk (.ofCommutes (.refl A.obj) fun _ ↦ rfl))
-  counitIso := .refl _
+  counitIso := NatIso.ofComponents fun A ↦ MorphismProperty.Under.isoMk (.refl _)
 
 variable {Q : MorphismProperty CommRingCat.{u}}
 

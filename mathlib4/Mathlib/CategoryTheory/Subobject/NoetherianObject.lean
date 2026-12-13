@@ -93,7 +93,10 @@ lemma isNoetherianObject_iff_isEventuallyConstant :
   refine ⟨fun h G ↦ ?_, fun h F ↦ ?_⟩
   · obtain ⟨n, hn⟩ := h (G ⋙ (Subobject.equivMonoOver _).inverse).toOrderHom
     refine ⟨n, fun m hm ↦ ?_⟩
-    rw [MonoOver.isIso_iff_subobjectMk_eq]
+    have key (k : ℕ) : Subobject.mk (G.obj k).obj.hom =
+        (G ⋙ (Subobject.equivMonoOver _).inverse).toOrderHom k :=
+      Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _)⟩
+    rw [MonoOver.isIso_iff_subobjectMk_eq, key, key]
     exact hn m (leOfHom hm)
   · obtain ⟨n, hn⟩ := h (F.monotone.functor ⋙ Subobject.representative)
     refine ⟨n, fun m hm ↦ ?_⟩

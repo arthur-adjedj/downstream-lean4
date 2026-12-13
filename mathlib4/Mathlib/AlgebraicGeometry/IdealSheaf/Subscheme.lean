@@ -760,16 +760,33 @@ lemma Hom.stalkFunctor_toImage_injective [QuasiCompact f] (x) :
   rintro _ ⟨U, hU, rfl⟩
   exact f.toImage_app_injective ⟨U, hU⟩
 
+open IdealSheafData in
+/-- The component of the counit of `kerAdjunction`. It is a separate definition because
+inlining it in `kerAdjunction` makes the kernel typecheck the adjunction very slowly. -/
+noncomputable def kerAdjunctionCounitApp (Y : Scheme.{u}) (f : (Over Y)ᵒᵖ) :
+    (Y.kerFunctor ⋙ (subschemeFunctor Y).rightOp).obj f ⟶ (𝟭 _).obj f :=
+  (Over.homMk f.unop.hom.toImage f.unop.hom.toImage_imageι).op
+
 set_option backward.defeqAttrib.useBackward true in
 open IdealSheafData in
 /-- The adjunction between `Y.IdealSheafData` and `(Over Y)ᵒᵖ` given by taking kernels. -/
-@[simps]
 noncomputable
 def kerAdjunction (Y : Scheme.{u}) : (subschemeFunctor Y).rightOp ⊣ Y.kerFunctor where
   unit.app I := eqToHom (by simp)
-  counit.app f := (Over.homMk f.unop.hom.toImage f.unop.hom.toImage_imageι).op
-  counit.naturality _ _ _ := Quiver.Hom.unop_inj (by ext1; simp [← cancel_mono (subschemeι _)])
-  left_triangle_components I := Quiver.Hom.unop_inj (by ext1; simp [← cancel_mono (subschemeι _)])
+  counit.app := kerAdjunctionCounitApp Y
+  counit.naturality _ _ _ := Quiver.Hom.unop_inj (by
+    ext1; simp [kerAdjunctionCounitApp, ← cancel_mono (subschemeι _)])
+  left_triangle_components I := Quiver.Hom.unop_inj (by
+    ext1; simp [kerAdjunctionCounitApp, ← cancel_mono (subschemeι _)])
+
+@[simp]
+lemma kerAdjunction_unit_app (Y : Scheme.{u}) (I : IdealSheafData Y) :
+    Y.kerAdjunction.unit.app I = eqToHom (by simp) := rfl
+
+@[simp]
+lemma kerAdjunction_counit_app (Y : Scheme.{u}) (f : (Over Y)ᵒᵖ) :
+    Y.kerAdjunction.counit.app f =
+      (Over.homMk f.unop.hom.toImage f.unop.hom.toImage_imageι).op := rfl
 
 instance : (IdealSheafData.subschemeFunctor Y).Full :=
   have : IsIso Y.kerAdjunction.rightOp.counit := by

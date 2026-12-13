@@ -86,9 +86,8 @@ lemma Presheaf.isPullback_χ_truth (m : F ⟶ G) [Mono m] :
   rw [Types.isPullback_iff]
   refine ⟨congr(($(comp_χ_eq m)).app X), ?_, ?_⟩
   · simpa using! (mono_iff_injective (m.app X)).mp (inferInstance)
-  · simp only [Functor.const_obj_obj, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, truth_app,
-      forall_const]
-    intro p hp
+  · simp only [Functor.const_obj_obj, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, truth_app]
+    intro p ⟨⟩ hp
     simpa [eq_comm] using! congr($(hp).arrows (𝟙 _))
 
 set_option backward.isDefEq.respectTransparency false in
@@ -96,8 +95,8 @@ lemma Presheaf.χ_unique (m : F ⟶ G) (χ' : G ⟶ Functor.sieves C)
     (hχ' : IsPullback m ((Functor.isTerminalConst _ Types.isTerminalPUnit).from _) χ' (truth C)) :
     χ' = χ m := by
   ext X x
-  simp only [IsPullback.iff_app, Functor.const_obj_obj, truth_app, Types.isPullback_iff, and_true,
-    TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, forall_const, forall_and] at hχ'
+  simp only [IsPullback.iff_app, Functor.const_obj_obj, truth_app, Types.isPullback_iff,
+    TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, forall_and] at hχ'
   obtain ⟨h₁, h₂, h₃⟩ := hχ'
   refine Sieve.ext fun Y f => ?_
   simp only [χ_app, Opposite.op_unop]
@@ -107,7 +106,7 @@ lemma Presheaf.χ_unique (m : F ⟶ G) (χ' : G ⟶ Functor.sieves C)
   rw [← dsimp% this, ← dsimp% NatTrans.naturality_apply χ' f.op x]
   constructor
   · intro h
-    obtain ⟨z, hz⟩ := h₃ _ _ h
+    obtain ⟨z, hz, -⟩ := h₃ _ _ ⟨⟩ h
     use z, hz.symm
   · rintro ⟨a, h⟩
     rw [h]

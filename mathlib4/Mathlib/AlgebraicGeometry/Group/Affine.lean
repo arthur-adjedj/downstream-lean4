@@ -433,12 +433,18 @@ instance [Bialgebra R T] :
     ext
     rw [← cancel_mono (pullbackSpecIso' ..).inv]
     ext
-    · simp [Scheme.monObjAsOverPullback_one, ε_algSpec_left (R := ↧_),
-        pullbackSpecIso', specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    -- We first push `Over.Hom.left` inside the compositions: rewriting with `Functor.map_comp`
+    -- and `Category.assoc` in `Over (Spec ↧S)` produces terms that are slow to typecheck.
+    · simp only [Over.tensorUnit_left, specOverSpec_over, monObjAsOverPullback_one, one_def,
+        Over.comp_left, Category.assoc]
+      simp [ε_algSpec_left (R := ↧_),
+        pullbackSpecIso', ← Spec.map_comp, ← CommRingCat.ofHom_comp,
         AlgHom.toUnder, Under.homMk_right, Bialgebra.TensorProduct.counitAlgHom_def,
         AlgHom.comp_toRingHom, RingHom.comp_assoc]
-    · simp [Scheme.monObjAsOverPullback_one, ε_algSpec_left (R := ↧_),
-        pullbackSpecIso', specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    · simp only [Over.tensorUnit_left, specOverSpec_over, monObjAsOverPullback_one, one_def,
+        Over.comp_left, Category.assoc]
+      simp [ε_algSpec_left (R := ↧_),
+        pullbackSpecIso', ← Spec.map_comp, ← CommRingCat.ofHom_comp,
         AlgHom.toUnder, Under.homMk_right,
         ← AlgHom.coe_restrictScalars R (Bialgebra.counitAlgHom S _), -AlgHom.coe_restrictScalars,
         ← AlgHom.comp_toRingHom, Bialgebra.counitAlgHom_comp_includeRight]

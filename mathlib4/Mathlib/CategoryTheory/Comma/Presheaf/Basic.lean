@@ -551,7 +551,9 @@ lemma counitForward_naturality₂ (s t : (CostructuredArrow yoneda A)ᵒᵖ) (f 
     counitForward F s.unop (F.map f x) =
       OverArrows.map₂ (counitForward F t.unop x) f.unop.left (by simp) := by
   refine OverArrows.ext <| YonedaCollection.ext (by simp) ?_
-  simp
+  simp only [OverArrows.map₂_val, yonedaCollectionPresheaf_obj, yonedaCollectionPresheaf_map,
+    Quiver.Hom.unop_op, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, YonedaCollection.map₂_snd,
+    Functor.map_comp, comp_apply, counitForward_val_snd, op_unop, eqToHom_map_comp_apply]
   simp only [← ConcreteCategory.comp_apply, ← F.map_comp]
   congr 2
   congr 1

@@ -367,7 +367,8 @@ variable {P : TopCat.{u} → Prop}
 def isTerminalPUnit [HasProp P PUnit.{u}] :
     IsTerminal (CompHausLike.of P PUnit.{u}) :=
   haveI : ∀ X, Unique (X ⟶ CompHausLike.of P PUnit.{u}) := fun _ ↦
-    ⟨⟨ofHom _ ⟨fun _ ↦ PUnit.unit, continuous_const⟩⟩, fun _ ↦ rfl⟩
+    ⟨⟨ofHom _ ⟨fun _ ↦ PUnit.unit, continuous_const⟩⟩,
+      fun _ ↦ ConcreteCategory.hom_ext _ _ fun _ ↦ Subsingleton.elim _ _⟩
   Limits.IsTerminal.ofUnique _
 
 end Terminal

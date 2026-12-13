@@ -155,7 +155,7 @@ lemma overEquiv_generate {X : C} {Y : Over X} (R : Presieve Y) :
     exact ⟨W.left, u.left, v.left, ⟨W, v, 𝟙 _, hv, by simp⟩, congr($(huv).left)⟩
   · rw [generate_le_iff]
     rintro Z g ⟨W, u, v, hu, rfl⟩
-    exact (overEquiv_iff _ _).mpr ⟨W, Over.homMk v, u, hu, rfl⟩
+    exact (overEquiv_iff _ _).mpr ⟨W, Over.homMk v, u, hu, by ext; rfl⟩
 
 lemma overEquiv_symm_generate {X : C} {Y : Over X} (R : Presieve Y.left) :
     (overEquiv Y).symm (.generate R) =

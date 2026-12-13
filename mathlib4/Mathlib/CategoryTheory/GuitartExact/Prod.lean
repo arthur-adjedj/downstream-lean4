@@ -90,8 +90,11 @@ def prodEquivalence {Y₂ : C₂ × D₂} {Y₃ : C₃ × D₃} (g : (R.prod R')
       (StructuredArrowRightwards w g.1) × (StructuredArrowRightwards w' g.2) where
   functor := prodEquivalence.functor w w' g
   inverse := prodEquivalence.inverse w w' g
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun X ↦ StructuredArrow.isoMk
+    (CostructuredArrow.isoMk (Iso.refl _)))
+  counitIso := NatIso.ofComponents (fun X ↦ Iso.prod
+    (StructuredArrow.isoMk (CostructuredArrow.isoMk (Iso.refl _)))
+    (StructuredArrow.isoMk (CostructuredArrow.isoMk (Iso.refl _))))
 
 end StructuredArrowRightwards
 

@@ -174,8 +174,10 @@ the obvious equivalence of categories
 def equivalenceJ : w.StructuredArrowRightwards g ≌ w.CostructuredArrowDownwards g where
   functor := EquivalenceJ.functor w g
   inverse := EquivalenceJ.inverse w g
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun X ↦ StructuredArrow.isoMk
+    (CostructuredArrow.isoMk (Iso.refl _)))
+  counitIso := NatIso.ofComponents (fun X ↦ CostructuredArrow.isoMk
+    (StructuredArrow.isoMk (Iso.refl _)))
 
 lemma isConnected_rightwards_iff_downwards :
     IsConnected (w.StructuredArrowRightwards g) ↔ IsConnected (w.CostructuredArrowDownwards g) :=
@@ -227,11 +229,13 @@ lemma guitartExact_iff_isConnected_downwards :
 instance [hw : w.GuitartExact] {X₃ : C₃} (g : CostructuredArrow R (B.obj X₃)) :
     IsConnected (StructuredArrow g (w.costructuredArrowRightwards X₃)) := by
   rw [guitartExact_iff_isConnected_rightwards] at hw
+  obtain ⟨_, g, rfl⟩ := g.mk_surjective
   apply hw
 
 instance [hw : w.GuitartExact] {X₂ : C₂} (g : StructuredArrow (R.obj X₂) B) :
     IsConnected (CostructuredArrow (w.structuredArrowDownwards X₂) g) := by
   rw [guitartExact_iff_isConnected_downwards] at hw
+  obtain ⟨_, g, rfl⟩ := g.mk_surjective
   apply hw
 
 lemma costructuredArrowRightwards_final_iff_of_iso {X₃ X₃' : C₃} (e : X₃ ≅ X₃') :

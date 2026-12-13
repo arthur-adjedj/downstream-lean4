@@ -63,7 +63,7 @@ def raiseCone [IsConnected J] {B : D} {F : J ⥤ CostructuredArrow K B}
   π.naturality X Y f := by
     apply CommaMorphism.ext
     · simpa using (c.w f).symm
-    · simp
+    · exact Subsingleton.elim _ _
 
 theorem mapCone_raiseCone [IsConnected J] {B : D} {F : J ⥤ CostructuredArrow K B}
     (c : Cone (F ⋙ CostructuredArrow.proj K B)) :

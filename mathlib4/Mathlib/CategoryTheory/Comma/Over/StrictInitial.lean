@@ -40,7 +40,7 @@ def overEquivOfIsInitial [HasStrictInitialObjects C] (X : C) (h : IsInitial X) :
   unitIso := NatIso.ofComponents fun A ↦
     haveI := h.isIso_to A.hom
     Over.isoMk (asIso A.hom)
-  counitIso := Iso.refl _
+  counitIso := Functor.punitExt _ _
 
 /-- If `C` has strict terminal objects and `X` is a terminal object, the category
 `Under X` is equivalent to a point. -/
@@ -50,7 +50,7 @@ def underEquivOfIsTerminal [HasStrictTerminalObjects C] (X : C) (h : IsTerminal 
     Under X ≌ Discrete PUnit.{w} where
   functor := Functor.star _
   inverse := Functor.fromPUnit (.mk (𝟙 X))
-  counitIso := Iso.refl _
+  counitIso := Functor.punitExt _ _
   unitIso := NatIso.ofComponents fun A ↦
     haveI := h.isIso_from A.hom
     Under.isoMk (asIso A.hom).symm
@@ -68,7 +68,7 @@ def MorphismProperty.overEquivOfIsInitial [HasStrictInitialObjects C] (X : C) (h
   unitIso := NatIso.ofComponents fun A ↦
     haveI := h.isIso_to A.hom
     Over.isoMk (asIso A.hom)
-  counitIso := Iso.refl _
+  counitIso := Functor.punitExt _ _
 
 /-- If `C` has strict terminal objects and `X` is a terminal object, the category
 `P.Under Q X` is equivalent to a point. -/
@@ -79,7 +79,7 @@ def MorphismProperty.underEquivOfIsTerminal [HasStrictTerminalObjects C] (X : C)
     P.Under Q X ≌ Discrete PUnit.{w} where
   functor := Functor.star _
   inverse := Functor.fromPUnit (.mk _ (𝟙 X) (P.id_mem _))
-  counitIso := Iso.refl _
+  counitIso := Functor.punitExt _ _
   unitIso := NatIso.ofComponents fun A ↦
     haveI := h.isIso_from A.hom
     Under.isoMk (asIso A.hom).symm

@@ -284,15 +284,15 @@ set_option backward.isDefEq.respectTransparency.types false in
 def embedding : C ⥤ Mat_ C where
   obj X := ⟨PUnit, fun _ => X⟩
   map f _ _ := f
-  map_id _ := by ext ⟨⟩; simp
-  map_comp _ _ := by ext ⟨⟩; simp
+  map_id _ := by ext ⟨⟩ ⟨⟩; simp
+  map_comp _ _ := by ext ⟨⟩ ⟨⟩; simp
 
 namespace Embedding
 
 instance : (embedding C).Faithful where
   map_injective h := congr($h PUnit.unit PUnit.unit)
 
-instance : (embedding C).Full where map_surjective f := ⟨f PUnit.unit PUnit.unit, rfl⟩
+instance : (embedding C).Full where map_surjective f := ⟨f PUnit.unit PUnit.unit, by ext ⟨⟩ ⟨⟩; rfl⟩
 
 instance : Functor.Additive (embedding C) where
 
@@ -428,7 +428,9 @@ def embeddingLiftIso (F : C ⥤ D) [Functor.Additive F] : embedding C ⋙ lift F
   NatIso.ofComponents
     (fun X =>
       { hom := biproduct.desc fun _ => 𝟙 (F.obj X)
-        inv := biproduct.lift fun _ => 𝟙 (F.obj X) })
+        inv := biproduct.lift fun _ => 𝟙 (F.obj X)
+        hom_inv_id := biproduct.hom_ext' _ _ fun ⟨⟩ ↦ biproduct.hom_ext _ _ fun ⟨⟩ ↦ by simp })
+    (fun f ↦ biproduct.hom_ext' _ _ fun ⟨⟩ ↦ by simp)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.defeqAttrib.useBackward true in

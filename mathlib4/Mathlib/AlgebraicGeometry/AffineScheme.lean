@@ -355,7 +355,8 @@ lemma Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top {X : Scheme} (U : X.Opens) 
 @[simp]
 lemma Scheme.Opens.toSpecΓ_top {X : Scheme} :
     (⊤ : X.Opens).toSpecΓ = (⊤ : X.Opens).ι ≫ X.toSpecΓ := by
-  simp [Scheme.Opens.toSpecΓ, toSpecΓ_naturality]; rfl
+  simp only [Scheme.Opens.toSpecΓ, Scheme.Opens.ι_app, toSpecΓ_naturality]
+  exact congrArg (fun g ↦ _ ≫ Spec.map (X.presheaf.map g)) (Subsingleton.elim _ _)
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
@@ -739,7 +740,9 @@ def appBasicOpenIsoAwayMap {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
 include hU in
 theorem isLocalization_of_eq_basicOpen {V : X.Opens} (i : V ⟶ U) (e : V = X.basicOpen f) :
     @IsLocalization.Away _ _ f Γ(X, V) _ (X.presheaf.map i.op).hom.toAlgebra := by
-  subst e; exact isLocalization_basicOpen hU f
+  subst e
+  obtain rfl : i = homOfLE (X.basicOpen_le f) := Subsingleton.elim _ _
+  exact isLocalization_basicOpen hU f
 
 instance _root_.AlgebraicGeometry.Γ_restrict_isLocalization
     (X : Scheme.{u}) [IsAffine X] (r : Γ(X, ⊤)) :
@@ -1150,8 +1153,9 @@ lemma Opens.toSpecΓ_preimage_basicOpen {X : Scheme.{u}} (U : X.Opens) (r : Γ(X
   rw [← Scheme.basicOpen_res_eq _ _ (eqToHom U.ι_preimage_self.symm).op,
     ← ConcreteCategory.comp_apply]
   congr 3
-  simp [← Functor.map_comp]
-  rfl
+  simp only [topIso_inv, Functor.op_obj, eqToHom_op, toScheme_presheaf_map, eqToHom_unop,
+    ← Functor.map_comp]
+  exact congrArg (fun g ↦ X.presheaf.map g) (Subsingleton.elim _ _)
 
 open Set.Notation in
 lemma Opens.toSpecΓ_preimage_zeroLocus {X : Scheme.{u}} (U : X.Opens) (s : Set Γ(X, U)) :

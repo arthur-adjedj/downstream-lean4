@@ -73,7 +73,7 @@ instance (x : X) : Inhabited (OpenNhds x) :=
 @[macro_inline]
 instance opensNhds.instFunLike : FunLike (U ⟶ V) U.val V.val where
   coe f := Set.inclusion f.le
-  coe_injective := by rintro ⟨⟨_⟩⟩ _ _; congr!
+  coe_injective _ _ _ := Subsingleton.elim _ _
 
 @[simp] lemma apply_mk (f : U ⟶ V) (y : X) (hy) : f ⟨y, hy⟩ = ⟨y, f.le hy⟩ := rfl
 

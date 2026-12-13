@@ -370,6 +370,7 @@ lemma fac (j : J) : lift s ≫ (coneFunctorEnrichedHom V F₁ F₂).π.app j = s
     eHomWhiskerLeft_id, comp_id, ← this, Under.map_obj_right, Under.mk_right]
   congr
   simp [Under.map, Comma.mapLeft]
+  obtain ⟨⟨⟨⟩⟩, _, _⟩ := k
   rfl
 
 end isLimitConeFunctorEnrichedHom

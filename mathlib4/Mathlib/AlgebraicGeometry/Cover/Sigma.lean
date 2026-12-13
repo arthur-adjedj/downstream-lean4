@@ -75,7 +75,7 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable def sigmaFunctor : S.Cover (precoverage P) ⥤ S.Cover (precoverage P) where
   obj 𝒰 := 𝒰.sigma
   map f := Scheme.Cover.Hom.sigma f
-  map_id 𝒰 := PreZeroHypercover.Hom.ext rfl <| by
+  map_id 𝒰 := PreZeroHypercover.Hom.ext (funext fun ⟨⟩ ↦ rfl) <| by
     simp only [sigma_I₀, sigma_X, heq_eq_eq]
     ext j : 1
     exact Sigma.hom_ext _ _ (by simp)

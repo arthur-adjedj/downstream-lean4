@@ -107,6 +107,8 @@ def conesEquivSieveCompatibleFamily :
         rw [id_comp, ← this]
         convert rfl
         simp only [Over.w] }
+  left_inv _ := NatTrans.ext (funext fun ⟨⟨⟨_, ⟨⟨⟩⟩, _⟩, _⟩⟩ ↦ rfl)
+  right_inv _ := rfl
 
 variable {P S E}
 variable {x : FamilyOfElements (P ⋙ coyoneda.obj E) S.arrows} (hx : SieveCompatible x)

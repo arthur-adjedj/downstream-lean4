@@ -61,7 +61,8 @@ end GrpTypeEquivalenceGrp
 noncomputable def grpTypeEquivalenceGrp : Grp (Type u) ≌ GrpCat.{u} where
   functor := GrpTypeEquivalenceGrp.functor
   inverse := GrpTypeEquivalenceGrp.inverse
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents
+    (fun A => Grp.mkIso (Iso.refl _) (by ext ⟨⟩; rfl) (by ext ⟨_, _⟩; rfl)) (by cat_disch)
   counitIso := NatIso.ofComponents
     (fun A => MulEquiv.toGrpIso { Equiv.refl _ with map_mul' := fun _ _ => rfl })
     (by cat_disch)

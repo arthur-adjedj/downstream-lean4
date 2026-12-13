@@ -126,7 +126,11 @@ def pushforward : KSheaf A X ⥤ KSheaf A Y :=
 
 /-- The isomorphism between the pushforwad of identity and the identity functor -/
 def pushforwardId [LocallyCompactSpace X] :
-    pushforward (𝟙 X) isProperMap_id ≅ 𝟭 (KSheaf A X) := Iso.refl _
+    pushforward (𝟙 X) isProperMap_id ≅ 𝟭 (KSheaf A X) :=
+  NatIso.ofComponents (fun F ↦ ObjectProperty.isoMk _
+    (NatIso.ofComponents (fun K ↦ Iso.refl _) (fun f ↦ (Category.comp_id _).trans
+      ((congrArg F.obj.map (Subsingleton.elim _ _)).trans (Category.id_comp _).symm))))
+    (fun f ↦ by ext K; exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
 /-- The isomorphism between the pushforwad of a composition and the composition of pushforwards -/
 def pushforwardComp {Z : TopCat.{w}} [T2Space Z] [LocallyCompactSpace Z] {g : Y ⟶ Z}

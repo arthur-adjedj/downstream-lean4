@@ -112,6 +112,8 @@ of open sets below some `U i`.
 def pairwiseToOpensLeCover : Pairwise ι ⥤ OpensLeCover U where
   obj := pairwiseToOpensLeCoverObj U
   map {_ _} i := pairwiseToOpensLeCoverMap U i
+  map_id _ := ObjectProperty.hom_ext _ (Subsingleton.elim _ _)
+  map_comp _ _ := ObjectProperty.hom_ext _ (Subsingleton.elim _ _)
 
 instance (V : OpensLeCover U) : Nonempty (StructuredArrow V (pairwiseToOpensLeCover U)) :=
   ⟨StructuredArrow.mk (Y := single V.index) (ObjectProperty.homMk V.homToIndex)⟩

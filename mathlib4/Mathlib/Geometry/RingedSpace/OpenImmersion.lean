@@ -213,6 +213,7 @@ theorem app_invApp (U : Opens Y) :
           op U ⟶ op (opensFunctor f |>.obj ((Opens.map f.base).obj U))) := by
   rw [invApp, ← Category.assoc, IsIso.comp_inv_eq, f.c.naturality]
   congr
+  exact Subsingleton.elim _ _
 
 /-- A variant of `app_inv_app` that gives an `eqToHom` instead of `homOfLe`. -/
 @[reassoc]
@@ -224,7 +225,7 @@ theorem app_inv_app' (U : Opens Y) (hU : (U : Set Y) ⊆ Set.range f.base) :
               (Set.image_preimage_eq_inter_range (f := f.base) (t := U.carrier)).symm ▸
                 Set.subset_inter_iff.mpr ⟨fun _ h => h, hU⟩)).op := by
   simp only [app_invApp, Opens.carrier_eq_coe, eqToHom_op]
-  tauto
+  exact congrArg Y.presheaf.map (Subsingleton.elim _ _)
 
 /-- An isomorphism is an open immersion. -/
 instance ofIso {X Y : PresheafedSpace C} (H : X ≅ Y) : IsOpenImmersion H.hom where
@@ -835,7 +836,7 @@ theorem app_inv_app' (U : Opens Y) (hU : (U : Set Y) ⊆ Set.range f.hom.base) :
             le_antisymm (Set.image_preimage_subset f.hom.base U.carrier) <|
               (Set.image_preimage_eq_inter_range (f := f.hom.base) (t := U.carrier)).symm ▸
                 Set.subset_inter_iff.mpr ⟨fun _ h => h, hU⟩).op :=
-  PresheafedSpace.IsOpenImmersion.app_invApp f.hom U
+  PresheafedSpace.IsOpenImmersion.app_inv_app' f.hom U hU
 
 instance ofRestrict {X : TopCat.{w}} (Y : SheafedSpace C) {f : X ⟶ Y.carrier}
     (hf : IsOpenEmbedding f) : IsOpenImmersion (Y.ofRestrict hf) :=
@@ -1254,7 +1255,7 @@ theorem app_inv_app' (U : Opens Y) (hU : (U : Set Y) ⊆ Set.range f.base) :
             le_antisymm (Set.image_preimage_subset f.base U.carrier) <|
               (Set.image_preimage_eq_inter_range (f := f.base) (t := U.carrier)).symm ▸
                 Set.subset_inter_iff.mpr ⟨fun _ h => h, hU⟩).op :=
-  PresheafedSpace.IsOpenImmersion.app_invApp f.toHom U
+  PresheafedSpace.IsOpenImmersion.app_inv_app' f.toHom U hU
 
 instance ofRestrict {X : TopCat.{w}} (Y : LocallyRingedSpace) {f : X ⟶ Y.carrier}
     (hf : IsOpenEmbedding f) : IsOpenImmersion (Y.ofRestrict hf) :=

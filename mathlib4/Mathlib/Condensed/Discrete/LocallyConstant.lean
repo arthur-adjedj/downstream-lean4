@@ -304,6 +304,9 @@ noncomputable def unitIso : 𝟭 (Type (max u w)) ≅ functor.{u, w} P hs ⋙
     (sheafSections _ _).obj ⟨↧PUnit.{u}⟩ where
   hom := unit P hs
   inv := { app _ := ↾fun f ↦ f.toFun PUnit.unit }
+  inv_hom_id := by
+    ext X f
+    exact LocallyConstant.ext fun ⟨⟩ ↦ rfl
 
 lemma adjunction_left_triangle [HasExplicitFiniteCoproducts.{u} P]
     (X : Type (max u w)) : functorToPresheaves.{u, w}.map ((unit P hs).app X) ≫
@@ -350,7 +353,7 @@ noncomputable def adjunction [HasExplicitFiniteCoproducts.{u} P] :
     erw [incl_of_counitAppApp]
     simp only [counitAppAppImage]
     erw [← map_eq_image _ a ⟨PUnit.unit, by simp [mem_iff_eq_image, ← map_preimage_eq_image]⟩]
-    rfl
+    exact congrArg (fun g ↦ X.obj.map g.op x) (isTerminalPUnit.hom_ext _ _)
 
 instance [HasExplicitFiniteCoproducts.{u} P] : IsIso (adjunction P hs).unit :=
   inferInstanceAs (IsIso (unitIso P hs).hom)

@@ -149,7 +149,7 @@ instance sequentialFunctor_final : (sequentialFunctor J).Final where
     wlog! h : j.right ≤ i.right
     · exact or_comm.1 (this J d n g inferInstance j i (le_of_lt h))
     · right
-      exact ⟨StructuredArrow.homMk (homOfLE h) rfl⟩
+      exact ⟨StructuredArrow.homMk (homOfLE h) (Subsingleton.elim _ _)⟩
 
 end IsFiltered
 
@@ -200,7 +200,7 @@ instance sequentialFunctor_initial : (sequentialFunctor J).Initial where
     wlog! h : (unop i.left) ≤ (unop j.left)
     · exact or_comm.1 (this J d n g inferInstance j i (le_of_lt h))
     · right
-      exact ⟨CostructuredArrow.homMk (homOfLE h).op rfl⟩
+      exact ⟨CostructuredArrow.homMk (homOfLE h).op (Subsingleton.elim _ _)⟩
 
 end IsCofiltered
 

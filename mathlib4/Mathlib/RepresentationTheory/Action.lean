@@ -83,7 +83,10 @@ variable (k G) in
 def ε : (trivial k G k).IntertwiningMap (linearize k G (MonoidalCategoryStruct.tensorUnit
     (Action (Type w) G))) where
   __ := MonoidAlgebra.uniqueLinearEquiv k PUnit |>.symm.toLinearMap
-  isIntertwining' g := by ext1; simp [linearize_single _]
+  isIntertwining' g := by
+    ext1
+    simp [linearize_single _, (PUnit.ext _ _ :
+      (𝟙_ (Action (Type w) G)).ρ g PUnit.unit = PUnit.unit)]
 
 lemma ε_one : ε k G 1 = .single PUnit.unit 1 := by
   simp [← toLinearMap_apply, types_tensorUnit_def]
@@ -95,9 +98,13 @@ variable (k G) in
 @[simps toLinearMap]
 def η : (linearize k G (𝟙_ (Action (Type u) G))).IntertwiningMap (trivial k G k) where
   toLinearMap := (MonoidAlgebra.uniqueLinearEquiv k PUnit).toLinearMap
-  isIntertwining' g := by ext; simp [linearize_single _]
+  isIntertwining' g := by
+    ext ⟨⟩
+    simp [linearize_single _, (PUnit.ext _ _ :
+      (𝟙_ (Action (Type u) G)).ρ g PUnit.unit = PUnit.unit)]
 
 lemma η_single (x : PUnit) : η k G (.single x 1) = 1 := by
+  obtain ⟨⟩ := x
   simp [← toLinearMap_apply, types_tensorUnit_def]
 
 variable (k G) in

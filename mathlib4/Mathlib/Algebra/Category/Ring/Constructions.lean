@@ -251,6 +251,7 @@ instance commRingCat_hasStrictTerminalObjects : HasStrictTerminalObjects CommRin
   · ext x
     have e : (0 : X) = 1 := by
       rw [← f.hom.map_one, ← f.hom.map_zero]
+      exact congrArg _ (Subsingleton.elim _ _)
     replace e : 0 * x = 1 * x := congr($e * x)
     rw [one_mul, zero_mul, ← f.hom.map_zero] at e
     exact e

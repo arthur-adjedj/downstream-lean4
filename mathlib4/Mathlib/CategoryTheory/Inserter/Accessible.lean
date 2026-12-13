@@ -218,7 +218,9 @@ lemma eqToHom_ext {E : Inserter F G} {i : Λ} {b b' : PartialChainUpTo κ Λ E i
         G.map (eqToHom (congr($(h_obj _).left.obj)).symm)) :
     b = b' := by
   ext
-  · exact Functor.ext h_obj (fun j k f ↦ h_map j.val k.val (leOfHom f) k.property)
+  · refine Functor.ext h_obj (fun j k f ↦ ?_)
+    obtain ⟨h, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
+    exact h_map j.val k.val h k.property
   · refine Function.hfunext rfl fun a a' haa' ↦
       Function.hfunext rfl fun b b' hbb' ↦  ?_
     rw [heq_iff_eq] at haa' hbb'
@@ -262,6 +264,12 @@ extension of the `ξ` and `ψ` fields to all indices in `Λ`. -/
 abbrev functor (E : Inserter F G) : Λᵒᵖ ⥤ Type _ where
   obj i := PartialChainUpTo κ Λ E i.unop
   map f := TypeCat.ofHom <| trunc κ Λ E (leOfHom f.unop)
+  map_id i := by
+    ext d
+    · refine Functor.ext (fun _ ↦ rfl) fun j k f ↦ ?_
+      obtain ⟨h, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
+      simp [trunc, SmallObject.restrictionLE]
+    · rfl
 
 section succ
 
@@ -872,10 +880,10 @@ def ψNatTrans [NoMaxOrder Λ] :
     Order.succ_mono.functor ⋙ S.functor ⋙ CostructuredArrow.proj _ _ ⋙ ObjectProperty.ι _ ⋙ G where
   app x := S.ψ x (succ x) (Order.lt_succ x)
   naturality {i j} f := by
+    obtain ⟨h, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
     simp only [Functor.comp_obj, CostructuredArrow.proj_obj, ObjectProperty.ι_obj, Monotone.functor,
       Functor.comp_map, CostructuredArrow.proj_map, ObjectProperty.ι_map]
-    rw [← S.t₂ i, S.t₁ i j (succ j)]
-    rfl
+    rw [← S.t₂ i, S.t₁ i j (succ j) h]
 
 end
 

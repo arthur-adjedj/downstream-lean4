@@ -163,7 +163,7 @@ def UnitAlias : Type :=
 
 /-! The root is an instance family. -/
 example : DecidableEq UnitAlias :=
-  fast_instance% fun _ _ ↦ isTrue rfl
+  fast_instance% fun _ _ ↦ isTrue (Unit.ext _ _)
 
 /-! The root is an instance family, and the instances do not reduce to a constructor application. -/
 /--
@@ -189,12 +189,12 @@ Note: This linter can be disabled with `set_option linter.fast_instance_existing
 -/
 #guard_msgs in
 example : DecidableEq UnitAlias :=
-  let (a b : UnitAlias) : Decidable (a = b) := isTrue rfl
+  let (a b : UnitAlias) : Decidable (a = b) := isTrue (Unit.ext _ _)
   fast_instance% fun _ _ ↦ inferInstance
 
 /-! A nested instance field contains an instance family. -/
 example : DecEq UnitAlias :=
-  fast_instance% { decEq := fun _ _ ↦ isTrue rfl }
+  fast_instance% { decEq := fun _ _ ↦ isTrue (Unit.ext _ _) }
 
 /-! A nested instance field contains an instance family, and the instances do not reduce to a
 constructor application. -/

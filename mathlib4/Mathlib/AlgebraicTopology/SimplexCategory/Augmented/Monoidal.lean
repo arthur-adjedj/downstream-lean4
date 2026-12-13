@@ -219,8 +219,8 @@ theorem tensorObj_hom_ext {x y z : AugmentedSimplexCategory} (f g : x ⊗ y ⟶ 
       simp only [inr, Category.assoc, Iso.cancel_iso_inv_left, Limits.IsInitial.to_self,
         id_star_whiskerRight] at h₂
       simpa [Category.id_comp f, Category.id_comp g] using h₂
-  | .star, .star, .of z, f, g => rfl
-  | .star, .star, .star, f, g => rfl
+  | .star, .star, .of z, f, g => PUnit.ext _ _
+  | .star, .star, .star, f, g => PUnit.ext _ _
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]

@@ -526,7 +526,9 @@ def strictSegal : StrictSegal (nerve C) :=
     { concat f s h := s.precomp (f.hom ≫ eqToHom (Functor.congr_obj h 0))
       map_mkOfSucc_zero_concat f s h :=
         ComposableArrows.ext₁ rfl (Functor.congr_obj h 0).symm (by cat_disch)
-      δ₀_concat f s h := rfl
+      δ₀_concat f s h := ComposableArrows.ext (fun _ ↦ rfl) (fun i hi ↦ by
+        simp only [ComposableArrows.map', eqToHom_refl, Category.comp_id, Category.id_comp]
+        rfl)
       injective {f g} h h₀ :=
         ComposableArrows.ext_succ (Functor.congr_obj h 0) h₀
           ((Arrow.mk_eq_mk_iff _ _).1 congr(ComposableArrows.arrowEquiv $h)).2.2 })

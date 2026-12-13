@@ -135,6 +135,7 @@ lemma εIso_hom_one : (εIso R).hom 1 = freeMk PUnit.unit := rfl
 
 @[simp]
 lemma εIso_inv_freeMk (x : PUnit) : (εIso R).inv (freeMk x) = 1 := by
+  obtain ⟨⟩ := x
   dsimp [εIso, freeMk]
   erw [FunLike.evalLinearMap_apply, Finsupp.single_eq_same]
 

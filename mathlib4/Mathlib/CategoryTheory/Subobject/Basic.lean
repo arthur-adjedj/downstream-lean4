@@ -119,14 +119,17 @@ attribute [local ext] CategoryTheory.Comma
 protected theorem ind {X : C} (p : Subobject X → Prop)
     (h : ∀ ⦃A : C⦄ (f : A ⟶ X) [Mono f], p (Subobject.mk f)) (P : Subobject X) : p P := by
   induction P using Quotient.inductionOn with | _ a
-  exact h a.arrow
+  have ha : Subobject.mk a.arrow = ⟦a⟧ := Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _)⟩
+  exact ha ▸ h a.arrow
 
 protected theorem ind₂ {X : C} (p : Subobject X → Subobject X → Prop)
     (h : ∀ ⦃A B : C⦄ (f : A ⟶ X) (g : B ⟶ X) [Mono f] [Mono g],
       p (Subobject.mk f) (Subobject.mk g))
     (P Q : Subobject X) : p P Q := by
   induction P, Q using Quotient.inductionOn₂ with | _ a b
-  exact h a.arrow b.arrow
+  have ha : Subobject.mk a.arrow = ⟦a⟧ := Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _)⟩
+  have hb : Subobject.mk b.arrow = ⟦b⟧ := Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _)⟩
+  exact ha ▸ hb ▸ h a.arrow b.arrow
 
 end
 
@@ -239,9 +242,9 @@ theorem mk_le_mk_of_comm {B A₁ A₂ : C} {f₁ : A₁ ⟶ B} {f₂ : A₂ ⟶ 
 
 @[simp]
 theorem mk_arrow (P : Subobject X) : mk P.arrow = P :=
-  Quotient.inductionOn P fun Q => by
-    obtain ⟨e⟩ := @Quotient.mk_out' _ (isIsomorphicSetoid _) Q
-    exact Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _) ≪≫ e⟩
+  (Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _)⟩ :
+    mk P.arrow = ThinSkeleton.mk (representative.obj P)).trans
+      (thinSkeleton_mk_representative_eq_self P)
 
 theorem le_of_comm {B : C} {X Y : Subobject B} (f : (X : C) ⟶ (Y : C)) (w : f ≫ Y.arrow = X.arrow) :
     X ≤ Y := by

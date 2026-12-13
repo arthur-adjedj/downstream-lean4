@@ -130,8 +130,10 @@ theorem id_hom_base (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom.base = 𝟙 (X
   rfl
 
 theorem id_hom_c (X : SheafedSpace C) :
-    (𝟙 X : X ⟶ X).hom.c = eqToHom (Presheaf.Pushforward.id_eq X.presheaf).symm :=
-  rfl
+    (𝟙 X : X ⟶ X).hom.c = eqToHom (Presheaf.Pushforward.id_eq X.presheaf).symm := by
+  ext U
+  simp only [id_hom, PresheafedSpace.id_c, Presheaf.Pushforward.id_inv_app, eqToHom_app]
+  exact (eqToHom_refl _ _).symm
 
 theorem id_hom_c_app (X : SheafedSpace C) (U) :
     (𝟙 X : X ⟶ X).hom.c.app U = 𝟙 _ := rfl

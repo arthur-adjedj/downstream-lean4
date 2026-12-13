@@ -62,10 +62,11 @@ def normalizationDiagram : Y.Opensᵒᵖ ⥤ CommRingCat where
       exact (hx.map (IsScalarTower.toAlgHom Γ(Y, V) _ Γ(X, f ⁻¹ᵁ U))).tower_top)
   map_id U := by simp; rfl
   map_comp i j := by
-    simp only [← CommRingCat.ofHom_comp]
-    rw [← homOfLE_comp (f.preimage_mono j.unop.le) (f.preimage_mono i.unop.le), op_comp]
-    simp_rw [X.presheaf.map_comp]
-    rfl
+    ext x
+    exact congr($((congrArg (fun g ↦ X.presheaf.map g)
+      (Subsingleton.elim (homOfLE (f.preimage_mono (i ≫ j).unop.le)).op
+        ((homOfLE (f.preimage_mono i.unop.le)).op ≫
+          (homOfLE (f.preimage_mono j.unop.le)).op))).trans (X.presheaf.map_comp _ _)) x.val)
 
 /-- The inclusion from the structure presheaf of `Y` to the integral closure of `Y` in `X`. -/
 def normalizationDiagramMap : Y.presheaf ⟶ f.normalizationDiagram where
@@ -252,9 +253,11 @@ lemma toNormalization_app_preimage (U : Y.affineOpens) :
     ← Functor.map_comp_assoc, eqToHom_map (TopologicalSpace.Opens.map _), eqToHom_trans]
   congr 1
   rw [← IsIso.eq_inv_comp, ← Functor.map_inv, inv_eqToHom]
-  simp [← Functor.map_comp, Scheme.Opens.toSpecΓ_appTop,
-    ΓSpecIso_naturality_assoc (CommRingCat.ofHom _)]
-  rfl
+  simp only [← Functor.map_comp, NatTrans.naturality_assoc, TopCat.Presheaf.pushforward_obj_obj,
+    TopologicalSpace.Opens.map_top, TopCat.Presheaf.pushforward_obj_map, eqToHom_unop,
+    Opens.toSpecΓ_appTop, Opens.topIso_inv, Functor.op_obj, eqToHom_op, Quiver.Hom.unop_op,
+    Opens.toScheme_presheaf_map, Category.assoc, ΓSpecIso_naturality_assoc (CommRingCat.ofHom _)]
+  exact congrArg (fun g ↦ _ ≫ _ ≫ X.presheaf.map g) (Subsingleton.elim _ _)
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc]

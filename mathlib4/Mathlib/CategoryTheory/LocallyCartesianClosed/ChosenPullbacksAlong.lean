@@ -347,24 +347,28 @@ noncomputable def pullbackIsoOverPullback : ChosenPullbacksAlong.pullback g ≅ 
 
 @[reassoc (attr := simp)]
 theorem pullbackIsoOverPullback_hom_app_comp_fst (T : Over X) :
-    ((pullbackIsoOverPullback g).hom.app T).left ≫ pullback.fst _ _ = fst _ _ := by
+    ((pullbackIsoOverPullback g).hom.app T).left ≫ pullback.fst _ _ =
+      ((mapPullbackAdj g).counit.app T).left := by
   simpa using! (Over.forget _).congr_map
     ((ChosenPullbacksAlong.mapPullbackAdj g).rightAdjointUniq_hom_app_counit
       (Over.mapPullbackAdj g) T)
 
 @[reassoc (attr := simp)]
 theorem pullbackIsoOverPullback_hom_app_comp_snd (T : Over X) :
-    ((pullbackIsoOverPullback g).hom.app T).left ≫ pullback.snd _ _ = snd _ _ :=
+    ((pullbackIsoOverPullback g).hom.app T).left ≫ pullback.snd _ _ =
+      ((pullback g).obj T).hom :=
   Over.w ((pullbackIsoOverPullback g).hom.app T)
 
 @[reassoc (attr := simp)]
 theorem pullbackIsoOverPullback_inv_app_comp_fst (T : Over X) :
-    ((pullbackIsoOverPullback g).inv.app T).left ≫ fst _ _ = pullback.fst _ _ := by
+    ((pullbackIsoOverPullback g).inv.app T).left ≫ ((mapPullbackAdj g).counit.app T).left =
+      pullback.fst _ _ := by
   simp [← pullbackIsoOverPullback_hom_app_comp_fst, ← Over.comp_left_assoc]
 
 @[reassoc (attr := simp)]
 theorem pullbackIsoOverPullback_inv_app_comp_snd (T : Over X) :
-    ((pullbackIsoOverPullback g).inv.app T).left ≫ snd _ _ = pullback.snd _ _ :=
+    ((pullbackIsoOverPullback g).inv.app T).left ≫ ((pullback g).obj T).hom =
+      pullback.snd _ _ :=
   Over.w ((pullbackIsoOverPullback g).inv.app T)
 
 end PullbackFromChosenPullbacksAlongs

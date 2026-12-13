@@ -118,6 +118,7 @@ lemma lanPresheafExt_hom {F G : Profinite.{u}ᵒᵖ ⥤ Type (u + 1)} (S : Profi
   simp only [lanPresheaf, lanPresheafExt,
     leftKanExtensionUniqueOfIso_hom, pointwiseLeftKanExtension_desc_app]
   apply colimit.hom_ext
+  rintro ⟨_, ⟨⟨⟩⟩, _⟩
   aesop
 
 set_option backward.isDefEq.respectTransparency false in
@@ -128,6 +129,7 @@ lemma lanPresheafExt_inv {F G : Profinite.{u}ᵒᵖ ⥤ Type (u + 1)} (S : Profi
   simp only [lanPresheaf, lanPresheafExt,
     leftKanExtensionUniqueOfIso_inv, pointwiseLeftKanExtension_desc_app]
   apply colimit.hom_ext
+  rintro ⟨_, ⟨⟨⟩⟩, _⟩
   aesop
 
 variable {S : Profinite.{u}} {F : Profinite.{u}ᵒᵖ ⥤ Type (u + 1)}
@@ -212,7 +214,7 @@ def fintypeCatAsCofan (X : Profinite) :
 def fintypeCatAsCofanIsColimit (X : Profinite) [Finite X] :
     IsColimit (fintypeCatAsCofan X) :=
   Cofan.IsColimit.mk _ (fun t ↦ ConcreteCategory.ofHom ⟨fun x ↦ t.inj x PUnit.unit,
-    continuous_of_discreteTopology (α := X)⟩) (by aesop)
+    continuous_of_discreteTopology (α := X)⟩) (fun _ _ ↦ by ext ⟨⟩; rfl)
     (fun _ _ h ↦ by ext x; congrm $(h x) _)
 
 variable [PreservesFiniteProducts F]
@@ -313,7 +315,8 @@ lemma isoLocallyConstantOfIsColimit_inv (X : Profinite.{u}ᵒᵖ ⥤ Type (u + 1
   simp only [isoFinYonedaComponents_hom, ConcreteCategory.hom_ofHom, TypeCat.Fun.coe_mk,
     ← Functor.map_comp_apply, ← op_comp]
   rw [show (Profinite.of PUnit.{u}).const y ≫
-    IsTerminal.from _ (fiber.{u, u + 1} f x) = 𝟙 _ from rfl]
+    IsTerminal.from _ (fiber.{u, u + 1} f x) = 𝟙 _ from
+    CompHausLike.isTerminalPUnit.hom_ext _ _]
   simp only [op_comp, Functor.map_comp_apply, op_id, Functor.map_id_apply]
   simpa [← dsimp% isoFinYonedaComponents_inv_comp X _ (sigmaIncl.{u, u + 1} f x),
     ← isoFinYonedaComponents_hom_apply, -isoFinYonedaComponents_hom] using! x.map_eq_image f y
@@ -411,6 +414,7 @@ lemma lanPresheafExt_hom {F G : LightProfinite.{u}ᵒᵖ ⥤ Type u} (S : LightP
   simp only [lanPresheaf, lanPresheafExt,
     leftKanExtensionUniqueOfIso_hom, pointwiseLeftKanExtension_desc_app]
   apply colimit.hom_ext
+  rintro ⟨_, ⟨⟨⟩⟩, _⟩
   aesop
 
 set_option backward.isDefEq.respectTransparency false in
@@ -421,6 +425,7 @@ lemma lanPresheafExt_inv {F G : LightProfinite.{u}ᵒᵖ ⥤ Type u} (S : LightP
   simp only [lanPresheaf, lanPresheafExt,
     leftKanExtensionUniqueOfIso_inv, pointwiseLeftKanExtension_desc_app]
   apply colimit.hom_ext
+  rintro ⟨_, ⟨⟨⟩⟩, _⟩
   aesop
 
 variable {S : LightProfinite.{u}} {F : LightProfinite.{u}ᵒᵖ ⥤ Type u}
@@ -502,7 +507,7 @@ def fintypeCatAsCofan (X : LightProfinite) :
 def fintypeCatAsCofanIsColimit (X : LightProfinite) [Finite X] :
     IsColimit (fintypeCatAsCofan X) :=
   Cofan.IsColimit.mk _ (fun t ↦ ConcreteCategory.ofHom ⟨fun x ↦ t.inj x PUnit.unit,
-    continuous_of_discreteTopology (α := X)⟩) (by aesop)
+    continuous_of_discreteTopology (α := X)⟩) (fun _ _ ↦ by ext ⟨⟩; rfl)
     (fun _ _ h ↦ by ext x; congrm $(h x) _)
 
 variable [PreservesFiniteProducts F]
@@ -602,7 +607,8 @@ lemma isoLocallyConstantOfIsColimit_inv (X : LightProfinite.{u}ᵒᵖ ⥤ Type u
   simp only [toLightProfinite_obj, isoFinYonedaComponents_hom, TypeCat.hom_ofHom,
     TypeCat.Fun.coe_mk, ← map_comp_apply, ← op_comp]
   rw [show (LightProfinite.of PUnit.{u}).const y ≫
-    IsTerminal.from _ (fiber.{u, u} f x) = 𝟙 _ from rfl]
+    IsTerminal.from _ (fiber.{u, u} f x) = 𝟙 _ from
+    CompHausLike.isTerminalPUnit.hom_ext _ _]
   simpa [← dsimp% isoFinYonedaComponents_inv_comp X _ (sigmaIncl.{u, u} f x),
     ← isoFinYonedaComponents_hom_apply, -isoFinYonedaComponents_hom] using! x.map_eq_image f y
 

@@ -353,7 +353,7 @@ lemma ext (h : ∀ (k₁ k₂ : K) (h₁₂ : k₁ ≤ k₂) (h₂ : k₂ ≤ x)
     F = G := by
   apply Arrow.functor_ext
   rintro ⟨k₁, _⟩ ⟨k₂, h₂⟩ f
-  apply h
+  exact (Subsingleton.elim (homOfLE (leOfHom f)) f) ▸ h k₁ k₂ (leOfHom f) h₂
 
 end subsingleton
 

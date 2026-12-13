@@ -233,7 +233,9 @@ theorem forallYonedaIsSheaf_iff_colimit (S : Sieve X) :
         intro s f
         replace H := H s.pt (yonedaFamilyOfElements_fromCocone S.arrows s)
           (yonedaFamily_fromCocone_compatible S s)
-        have ht := H.choose_spec.1 f.obj.hom f.property
+        obtain ⟨f, hf⟩ := f
+        obtain ⟨Y, g, rfl⟩ := f.mk_surjective
+        have ht := H.choose_spec.1 g hf
         cat_disch
       uniq := by
         intro s Fs HFs

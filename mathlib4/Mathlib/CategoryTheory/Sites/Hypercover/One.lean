@@ -245,7 +245,7 @@ instance {c : Cofan E.X} (hc : IsColimit c) {d : Cofan E.Y'} (hd : IsColimit d) 
 instance {c : Cofan E.X} (hc : IsColimit c) {d : Cofan E.Y'} (hd : IsColimit d) :
     Unique (E.sigmaOfIsColimit hc hd).multicospanShape.R where
   default := ⟨(⟨⟩, ⟨⟩), ⟨⟩⟩
-  uniq _ := rfl
+  uniq := fun ⟨(⟨⟩, ⟨⟩), ⟨⟩⟩ ↦ rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If `E` is a pre-`1`-hypercover and `F` a presheaf, the induced equalizer of
@@ -990,7 +990,8 @@ variable (J) in
 def trivial (S : C) : OneHypercover.{w} J S where
   __ := PreOneHypercover.trivial S
   mem₀ := by simp only [PreOneHypercover.sieve₀_trivial, J.top_mem]
-  mem₁ _ _ _ _ _ h := by
+  mem₁ := by
+    rintro ⟨⟩ ⟨⟩ _ _ _ h
     simp only [PreOneHypercover.trivial_toPreZeroHypercover, PreZeroHypercover.singleton_X,
       PreZeroHypercover.singleton_f, Category.comp_id] at h
     subst h

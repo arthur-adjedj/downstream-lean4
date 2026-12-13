@@ -218,7 +218,7 @@ def commAlgCatEquivUnder (R : CommRingCat) : CommAlgCat R ≌ Under R where
   inverse.map {A B} f := CommAlgCat.ofHom <| CommRingCat.toAlgHom f
   unitIso := NatIso.ofComponents fun A ↦
     CommAlgCat.isoMk (.ofCommutes (.refl A) fun _ ↦ rfl)
-  counitIso := .refl _
+  counitIso := NatIso.ofComponents fun A ↦ Under.isoMk (.refl _)
 
 -- TODO: Generalize to `UnivLE.{u, v}` once `commAlgCatEquivUnder` is generalized.
 instance : HasColimits (CommAlgCat.{u} R) :=

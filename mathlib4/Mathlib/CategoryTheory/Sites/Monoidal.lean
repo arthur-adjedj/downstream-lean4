@@ -77,12 +77,14 @@ noncomputable def functorEnrichedHomCoyonedaObjEquiv (M : A) (F G : Cᵒᵖ ⥤ 
   left_inv f := by
     dsimp
     ext j
+    obtain ⟨_, j, rfl⟩ := j.mk_surjective
     dsimp
     simp only [curry_uncurry, end_.lift_π]
     rfl
   right_inv g := by
     dsimp
-    ext j
+    ext ⟨j⟩
+    obtain ⟨_, j, rfl⟩ := j.mk_surjective
     dsimp
     simp only [uncurry_curry, end_.lift_π]
     rfl

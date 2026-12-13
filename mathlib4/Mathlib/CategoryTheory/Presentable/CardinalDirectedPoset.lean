@@ -285,7 +285,7 @@ variable (κ' : Cardinal.{u}) [Fact κ'.IsRegular]
 instance (S : Subtype (J.PropSetWithTop κ')) : HasTerminal S :=
   IsTerminal.hasTerminal (X := ⟨⊤, S.property.2⟩)
     (IsTerminal.ofUniqueHom (fun _ ↦ homOfLE (by rw [Subtype.mk_le_mk]; exact le_top))
-      (fun _ _ ↦ rfl))
+      (fun _ _ ↦ Subsingleton.elim _ _))
 
 instance (S : Subtype (J.PropSetWithTop κ')) : IsCardinalFiltered S κ :=
   isCardinalFiltered_of_hasTerminal _ _

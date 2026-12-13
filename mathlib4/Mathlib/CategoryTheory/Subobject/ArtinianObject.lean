@@ -95,7 +95,10 @@ lemma isArtinianObject_iff_isEventuallyConstant :
   · obtain ⟨n, hn⟩ := h ⟨_, (G ⋙ (Subobject.equivMonoOver X).inverse.op ⋙
       (orderDualEquivalence _).inverse).monotone⟩
     refine ⟨n, fun m hm ↦ ?_⟩
-    rw [← isIso_unop_iff, MonoOver.isIso_iff_subobjectMk_eq]
+    have key (k : ℕ) : Subobject.mk (G.obj k).unop.obj.hom =
+        (Subobject.equivMonoOver X).inverse.obj (G.obj k).unop :=
+      Quotient.sound' ⟨MonoOver.isoMk (Iso.refl _)⟩
+    rw [← isIso_unop_iff, MonoOver.isIso_iff_subobjectMk_eq, key, key]
     exact (hn m (leOfHom hm)).symm
   · obtain ⟨n, hn⟩ := h (F.monotone.functor ⋙ (orderDualEquivalence _).functor ⋙
       Subobject.representative.op)

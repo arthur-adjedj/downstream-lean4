@@ -63,7 +63,8 @@ theorem isLocallySurjective_iff (T : ℱ ⟶ 𝒢) :
       ∀ (U t), ∀ x ∈ U, ∃ (V : _) (_ : V ≤ U), (∃ s, (T.app _) s = t |_ V) ∧ x ∈ V := by
   refine ⟨fun h _ t x hx ↦ ?_, fun h => ⟨fun s x hx ↦ ?_⟩⟩
   · obtain ⟨V, i, hi⟩ := h.imageSieve_mem t x hx
-    exact ⟨V, leOfHom i, hi⟩
+    obtain ⟨hVU, rfl⟩ : ∃ h, i = homOfLE h := ⟨leOfHom i, Subsingleton.elim _ _⟩
+    exact ⟨V, hVU, hi⟩
   · obtain ⟨V, Vle, hV⟩ := h _ s x hx
     exact ⟨V, homOfLE Vle, hV⟩
 

@@ -107,21 +107,32 @@ end Pi
 
 section Equalizer
 
+/-- The inclusion of the equalizer of `f g : A ⟶ B` into `A` as a morphism in `Under R`. -/
+def equalizerι {A B : Under R} (f g : A ⟶ B) :
+    mkUnder R (AlgHom.equalizer (toAlgHom f) (toAlgHom g)) ⟶ A :=
+  Under.homMk (ofHom (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toRingHom) <| by
+    ext a
+    exact (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.commutes a
+
+@[simp]
+lemma equalizerι_right {A B : Under R} (f g : A ⟶ B)
+    (a : AlgHom.equalizer (toAlgHom f) (toAlgHom g)) :
+    (equalizerι f g).right a = a :=
+  rfl
+
 lemma equalizer_comp {A B : Under R} (f g : A ⟶ B) :
-    (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder ≫ f =
-    (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder ≫ g := by
+    equalizerι f g ≫ f = equalizerι f g ≫ g := by
   ext (a : AlgHom.equalizer (toAlgHom f) (toAlgHom g))
   exact a.property
 
 /-- The canonical fork on `f g : A ⟶ B` given by the equalizer. -/
 def equalizerFork {A B : Under R} (f g : A ⟶ B) :
     Fork f g :=
-  Fork.ofι ((AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder)
-    (by rw [equalizer_comp])
+  Fork.ofι (equalizerι f g) (by rw [equalizer_comp])
 
 @[simp]
 lemma equalizerFork_ι {A B : Under R} (f g : A ⟶ B) :
-    (Under.equalizerFork f g).ι = (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder := rfl
+    (Under.equalizerFork f g).ι = equalizerι f g := rfl
 
 /-- Variant of `Under.equalizerFork'` for algebra maps. This is definitionally equal to
 `Under.equalizerFork` but this is costly in applications. -/
@@ -152,14 +163,12 @@ def equalizerFork'IsLimit {A B : Type u} [CommRing A] [CommRing B] [Algebra R A]
 /-- The fork on `𝟙 ⊗[R] f` and `𝟙 ⊗[R] g` given by `S ⊗[R] eq(f, g)`. -/
 def tensorProdEqualizer {A B : Under R} (f g : A ⟶ B) :
     Fork ((tensorProd R S).map f) ((tensorProd R S).map g) :=
-  Fork.ofι
-    ((tensorProd R S).map ((AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder)) <| by
+  Fork.ofι ((tensorProd R S).map (equalizerι f g)) <| by
     rw [← Functor.map_comp, equalizer_comp, Functor.map_comp]
 
 @[simp]
 lemma tensorProdEqualizer_ι {A B : Under R} (f g : A ⟶ B) :
-    (tensorProdEqualizer f g).ι = (tensorProd R S).map
-      ((AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder) :=
+    (tensorProdEqualizer f g).ι = (tensorProd R S).map (equalizerι f g) :=
   rfl
 
 /-- If `S` is `R`-flat, `S ⊗[R] eq(f, g)` is isomorphic to `eq(𝟙 ⊗[R] f, 𝟙 ⊗[R] g)`. -/

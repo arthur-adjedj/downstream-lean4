@@ -135,11 +135,16 @@ noncomputable def spectralObject (X : C) : SpectralObject C EInt where
   δ'.naturality {D D'} φ := by
     obtain ⟨a, b, c, f, g, rfl⟩ := mk₂_surjective D
     obtain ⟨a', b', c', f', g', rfl⟩ := mk₂_surjective D'
-    congrm $(t.ω₁δ_naturality a b c (leOfHom f) (leOfHom g)
-     a' b' c' (leOfHom f') (leOfHom g') φ).app X
+    obtain ⟨hf, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
+    obtain ⟨hg, rfl⟩ : ∃ h, g = homOfLE h := ⟨leOfHom g, Subsingleton.elim _ _⟩
+    obtain ⟨hf', rfl⟩ : ∃ h, f' = homOfLE h := ⟨leOfHom f', Subsingleton.elim _ _⟩
+    obtain ⟨hg', rfl⟩ : ∃ h, g' = homOfLE h := ⟨leOfHom g', Subsingleton.elim _ _⟩
+    congrm $(t.ω₁δ_naturality a b c hf hg a' b' c' hf' hg' φ).app X
   distinguished' D := by
     obtain ⟨a, b, c, f, g, rfl⟩ := mk₂_surjective D
-    exact t.triangleω₁δ_distinguished a b c (leOfHom f) (leOfHom g) X
+    obtain ⟨hf, rfl⟩ : ∃ h, f = homOfLE h := ⟨leOfHom f, Subsingleton.elim _ _⟩
+    obtain ⟨hg, rfl⟩ : ∃ h, g = homOfLE h := ⟨leOfHom g, Subsingleton.elim _ _⟩
+    exact t.triangleω₁δ_distinguished a b c hf hg X
 
 @[simp]
 lemma spectralObject_δ (X : C) {a b c : EInt} (f : a ⟶ b) (g : b ⟶ c) :

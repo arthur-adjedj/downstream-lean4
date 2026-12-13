@@ -99,6 +99,7 @@ but not an isomorphism in general (the inverse isn't continuous unless `X` is se
 noncomputable def topCatAdjunctionCounitEquiv (X : TopCat.{u}) : X.toLightCondSet.toTopCat ≃ X where
   toFun := topCatAdjunctionCounit X
   invFun x := ContinuousMap.const _ x
+  left_inv x := ContinuousMap.ext fun ⟨⟩ ↦ rfl
 
 lemma topCatAdjunctionCounit_bijective (X : TopCat.{u}) :
     Function.Bijective (topCatAdjunctionCounit X) :=
@@ -130,8 +131,10 @@ noncomputable def topCatAdjunction : lightCondSetToTopCat.{u} ⊣ topCatToLightC
   unit := { app := topCatAdjunctionUnit }
   counit := { app := topCatAdjunctionCounit }
   left_triangle_components Y := by
-    ext
-    change Y.obj.map (𝟙 _) _ = _
+    ext x
+    have h : (of PUnit.{u}).const PUnit.unit = 𝟙 _ := by ext
+    change Y.obj.map ((of PUnit.{u}).const PUnit.unit).op x = _
+    rw [h]
     simp
 
 instance (X : TopCat) : Epi (topCatAdjunction.counit.app X) := by

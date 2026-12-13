@@ -142,7 +142,7 @@ def isLimit {X : TopCat.{v}} [Preorder X] [Topology.IsUpperSet X]
   fac := by
     rintro S ⟨V, i, hV⟩
     dsimp [forget, opensLeCoverCocone]
-    ext ⟨_, x, f⟩
+    ext ⟨⟨⟨⟩⟩, x, f⟩
     simp only [Category.assoc, limit.lift_π, lowerCone_pt, lowerCone_π_app, const_obj_obj,
       projSup_obj, StructuredArrow.map_obj_right, comp_obj, op_obj, pointwiseRightKanExtension_obj,
       StructuredArrow.proj_obj]
@@ -152,12 +152,15 @@ def isLimit {X : TopCat.{v}} [Preorder X] [Topology.IsUpperSet X]
     let ee : xx ⟶ VV := ObjectProperty.homMk e.hom
     rw [← S.w ee.op, Category.assoc]
     congr 1
-    exact (limit.lift_π _ _).trans (by aesop)
+    refine (limit.lift_π _ _).trans ?_
+    change limit.π _ _ = _
+    congr 1
+    exact congrArg (StructuredArrow.mk ·) (Subsingleton.elim _ _)
   uniq := by
     intro S m hm
     dsimp
     symm
-    ext ⟨_, x, f⟩
+    ext ⟨⟨⟨⟩⟩, x, f⟩
     simp only [lowerCone_pt, comp_obj, limit.lift_π, lowerCone_π_app, const_obj_obj, projSup_obj,
       op_obj, pointwiseRightKanExtension_obj]
     specialize hm ⟨principalOpen x, ?_⟩
@@ -166,7 +169,10 @@ def isLimit {X : TopCat.{v}} [Preorder X] [Topology.IsUpperSet X]
     · rw [← hm]
       simp only [Category.assoc]
       congr
-      apply limit.lift_π
+      refine (limit.lift_π _ _).trans ?_
+      change limit.π _ _ = _
+      congr 1
+      exact congrArg (StructuredArrow.mk ·) (Subsingleton.elim _ _)
 
 theorem isSheaf_principalsKanExtension
     {X : TopCat.{v}} [Preorder X] [Topology.IsUpperSet X] (F : X ⥤ C) :

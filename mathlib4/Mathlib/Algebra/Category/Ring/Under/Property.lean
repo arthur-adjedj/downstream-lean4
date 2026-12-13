@@ -152,7 +152,7 @@ lemma CommRingCat.preservesLimit_parallelPair_tensorProd_iff_tensorEqualizer_bij
   let c : Fork f g := Under.equalizerFork f g
   let hc : IsLimit c := Under.equalizerForkIsLimit f g
   let ι : R.mkUnder (AlgHom.equalizer (toAlgHom f) (toAlgHom g)) ⟶ A :=
-    (AlgHom.equalizer (toAlgHom f) (toAlgHom g)).val.toUnder
+    Under.equalizerι f g
   let h' := (R.tensorProd S).map ι
   have w' : h' ≫ (tensorProd R S).map f = h' ≫ (tensorProd R S).map g := by
     simpa using! congr((R.tensorProd S).map $(CommRingCat.Under.equalizer_comp f g))

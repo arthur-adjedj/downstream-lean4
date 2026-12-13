@@ -99,7 +99,20 @@ def grothendieckPrecompFunctorEquivalence : Grothendieck (R ⋙ functor L) ≌ C
   unitIso := NatIso.ofComponents
     (fun _ => Grothendieck.isoMk (Iso.refl _) (by refine isoMk (Iso.refl _) ?_; simp))
     (fun _ => Grothendieck.ext _ _ (by simp [Grothendieck.isoMk])
-      (by apply CostructuredArrow.hom_ext; simp [Grothendieck.isoMk]))
+      (by
+        apply CostructuredArrow.hom_ext
+        simp only [Functor.comp_obj, commaToGrothendieckPrecompFunctor_obj_base,
+          grothendieckPrecompFunctorToComma_obj_right, Functor.id_obj, functor_obj, Cat.of_α,
+          Iso.refl_hom, Functor.comp_map, functor_map, Functor.toCatHom_toFunctor,
+          commaToGrothendieckPrecompFunctor_obj_fiber, grothendieckPrecompFunctorToComma_obj_left,
+          grothendieckPrecompFunctorToComma_obj_hom, map_obj_left, Grothendieck.comp_base,
+          commaToGrothendieckPrecompFunctor_map_base, grothendieckPrecompFunctorToComma_map_right,
+          mk_left, Functor.id_map, Grothendieck.comp_fiber, Grothendieck.isoMk_hom_fiber, comp_left,
+          map_mk, commaToGrothendieckPrecompFunctor_map_fiber,
+          grothendieckPrecompFunctorToComma_map_left, homMk_left]
+        erw [CostructuredArrow.eqToHom_left, CostructuredArrow.eqToHom_left,
+          CostructuredArrow.eqToHom_left]
+        simp [Grothendieck.isoMk]))
   counitIso := NatIso.ofComponents (fun _ => Iso.refl _)
 
 /-- The functor projecting out the domain of arrows from the Grothendieck construction on

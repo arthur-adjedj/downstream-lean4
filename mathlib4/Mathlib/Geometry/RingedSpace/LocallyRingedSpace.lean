@@ -306,7 +306,7 @@ def emptyTo (X : LocallyRingedSpace.{u}) : ∅ ⟶ X :=
 noncomputable
 instance {X : LocallyRingedSpace.{u}} : Unique (∅ ⟶ X) where
   default := LocallyRingedSpace.emptyTo X
-  uniq f := by ext ⟨⟩ x; cat_disch
+  uniq f := by ext ⟨⟩ x; exact PUnit.ext _ _
 
 /-- The empty space is initial in `LocallyRingedSpace`. -/
 noncomputable

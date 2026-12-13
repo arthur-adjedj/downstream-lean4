@@ -31,7 +31,8 @@ def costructuredArrowEquiv (d : D) : CostructuredArrow (inclLeft C D) (right d) 
   inverse :=
     { obj c := .mk (edge c d)
       map f := CostructuredArrow.homMk f }
-  unitIso := NatIso.ofComponents (fun _ ↦ CostructuredArrow.isoMk (Iso.refl _))
+  unitIso := NatIso.ofComponents (fun _ ↦ CostructuredArrow.isoMk (Iso.refl _)
+    (Subsingleton.elim (α := left _ ⟶ right _) _ _))
   counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
 
 /-- The category of `Join.inclRight C D`-structured arrows with source `left c` is equivalent to
@@ -41,7 +42,8 @@ def structuredArrowEquiv (c : C) : StructuredArrow (left c) (inclRight C D) ≌ 
   inverse :=
     { obj d := .mk (edge c d)
       map f := StructuredArrow.homMk f }
-  unitIso := NatIso.ofComponents (fun _ ↦ StructuredArrow.isoMk (Iso.refl _))
+  unitIso := NatIso.ofComponents (fun _ ↦ StructuredArrow.isoMk (Iso.refl _)
+    (Subsingleton.elim (α := left _ ⟶ right _) _ _))
   counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
 
 instance [IsConnected C] : (inclLeft C D).Initial where

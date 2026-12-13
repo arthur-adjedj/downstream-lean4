@@ -68,9 +68,11 @@ lemma quotient_of_nonempty_leftHomotopy (e : T ⋙ R ≅ L ⋙ B)
   have H (A : CostructuredArrowDownwards e.hom g) : ∃ s, Nonempty (Z s ⟶ A) := by
     obtain ⟨a, ha⟩ := T.map_surjective (e₀.hom ≫ A.left.hom)
     refine ⟨⟨L.map a ≫ A.hom.right, ?_⟩,
-      ⟨CostructuredArrow.homMk (StructuredArrow.homMk a ?_)⟩⟩
+      ⟨CostructuredArrow.homMk (StructuredArrow.homMk a ?_) ?_⟩⟩
     · simp [← dsimp% NatIso.naturality_1 e a, ha, dsimp% A.hom.w]
     · cat_disch
+    · ext
+      simp [Z]
   obtain ⟨s₀, ⟨f₀⟩⟩ := H A₀
   obtain ⟨s₁, ⟨f₁⟩⟩ := H A₁
   obtain ⟨P, hP, ⟨h⟩⟩ := he s₀.val s₁.val (by simp [s₀.property, s₁.property])

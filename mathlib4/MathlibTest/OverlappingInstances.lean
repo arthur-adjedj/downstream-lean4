@@ -322,10 +322,13 @@ end universes
 
 namespace parameters
 
-/-! Test a projection that changes the instance parameters. (This needs `eraseInstances`) -/
+/-! Test a projection that changes the instance parameters. (This needs `eraseInstances`)
 
-class A (α : Type*) where
-class A' (α : Type*) extends A α where
+`A` is a `Prop`, so that the two different `A α` instance arguments are still defeq, and `[B α β]`
+is reported as removable. -/
+
+class A (α : Type*) : Prop where
+class A' (α : Type*) : Prop extends A α where
 
 class B (α β : Type*) [A α] where
 class B' (α β : Type*) [A' α] extends B α β where

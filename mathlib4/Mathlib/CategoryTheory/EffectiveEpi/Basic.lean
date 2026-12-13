@@ -192,7 +192,8 @@ def effectiveEpiFamilyStructSingletonOfEffectiveEpi {B X : C} (f : X ⟶ B) [Eff
   fac e h := fun () ↦ EffectiveEpi.fac f (e ()) (fun g₁ g₂ hg ↦ h () () g₁ g₂ hg)
   uniq e h m hm := by apply EffectiveEpi.uniq f (e ()) (h () ()); exact hm ()
 
-instance {B X : C} (f : X ⟶ B) [EffectiveEpi f] : EffectiveEpiFamily (fun _ : Unit ↦ X) (fun _ : Unit ↦ f) :=
+instance {B X : C} (f : X ⟶ B) [EffectiveEpi f] :
+    EffectiveEpiFamily (fun _ : Unit ↦ X) (fun _ : Unit ↦ f) :=
   ⟨⟨effectiveEpiFamilyStructSingletonOfEffectiveEpi f⟩⟩
 
 /--

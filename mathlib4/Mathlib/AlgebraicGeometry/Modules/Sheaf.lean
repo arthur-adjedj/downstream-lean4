@@ -207,10 +207,24 @@ variable (X) in
 /-- The pushforward of sheaves of modules by the identity morphism identifies
 to the identity functor. -/
 def pushforwardId : pushforward (𝟙 X) ≅ 𝟭 _ :=
-  SheafOfModules.pushforwardId _
+  SheafOfModules.pushforwardCongr₂ _ (Opens.mapId _).symm (by
+    ext ⟨U⟩ x
+    have : (𝟙 X :).app U ≫ X.presheaf.map ((Opens.mapId _).inv.app U).op = 𝟙 _ :=
+      (Category.id_comp _).trans ((congrArg (fun g ↦ X.presheaf.map g)
+        (Subsingleton.elim _ (𝟙 _))).trans (X.presheaf.map_id _))
+    exact congr($this x)) ≪≫ SheafOfModules.pushforwardId _
 
-@[simp] lemma pushforwardId_hom_app_app : ((pushforwardId X).hom.app M).app U = 𝟙 _ := rfl
-@[simp] lemma pushforwardId_inv_app_app : ((pushforwardId X).inv.app M).app U = 𝟙 _ := rfl
+private lemma presheaf_map_eq_id (M : X.Modules) (U : X.Opens)
+    (i : Opposite.op U ⟶ Opposite.op ((𝟙 X :) ⁻¹ᵁ U)) : M.presheaf.map i = 𝟙 _ :=
+  (congrArg (fun g ↦ M.presheaf.map g) (Subsingleton.elim i (𝟙 _))).trans (M.presheaf.map_id _)
+
+@[simp] lemma pushforwardId_hom_app_app : ((pushforwardId X).hom.app M).app U = 𝟙 _ := by
+  ext x
+  exact congr($(presheaf_map_eq_id M U ((Opens.mapId _).inv.app U).op) x)
+
+@[simp] lemma pushforwardId_inv_app_app : ((pushforwardId X).inv.app M).app U = 𝟙 _ := by
+  ext x
+  exact congr($(presheaf_map_eq_id M U ((Opens.mapId _).hom.app U).op) x)
 
 variable (X) in
 /-- The pullback of sheaves of modules by the identity morphism identifies
@@ -486,18 +500,13 @@ def restrictFunctorAdjCounitIso : pushforward f ⋙ restrictFunctor f ≅ 𝟭 _
 def restrictAdjunction : restrictFunctor f ⊣ pushforward f := by
   refine pushforwardPushforwardAdj (by exact f.isOpenEmbedding.isOpenMap.adjunction) _ _ ?_ ?_
   · ext U x; congrm $((f.app_appIso_inv _).symm).hom x
-  · ext U x
-    have : (f.appIso U.unop).inv ≫ f.app _ ≫
-      X.presheaf.map (eqToHom (f.preimage_image_eq U.unop).symm).op = 𝟙 _ := by
-      rw [Scheme.Hom.appIso_inv_app_assoc, ← Functor.map_comp, ← X.presheaf.map_id]; rfl
+  · ext ⟨U⟩ x
+    have : (f.appIso U).inv ≫ f.app _ ≫
+        X.presheaf.map (f.isOpenEmbedding.isOpenMap.adjunction.unit.app U).op = 𝟙 _ := by
+      rw [Scheme.Hom.appIso_inv_app_assoc]
+      exact (X.presheaf.map_comp _ _).symm.trans ((congrArg (fun g ↦ X.presheaf.map g)
+        (Subsingleton.elim _ (𝟙 _))).trans (X.presheaf.map_id _))
     congrm $this x
-
-instance : IsIso (restrictAdjunction f).counit :=
-  inferInstanceAs (IsIso (restrictFunctorAdjCounitIso f).hom)
-
-instance : (restrictFunctor f).IsLeftAdjoint := (restrictAdjunction f).isLeftAdjoint
-instance : (pushforward f).Full := (restrictAdjunction f).fullyFaithfulROfIsIsoCounit.full
-instance : (pushforward f).Faithful := (restrictAdjunction f).fullyFaithfulROfIsIsoCounit.faithful
 
 @[simp]
 lemma restrictAdjunction_unit_app_app (M : Y.Modules) (U : Y.Opens) :
@@ -507,7 +516,23 @@ lemma restrictAdjunction_unit_app_app (M : Y.Modules) (U : Y.Opens) :
 @[simp]
 lemma restrictAdjunction_counit_app_app (M : X.Modules) (U : X.Opens) :
     ((restrictAdjunction f).counit.app M).app U =
-      M.presheaf.map (eqToHom (f.preimage_image_eq U).symm).op := rfl
+      M.presheaf.map (eqToHom (f.preimage_image_eq U).symm).op := by
+  ext x
+  exact congr($(congrArg (fun g ↦ M.presheaf.map g) (Subsingleton.elim
+    (f.isOpenEmbedding.isOpenMap.adjunction.unit.app U).op
+    (eqToHom (f.preimage_image_eq U).symm).op)) x)
+
+instance : IsIso (restrictAdjunction f).counit := by
+  rw [NatTrans.isIso_iff_isIso_app]
+  intro M
+  rw [Hom.isIso_iff_isIso_app]
+  intro U
+  rw [restrictAdjunction_counit_app_app]
+  exact (M.presheaf.mapIso (eqToIso (f.preimage_image_eq U).symm).op).isIso_hom
+
+instance : (restrictFunctor f).IsLeftAdjoint := (restrictAdjunction f).isLeftAdjoint
+instance : (pushforward f).Full := (restrictAdjunction f).fullyFaithfulROfIsIsoCounit.full
+instance : (pushforward f).Faithful := (restrictAdjunction f).fullyFaithfulROfIsIsoCounit.faithful
 
 /-- Restriction is naturally isomorphic to the inverse image. -/
 def restrictFunctorIsoPullback : restrictFunctor f ≅ pullback f :=
@@ -656,7 +681,7 @@ def overMapCompOverEquiv {X : Scheme.{u}} {U V : X.Opens} (f : V ⟶ U) :
   · ext W x
     suffices X.presheaf.map _ x = ((X.homOfLE <| leOfHom f).appIso _).inv x by simpa
     rw [Scheme.Hom.appIso_homOfLE_inv]
-    rfl
+    exact congr($(congrArg (fun g ↦ X.presheaf.map g) (Subsingleton.elim _ _)) x)
 
 /-- Up to `Scheme.Modules.overEquiv`, `SheafOfModules.overFunctor` is isomorphic to
 `Scheme.Modules.restrictFunctor`. -/

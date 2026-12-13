@@ -121,7 +121,7 @@ def Hom.asSigma (f : (incl C).obj X ⟶ Y) : Σ (i : Y.I), X ⟶ Y.obj i :=
 
 lemma Hom.fromIncl_asSigma (f : (incl C).obj X ⟶ Y) :
     Hom.fromIncl f.asSigma.fst f.asSigma.snd = f := by
-  ext <;> aesop
+  ext ⟨⟩ <;> simp [asSigma]
 
 end fromIncl
 
@@ -138,6 +138,7 @@ end fromIncl
 /-- `incl` is fully faithful, which means that `(X ⟶ Y) ≃ (incl(X) ⟶ incl(Y))`. -/
 @[simps!] def fullyFaithfulIncl : (incl C).FullyFaithful where
   preimage f := f.φ PUnit.unit
+  map_preimage f := hom_ext (funext fun ⟨⟩ ↦ PUnit.ext _ _) (fun ⟨⟩ ↦ by simp)
 
 instance : (incl C).Full :=
   fullyFaithfulIncl.full
@@ -273,7 +274,7 @@ section Terminal
 object in the category of formal coproducts. -/
 def isTerminalIncl (T : C) (ht : IsTerminal T) : IsTerminal ((incl C).obj T) :=
   IsTerminal.ofUniqueHom (fun _ ↦ ⟨fun _ ↦ PUnit.unit, fun _ ↦ ht.from _⟩)
-    (fun _ _ ↦ hom_ext (funext fun _ ↦ rfl) (fun _ ↦ ht.hom_ext _ _))
+    (fun _ _ ↦ hom_ext (funext fun _ ↦ PUnit.ext _ _) (fun _ ↦ ht.hom_ext _ _))
 
 instance [HasTerminal C] : HasTerminal (FormalCoproduct.{w} C) :=
   (isTerminalIncl (⊤_ C) terminalIsTerminal).hasTerminal
@@ -376,7 +377,8 @@ of formal coproducts. -/
 @[simps!] def evalCompInclIsoId :
     eval C A ⋙ (whiskeringLeft _ _ A).obj (incl C) ≅ Functor.id (C ⥤ A) :=
   NatIso.ofComponents fun F ↦ NatIso.ofComponents
-    (fun x ↦ ⟨Sigma.desc fun _ ↦ 𝟙 _, Sigma.ι (fun _ ↦ F.obj x) PUnit.unit, by aesop, by simp⟩)
+    (fun x ↦ ⟨Sigma.desc fun _ ↦ 𝟙 _, Sigma.ι (fun _ ↦ F.obj x) PUnit.unit,
+      Sigma.hom_ext _ _ (fun ⟨⟩ ↦ by simp), by simp⟩)
     (fun f ↦ Sigma.hom_ext _ _ (by simp [Sigma.ι_comp_desc]))
 
 variable {C A}
@@ -428,7 +430,7 @@ formal coproducts. -/
 @[simps!] def evalOpCompInlIsoId :
     evalOp C A ⋙ (whiskeringLeft _ _ A).obj (incl C).op ≅ Functor.id (Cᵒᵖ ⥤ A) :=
   NatIso.ofComponents fun F ↦ NatIso.ofComponents fun x ↦
-    ⟨Pi.π _ PUnit.unit, Pi.lift fun _ ↦ 𝟙 _, by aesop, by simp⟩
+    ⟨Pi.π _ PUnit.unit, Pi.lift fun _ ↦ 𝟙 _, Pi.hom_ext _ _ (fun ⟨⟩ ↦ by simp), by simp⟩
 
 variable {C A}
 

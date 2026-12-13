@@ -29,7 +29,7 @@ Pattern ∀ (x : α), p x → b
   exists_imp
 
 Pattern ∀ (x : α) (h : p x), q x h
-· ∀ (x : { a // p }), q
+· { a // p } → q
   Subtype.forall'
 
 Pattern a → b

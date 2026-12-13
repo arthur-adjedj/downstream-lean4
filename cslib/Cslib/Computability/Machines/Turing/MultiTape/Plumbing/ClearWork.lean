@@ -58,7 +58,7 @@ public theorem transformsTapes_clearWork (w : List Symbol) :
   unfold clearWork
   -- the forward pass takes `w.length + 1` steps, the erasing rewind `w.length + 2`
   let p₀ := MultiTapeNTM.RunPath.ofDeterministic (forwardWork Symbol)
-    (wordsCfg input (some ()) (fun _ => w) out) (w.length + 1)
+    (wordsCfg input (some (forwardWork Symbol).q₀) (fun _ => w) out) (w.length + 1)
   let p₁ := MultiTapeNTM.RunPath.ofDeterministic (rewindWork Symbol (some none))
     (⟨some (rewindWork Symbol (some none)).q₀, 1, fun _ => tapeOfList w, fun _ => w.length, out⟩ :
       Cfg 1 Symbol RewindWorkState input) (w.length + 2)
