@@ -166,7 +166,7 @@ theorem REPred.of_eq {α} [Primcodable α] {p q : α → Prop} (hp : REPred p) (
 
 theorem Partrec.dom_re {α β} [Primcodable α] [Primcodable β] {f : α →. β} (h : Partrec f) :
     REPred fun a => (f a).Dom :=
-  (h.map (Computable.const ()).to₂).of_eq fun n => Part.ext fun _ => by simp [Part.dom_iff_mem]
+  (h.map (Computable.const ()).to₂).of_eq fun n => Part.ext fun ⟨⟩ => by simp [Part.dom_iff_mem]
 
 theorem ComputablePred.of_eq {α} [Primcodable α] {p q : α → Prop} (hp : ComputablePred p)
     (H : ∀ a, p a ↔ q a) : ComputablePred q :=
@@ -234,12 +234,13 @@ theorem computable_iff_re_compl_re {p : α → Prop} [DecidablePred p] :
         (by
           intro a x hx y hy
           simp only [Part.mem_map_iff, Part.mem_assert_iff, Part.mem_some_iff, exists_prop,
-            and_true, exists_const] at hx hy
+            and_true, exists_const, eq_iff_true_of_subsingleton] at hx hy
           cases hy.1 hx.1)
       refine Partrec.of_eq pk fun n => Part.eq_some_iff.2 ?_
       rw [hk]
       simp only [Part.mem_map_iff, Part.mem_assert_iff, Part.mem_some_iff, exists_prop, and_true,
-        true_eq_decide_iff, and_self, exists_const, false_eq_decide_iff]
+        true_eq_decide_iff, and_self, exists_const, false_eq_decide_iff,
+        eq_iff_true_of_subsingleton]
       apply Decidable.em⟩⟩
 
 theorem computable_iff_re_compl_re' {p : α → Prop} :

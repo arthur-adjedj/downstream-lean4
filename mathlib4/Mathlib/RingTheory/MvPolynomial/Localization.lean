@@ -107,7 +107,8 @@ private lemma auxInv_auxHom : (auxInv S r).comp (auxHom (S := S) r).toRingHom = 
     simp only [map_one]
     rw [← map_one (Ideal.Quotient.mk _), ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem,
       ← Ideal.neg_mem_iff, neg_sub]
-    exact Ideal.mem_span_singleton_self (C r * X x - 1)
+    obtain ⟨⟩ := x
+    exact Ideal.mem_span_singleton_self (C r * X () - 1)
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in

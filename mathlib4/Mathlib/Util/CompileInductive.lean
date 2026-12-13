@@ -249,7 +249,6 @@ compile_def% Nat.brecOn.go
 compile_def% Nat.brecOn
 compile_inductive% Prod
 compile_inductive% List
-compile_inductive% PUnit
 compile_inductive% PEmpty
 compile_inductive% Sum
 compile_inductive% PSum

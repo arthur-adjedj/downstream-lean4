@@ -605,10 +605,10 @@ theorem coe_comp (f : α ↪o β) (g : β ↪o γ) : f.comp g = g ∘ f :=
   rfl
 
 theorem id_comp (f : α ↪o β) : (id α).comp f = f :=
-  rfl
+  RelEmbedding.refl_trans f
 
 theorem comp_id (f : α ↪o β) : f.comp (id β) = f :=
-  rfl
+  RelEmbedding.trans_refl f
 
 theorem comp_assoc (f : α ↪o β) (g : β ↪o γ) (h : γ ↪o δ) :
     (f.comp g).comp h = f.comp (g.comp h) :=
@@ -1033,7 +1033,8 @@ lemma symm_orderEmbeddingCongr (f : α ≃o γ) (g : β ≃o δ) :
 
 @[simp]
 lemma orderEmbeddingCongr_refl :
-    orderEmbeddingCongr (.refl α) (.refl β) = Equiv.refl (α ↪o β) := rfl
+    orderEmbeddingCongr (.refl α) (.refl β) = Equiv.refl (α ↪o β) := by
+  ext; rfl
 
 -- We want this lemma to have higher priority than
 -- `RelIso.relEmbeddingCongr_trans_relEmbeddingCongr`
@@ -1084,7 +1085,7 @@ noncomputable def equivEmbeddingSurjective :
   toFun f := ⟨f, f.surjective⟩
   invFun f := ofSurjective f f.prop
   left_inv _ := by ext; rfl
-  right_inv _ := rfl
+  right_inv _ := by ext; rfl
 
 /-- `Prod.swap` as an `OrderIso`. -/
 @[simps! (attr := grind =) toEquiv apply]

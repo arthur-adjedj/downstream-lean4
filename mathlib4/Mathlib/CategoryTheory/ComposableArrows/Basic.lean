@@ -179,6 +179,7 @@ def homMk {F G : ComposableArrows C n} (app : ∀ i, F.obj i ⟶ G.obj i)
       have hij' := leOfHom hij
       simp only [Fin.mk_le_mk] at hij'
       obtain ⟨k, hk⟩ := Nat.le.dest hij'
+      rw [Subsingleton.elim hij (homOfLE (leOfHom hij))]
       exact this k i j hk (by valid)
     intro k
     induction k with intro i j hj hj'
@@ -556,7 +557,10 @@ def δ₀Functor : ComposableArrows C (n + 1) ⥤ ComposableArrows C n :=
 abbrev δ₀ (F : ComposableArrows C (n + 1)) := δ₀Functor.obj F
 
 @[simp]
-lemma precomp_δ₀ {X : C} (f : X ⟶ F.left) : (F.precomp f).δ₀ = F := rfl
+lemma precomp_δ₀ {X : C} (f : X ⟶ F.left) : (F.precomp f).δ₀ = F :=
+  Functor.ext (fun _ => rfl) (fun _ _ _ => by
+    simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
+    exact congrArg F.map (Subsingleton.elim _ _))
 
 /-- The functor `Fin n ⥤ Fin (n + 1)` which sends `i` to `i.castSucc`. -/
 @[simps, implicit_reducible]

@@ -187,12 +187,12 @@ An `EffectiveEpiFamily` consisting of a single `EffectiveEpi`
 -/
 noncomputable
 def effectiveEpiFamilyStructSingletonOfEffectiveEpi {B X : C} (f : X ⟶ B) [EffectiveEpi f] :
-    EffectiveEpiFamilyStruct (fun () ↦ X) (fun () ↦ f) where
+    EffectiveEpiFamilyStruct (fun _ : Unit ↦ X) (fun _ : Unit ↦ f) where
   desc e h := EffectiveEpi.desc f (e ()) (fun g₁ g₂ hg ↦ h () () g₁ g₂ hg)
-  fac e h := fun _ ↦ EffectiveEpi.fac f (e ()) (fun g₁ g₂ hg ↦ h () () g₁ g₂ hg)
+  fac e h := fun () ↦ EffectiveEpi.fac f (e ()) (fun g₁ g₂ hg ↦ h () () g₁ g₂ hg)
   uniq e h m hm := by apply EffectiveEpi.uniq f (e ()) (h () ()); exact hm ()
 
-instance {B X : C} (f : X ⟶ B) [EffectiveEpi f] : EffectiveEpiFamily (fun () ↦ X) (fun () ↦ f) :=
+instance {B X : C} (f : X ⟶ B) [EffectiveEpi f] : EffectiveEpiFamily (fun _ : Unit ↦ X) (fun _ : Unit ↦ f) :=
   ⟨⟨effectiveEpiFamilyStructSingletonOfEffectiveEpi f⟩⟩
 
 /--
@@ -200,21 +200,21 @@ A single element `EffectiveEpiFamily` consists of an `EffectiveEpi`
 -/
 noncomputable
 def effectiveEpiStructOfEffectiveEpiFamilySingleton {B X : C} (f : X ⟶ B)
-    [EffectiveEpiFamily (fun () ↦ X) (fun () ↦ f)] :
+    [EffectiveEpiFamily (fun _ ↦ X) (fun _ : Unit ↦ f)] :
     EffectiveEpiStruct f where
   desc e h := EffectiveEpiFamily.desc
-    (fun () ↦ X) (fun () ↦ f) (fun () ↦ e) (fun _ _ g₁ g₂ hg ↦ h g₁ g₂ hg)
+    (fun _ ↦ X) (fun _ ↦ f) (fun () ↦ e) (fun _ _ g₁ g₂ hg ↦ h g₁ g₂ hg)
   fac e h := EffectiveEpiFamily.fac
-    (fun () ↦ X) (fun () ↦ f) (fun () ↦ e) (fun _ _ g₁ g₂ hg ↦ h g₁ g₂ hg) ()
+    (fun _ ↦ X) (fun _ ↦ f) (fun () ↦ e) (fun _ _ g₁ g₂ hg ↦ h g₁ g₂ hg) ()
   uniq e h m hm := EffectiveEpiFamily.uniq
-    (fun () ↦ X) (fun () ↦ f) (fun () ↦ e) (fun _ _ g₁ g₂ hg ↦ h g₁ g₂ hg) m (fun _ ↦ hm)
+    (fun _ ↦ X) (fun _ ↦ f) (fun () ↦ e) (fun _ _ g₁ g₂ hg ↦ h g₁ g₂ hg) m (fun _ ↦ hm)
 
-instance {B X : C} (f : X ⟶ B) [EffectiveEpiFamily (fun () ↦ X) (fun () ↦ f)] :
+instance {B X : C} (f : X ⟶ B) [EffectiveEpiFamily (fun _ : Unit ↦ X) (fun _ ↦ f)] :
     EffectiveEpi f :=
   ⟨⟨effectiveEpiStructOfEffectiveEpiFamilySingleton f⟩⟩
 
 theorem effectiveEpi_iff_effectiveEpiFamily {B X : C} (f : X ⟶ B) :
-    EffectiveEpi f ↔ EffectiveEpiFamily (fun () ↦ X) (fun () ↦ f) :=
+    EffectiveEpi f ↔ EffectiveEpiFamily (fun _ : Unit ↦ X) (fun _ ↦ f) :=
   ⟨fun _ ↦ inferInstance, fun _ ↦ inferInstance⟩
 
 /--

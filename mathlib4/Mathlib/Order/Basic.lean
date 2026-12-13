@@ -1074,7 +1074,7 @@ instance instLinearOrder : LinearOrder PUnit := .ofSubsingleton
 
 @[to_dual]
 theorem max_eq : max a b = unit :=
-  rfl
+  eq_punit _
 
 @[to_dual self]
 protected theorem le : a ≤ b :=

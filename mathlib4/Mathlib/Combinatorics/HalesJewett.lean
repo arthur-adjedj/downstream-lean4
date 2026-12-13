@@ -212,7 +212,7 @@ def IsMono {α ι κ} (C : (ι → α) → κ) (l : Line α ι) : Prop :=
 /-- Consider a line as a one-dimensional subspace. -/
 def toSubspaceUnit (l : Line α ι) : Subspace Unit α ι where
   idxFun i := (l.idxFun i).elim (.inr ()) .inl
-  proper _ := l.proper.imp fun i hi ↦ by simp [hi]
+  proper := fun ⟨⟩ ↦ l.proper.imp fun i hi ↦ by simp [hi]
 
 @[simp] lemma toSubspaceUnit_apply (l : Line α ι) (a) : ⇑l.toSubspaceUnit a = l (a ()) := by
   ext i; cases h : l.idxFun i <;> simp [toSubspaceUnit, h, Subspace.coe_apply]

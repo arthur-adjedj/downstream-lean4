@@ -95,9 +95,11 @@ instance : Category.{max v₁ v₂} (C ⋆ D) where
     simp only [Hom, comp, Category.assoc] <;>
     tauto
   id_comp {x y} f := by
-    cases x <;> cases y <;> simp only [Hom, id, comp, Category.id_comp] <;> tauto
+    cases x <;> cases y <;> simp only [Hom, id, comp, Category.id_comp] <;>
+      first | tauto | exact (PUnit.eq_punit _).symm
   comp_id {x y} f := by
-    cases x <;> cases y <;> simp only [Hom, id, comp, Category.comp_id] <;> tauto
+    cases x <;> cases y <;> simp only [Hom, id, comp, Category.comp_id] <;>
+      first | tauto | exact (PUnit.eq_punit _).symm
 
 @[aesop safe destruct (rule_sets := [CategoryTheory])]
 lemma false_of_right_to_left {X : D} {Y : C} (f : right X ⟶ left Y) : False := (f : PEmpty).elim
@@ -142,7 +144,7 @@ def homInduction {P : {x y : C ⋆ D} → (x ⟶ y) → Sort*}
   match x, y, f with
   | .left x, .left y, .up f => left x y f
   | .right x, .right y, .up f => right x y f
-  | .left x, .right y, _ => edge x y
+  | .left x, .right y, f => PUnit.casesOn (motive := @P (.left x) (.right y)) f (edge x y)
 
 @[simp]
 lemma homInduction_left {P : {x y : C ⋆ D} → (x ⟶ y) → Sort*}

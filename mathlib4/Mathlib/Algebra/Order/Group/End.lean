@@ -57,8 +57,8 @@ instance : Monoid (r ↪r r) where
   one := .refl r
   mul f g := g.trans f
   mul_assoc _ _ _ := rfl
-  one_mul _ := rfl
-  mul_one _ := rfl
+  one_mul := trans_refl
+  mul_one := refl_trans
 
 lemma one_def : (1 : r ↪r r) = .refl r := rfl
 lemma mul_def (f g : r ↪r r) : (f * g) = g.trans f := rfl

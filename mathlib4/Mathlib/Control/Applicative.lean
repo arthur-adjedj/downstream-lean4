@@ -59,14 +59,15 @@ theorem Applicative.ext {F} :
       apply H1
     obtain rfl : @s1 = @s2 := by
       funext α β f x
-      exact H2 f (x Unit.unit)
+      rw [show x = fun _ => x () from funext fun () => rfl]
+      exact H2 f (x ())
     obtain ⟨seqLeft_eq1, seqRight_eq1, pure_seq1, -⟩ := L1
     obtain ⟨seqLeft_eq2, seqRight_eq2, pure_seq2, -⟩ := L2
     obtain rfl : F1 = F2 := by
       apply Functor.ext
       intros
       exact (pure_seq1 _ _).symm.trans (pure_seq2 _ _)
-    congr <;> funext α β x y
+    congr <;> funext α β x y <;> rw [show y = fun _ => y () from funext fun () => rfl]
     · exact (seqLeft_eq1 _ (y Unit.unit)).trans (seqLeft_eq2 _ _).symm
     · exact (seqRight_eq1 _ (y Unit.unit)).trans (seqRight_eq2 _ (y Unit.unit)).symm
 

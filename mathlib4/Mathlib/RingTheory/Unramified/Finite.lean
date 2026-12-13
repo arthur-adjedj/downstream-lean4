@@ -188,7 +188,7 @@ lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
   -- Let `∑ₛ fᵢ ⊗ bᵢ : S ⊗[R] S` (summing over some finite `s`) be an element such that
   -- `∑ₛ fᵢbᵢ = 1` and `∀ x : S, xfᵢ ⊗ bᵢ = aᵢ ⊗ xfᵢ` which exists since `S` is unramified over `R`.
   have ⟨f, hf⟩ : ∃ (a : I →₀ S), elem R S = a.sum (fun i x ↦ x ⊗ₜ b i) := by
-    let b' := ((Basis.singleton PUnit.{1} S).tensorProduct b).reindex (Equiv.punitProd I)
+    let b' := ((Basis.singleton PUnit.{0} S).tensorProduct b).reindex (Equiv.punitProd I)
     use b'.repr (elem R S)
     conv_lhs => rw [← b'.linearCombination_repr (elem R S), Finsupp.linearCombination_apply]
     congr! with _ i x

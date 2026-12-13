@@ -760,9 +760,9 @@ set_option backward.isDefEq.respectTransparency false in
 def orderIsoPUnitSumLex : WithBot α ≃o PUnit ⊕ₗ α :=
   ⟨(Equiv.optionEquivSumPUnit α).trans <| (Equiv.sumComm _ _).trans toLex, fun {a b} => by
     simp only [Equiv.optionEquivSumPUnit, Option.elim, Equiv.trans_apply, Equiv.coe_fn_mk,
-      Equiv.sumComm_apply, swap, Lex.toLex_le_toLex, le_refl]
+      Equiv.sumComm_apply, swap, Lex.toLex_le_toLex]
     cases a <;> cases b
-    · simp only [elim_inr, lex_inl_inl, bot_le]
+    · simp only [elim_inr, lex_inl_inl, le_refl, bot_le]
     · simp only [elim_inr, elim_inl, Lex.sep, bot_le]
     · simp only [elim_inl, elim_inr, lex_inr_inl, false_iff]
       exact not_coe_le_bot _
@@ -796,9 +796,9 @@ set_option backward.isDefEq.respectTransparency false in
 def orderIsoSumLexPUnit : WithTop α ≃o α ⊕ₗ PUnit :=
   ⟨(Equiv.optionEquivSumPUnit α).trans toLex, fun {a b} => by
     simp only [Equiv.optionEquivSumPUnit, Option.elim, Equiv.trans_apply, Equiv.coe_fn_mk,
-      Lex.toLex_le_toLex, le_refl]
+      Lex.toLex_le_toLex]
     cases a <;> cases b
-    · simp only [lex_inr_inr, le_top]
+    · simp only [lex_inr_inr, le_refl, le_top]
     · simp only [lex_inr_inl, false_iff]
       exact not_top_le_coe _
     · simp only [Lex.sep, le_top]

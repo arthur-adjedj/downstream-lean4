@@ -216,7 +216,7 @@ lemma ext_of_integral_prod_mul_boundedContinuousFunction {μ ν : Measure ((Π i
     { toFun p := ⟨fun i ↦ p.1 i, fun _ ↦ p.2⟩
       invFun p := ⟨fun i ↦ p.1 i, p.2 ()⟩
       left_inv p := by simp
-      right_inv p := by simp }
+      right_inv p := Prod.ext rfl (funext fun ⟨⟩ => rfl) }
   rw [← e.map_measurableEquiv_injective.eq_iff]
   refine ext_of_integral_prod_mul_prod_boundedContinuousFunction fun f g ↦ ?_
   rw [integral_map_equiv, integral_map_equiv]

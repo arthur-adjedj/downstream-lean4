@@ -56,8 +56,9 @@ set_option backward.defeqAttrib.useBackward true in
 def leftUnitorEquivalence : Discrete (PUnit : Type w) × C ≌ C where
   functor := leftUnitor C
   inverse := leftInverseUnitor C
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents fun X => Iso.prod (eqToIso (Subsingleton.elim _ _)) (Iso.refl X.2)
   counitIso := Iso.refl _
+  functor_unitIso_comp _ := Category.comp_id _
 
 set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence of categories expressing right unity of products of categories. -/
@@ -65,8 +66,9 @@ set_option backward.defeqAttrib.useBackward true in
 def rightUnitorEquivalence : C × Discrete (PUnit : Type w) ≌ C where
   functor := rightUnitor C
   inverse := rightInverseUnitor C
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents fun X => Iso.prod (Iso.refl X.1) (eqToIso (Subsingleton.elim _ _))
   counitIso := Iso.refl _
+  functor_unitIso_comp _ := Category.comp_id _
 
 instance leftUnitor_isEquivalence : (leftUnitor C).IsEquivalence :=
   (leftUnitorEquivalence C).isEquivalence_functor

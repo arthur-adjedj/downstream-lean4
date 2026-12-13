@@ -225,8 +225,8 @@ theorem exists_eq_smul_id_of_forall_notLinearIndependent
     let b : Basis Unit R V := Classical.ofNonempty
     use b.coord () (f (b ()))
     apply b.ext
-    intro i
-    nth_rewrite 1 [← b.linearCombination_repr (f (b i))]
+    rintro ⟨⟩
+    nth_rewrite 1 [← b.linearCombination_repr (f (b ()))]
     simp [linearCombination_unique]
   obtain ⟨a, rfl⟩ := exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent hV1 h
   refine ⟨a, by simp [Subring.smul_def]⟩

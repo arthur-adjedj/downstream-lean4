@@ -34,7 +34,7 @@ instance commRing : CommRing PUnit where
   natCast _ := unit
 
 instance : IsCancelMulZero PUnit where
-  mul_left_cancel_of_ne_zero := by simp
-  mul_right_cancel_of_ne_zero := by simp
+  mul_left_cancel_of_ne_zero h := (h (eq_punit _)).elim
+  mul_right_cancel_of_ne_zero h := (h (eq_punit _)).elim
 
 end PUnit

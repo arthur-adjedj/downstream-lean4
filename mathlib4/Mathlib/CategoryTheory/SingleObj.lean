@@ -111,6 +111,9 @@ theorem toEnd_def (x : M) : toEnd M x = .of x :=
 
 variable (N : Type v) [Monoid N]
 
+theorem eqToHom_eq_one {a b : SingleObj N} (h : a = b) : eqToHom h = (1 : N) := by
+  subst h; rfl
+
 /-- There is a 1-1 correspondence between monoid homomorphisms `M → N` and functors between the
 corresponding single-object categories. It means that `SingleObj` is a fully faithful functor. -/
 @[implicit_reducible, simps,
@@ -126,7 +129,10 @@ def mapHom : (M →* N) ≃ SingleObj M ⥤ SingleObj N where
       map_one' := by cat_disch
       map_mul' := by cat_disch }
   left_inv := by cat_disch
-  right_inv := by cat_disch
+  right_inv F := Functor.ext (fun _ => Subsingleton.elim _ _) fun ⟨⟩ ⟨⟩ f => by
+    rw [eqToHom_eq_one, eqToHom_eq_one]
+    show (F.map f : N) = 1 * (F.map f : N) * 1
+    rw [one_mul, mul_one]
 
 theorem mapHom_id : mapHom M M (MonoidHom.id M) = 𝟭 _ :=
   rfl
@@ -166,8 +172,8 @@ giving a compatible morphism `SingleObj.star M`. -/
 @[simps]
 def natTrans {F G : SingleObj M ⥤ C} (u : F.obj (SingleObj.star M) ⟶ G.obj (SingleObj.star M))
     (h : ∀ a : M, F.map a ≫ u = u ≫ G.map a) : F ⟶ G where
-  app _ := u
-  naturality _ _ a := h a
+  app | ⟨⟩ => u
+  naturality | ⟨⟩, ⟨⟩, a => h a
 
 end SingleObj
 

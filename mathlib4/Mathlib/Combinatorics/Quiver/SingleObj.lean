@@ -77,7 +77,10 @@ def toPrefunctor : (α → β) ≃ SingleObj α ⥤q SingleObj β where
     obtain ⟨obj, map⟩ := f
     have : id = obj := funext fun _ => Subsingleton.elim _ _
     subst this
-    rfl
+    dsimp only
+    congr 1
+    funext X Y f
+    cases X; cases Y; rfl
 
 theorem toPrefunctor_id : toPrefunctor id = 𝟭q (SingleObj α) :=
   rfl
@@ -114,7 +117,7 @@ theorem listToPath_pathToList {x : SingleObj α} (p : Path (star α) x) :
     listToPath (pathToList p) = p.cast rfl ext := by
   induction p with
   | nil => rfl
-  | cons _ _ ih => dsimp [pathToList] at *; rw [ih]
+  | @cons b c _ _ ih => cases b; cases c; dsimp [pathToList] at *; rw [ih]; rfl
 
 theorem pathToList_listToPath (l : List α) : pathToList (listToPath l) = l := by
   induction l with

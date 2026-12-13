@@ -111,7 +111,7 @@ theorem cbiSup_eq_of_forall {p : ι → Prop} {f : Subtype p → α} (hp : ∀ i
     ⨆ (i) (h : p i), f ⟨i, h⟩ = iSup f := by
   simp only [hp, ciSup_unique]
   simp only [iSup]
-  congr
+  congr 1
   apply Subset.antisymm
   · rintro - ⟨i, rfl⟩
     simp

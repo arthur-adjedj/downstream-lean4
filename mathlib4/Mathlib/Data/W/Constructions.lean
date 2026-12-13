@@ -71,7 +71,7 @@ theorem leftInverse_nat : Function.LeftInverse ofNat toNat
     cases x
   | WType.mk Natα.succ f => by
     simp only [toNat, ofNat, leftInverse_nat (f ()), mk.injEq, heq_eq_eq, true_and]
-    rfl
+    exact funext fun ⟨⟩ => rfl
 
 theorem rightInverse_nat : Function.RightInverse ofNat toNat
   | Nat.zero => rfl
@@ -90,7 +90,7 @@ open Sum PUnit
 This is useful when considering the associated polynomial endofunctor.
 -/
 @[simps]
-def NatαEquivPUnitSumPUnit : Natα ≃ PUnit.{u + 1} ⊕ PUnit where
+def NatαEquivPUnitSumPUnit : Natα ≃ PUnit.{u} ⊕ PUnit where
   toFun c :=
     match c with
     | Natα.zero => inl unit
@@ -105,8 +105,8 @@ def NatαEquivPUnitSumPUnit : Natα ≃ PUnit.{u + 1} ⊕ PUnit where
     | Natα.succ => rfl
   right_inv b :=
     match b with
-    | inl _ => rfl
-    | inr _ => rfl
+    | inl ⟨⟩ => rfl
+    | inr ⟨⟩ => rfl
 
 end Nat
 
@@ -159,7 +159,7 @@ theorem leftInverse_list : Function.LeftInverse (ofList γ) (toList _)
     cases x
   | WType.mk (Listα.cons x) f => by
     simp only [toList, ofList, leftInverse_list (f PUnit.unit), mk.injEq, heq_eq_eq, true_and]
-    rfl
+    exact funext fun ⟨⟩ => rfl
 
 theorem rightInverse_list : Function.RightInverse (ofList γ) (toList _)
   | List.nil => rfl
@@ -175,7 +175,7 @@ def equivList : WType (Listβ γ) ≃ List γ where
 /-- `WType.Listα` is equivalent to `γ` with an extra point.
 This is useful when considering the associated polynomial endofunctor
 -/
-def ListαEquivPUnitSum : Listα γ ≃ PUnit.{v + 1} ⊕ γ where
+def ListαEquivPUnitSum : Listα γ ≃ PUnit.{v} ⊕ γ where
   toFun c :=
     match c with
     | Listα.nil => Sum.inl PUnit.unit

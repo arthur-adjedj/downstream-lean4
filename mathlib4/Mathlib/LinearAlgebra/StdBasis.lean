@@ -53,7 +53,7 @@ theorem linearIndependent_single_one (ι R : Type*) [Semiring R] [DecidableEq ι
     LinearIndependent R (fun i : ι ↦ Pi.single i (1 : R)) := by
   rw [← linearIndependent_equiv (Equiv.sigmaPUnit ι)]
   exact Pi.linearIndependent_single (fun (_ : ι) (_ : Unit) ↦ (1 : R))
-    <| by simp +contextual [Fintype.linearIndependent_iffₛ]
+    <| by simp +contextual [Fintype.linearIndependent_iffₛ, Unique.forall_iff]
 
 lemma linearIndependent_single_of_ne_zero [Ring R] [IsDomain R] [AddCommGroup M] [Module R M]
     [IsTorsionFree R M] [DecidableEq ι] {v : ι → M} (hv : ∀ i, v i ≠ 0) :

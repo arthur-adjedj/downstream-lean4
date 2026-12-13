@@ -406,6 +406,7 @@ def Arrow.discreteEquiv (S : Type u) : Arrow (Discrete S) ≃ S where
   left_inv := by
     rintro ⟨⟨_⟩, ⟨_⟩, f⟩
     obtain rfl := Discrete.eq_of_hom f
+    obtain rfl : f = 𝟙 _ := Subsingleton.elim _ _
     rfl
 
 /-- Extensionality lemma for functors `C ⥤ D` which uses as an assumption

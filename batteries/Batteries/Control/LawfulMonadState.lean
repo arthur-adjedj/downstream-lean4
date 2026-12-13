@@ -84,7 +84,7 @@ theorem get_bind_get : (do let _ ← get (m := m); get) = get := get_bind_const 
 
 @[simp] theorem get_bind_set :
     (do let s ← get (m := m); set s) = return PUnit.unit := by
-  simpa only [bind_pure_comp, id_map', get_map_const] using
+  simpa only [bind_pure_comp, id_map', get_map_const, Functor.map_unit] using
     get_bind_set_bind (σ := σ) (m := m) (fun _ _ => return PUnit.unit)
 
 @[simp] theorem get_bind_map_set (f : σ → PUnit → α) :
@@ -113,7 +113,7 @@ theorem modifyGetThe_eq (f : σ → α × σ) :
     modifyGetThe σ (m := m) f = do let z ← f <$> get; set z.2; return z.1 := modifyGet_eq f
 
 theorem modify_eq (f : σ → σ) :
-    modify (m := m) f = (do set (f (← get))) := by simp [modify, modifyGet_eq]
+    modify (m := m) f = (do set (f (← get))) := by simp [modify, modifyGet_eq, Functor.map_unit]
 
 theorem modifyThe_eq (f : σ → σ) :
     modifyThe σ (m := m) f = (do set (f (← get))) := modify_eq f
@@ -139,6 +139,7 @@ theorem modifyGet_eq' (f : σ → α × σ) :
 @[simp] theorem set_bind_modify_bind (s : σ) (f : σ → σ) (mx : PUnit → m α) :
     (do set s; let u ← modify f; mx u) = (do set (f s); mx PUnit.unit) := by
   simp [modify_eq, ← bind_assoc]
+  exact bind_congr fun (u : PUnit) => by cases u; rfl
 
 @[simp] theorem set_bind_modifyGet (s : σ) (f : σ → α × σ) :
     (do set (m := m) s; modifyGet f) = (do set (f s).2; return (f s).1) := by simp [modifyGet_eq]

@@ -32,8 +32,8 @@ instance isOrderedCancelAddMonoid : IsOrderedCancelAddMonoid PUnit where
 
 instance : LinearOrderedAddCommMonoidWithTop PUnit where
   top := ()
-  le_top _ := le_rfl
+  le_top _ := trivial
   top_add' _ := rfl
-  isAddLeftRegular_of_ne_top := by simp
+  isAddLeftRegular_of_ne_top _ h := (h (eq_punit _)).elim
 
 end PUnit

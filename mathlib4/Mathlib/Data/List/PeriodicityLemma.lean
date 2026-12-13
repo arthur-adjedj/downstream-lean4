@@ -227,6 +227,7 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
           (gcd_dvd_right p q) drop_len
   termination_by (q, p)
   decreasing_by
-    all_goals grind
+    · exact Prod.Lex.left _ _ p_lt_q
+    · exact Prod.Lex.right _ (by lia)
 
 end List

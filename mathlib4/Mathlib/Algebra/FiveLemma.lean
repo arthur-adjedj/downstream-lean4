@@ -123,7 +123,7 @@ lemma injective_of_surjective_of_injective_of_right_exact (hi₁ : Function.Surj
     (hi₂ : Function.Injective i₂) (hf₂ : Function.Surjective f₂) : Function.Injective i₃ :=
   injective_of_surjective_of_injective_of_injective f₁ f₂ (1 : M₃ →* Unit) g₁ g₂ (1 : N₃ →* Unit)
     i₁ i₂ i₃ 1 hc₁ hc₂ (by simp) hf₁ (fun y ↦ by simpa using hf₂ y) hg₁ hi₁ hi₂
-    (fun | .unit => by simp)
+    (fun | .unit => by simp [eq_iff_true_of_subsingleton])
 
 include hf₁ hf₂ hf₃ hg₁ hg₂ hg₃ hc₁ hc₂ hc₃ hc₄ in
 /-- The five lemma in terms of groups. For a diagram explaining the variables,
@@ -227,7 +227,7 @@ lemma injective_of_surjective_of_injective_of_right_exact (hi₁ : Function.Surj
     (hi₂ : Function.Injective i₂) (hf₂ : Function.Surjective f₂) : Function.Injective i₃ :=
   injective_of_surjective_of_injective_of_injective f₁ f₂ (0 : M₃ →ₗ[R] Unit) g₁ g₂
     (0 : N₃ →ₗ[R] Unit) i₁ i₂ i₃ 0 hc₁ hc₂ (by simp) hf₁ (fun y ↦ by simpa using hf₂ y) hg₁ hi₁ hi₂
-      (fun | .unit => by simp)
+      (fun | .unit => by simp [eq_iff_true_of_subsingleton])
 
 include hf₁ hf₂ hf₃ hg₁ hg₂ hg₃ hc₁ hc₂ hc₃ hc₄ in
 /-- The five lemma in terms of modules. For a diagram explaining the variables,

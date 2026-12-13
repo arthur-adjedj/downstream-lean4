@@ -71,21 +71,23 @@ def iso {A : Type u} (x y : Codiscrete A) : x ≅ y where
   hom := ()
   inv := ()
 
-lemma eq_id {A : Type u} {x : Codiscrete A} (f : x ⟶ x) : f = 𝟙 _ := rfl
+lemma eq_id {A : Type u} {x : Codiscrete A} (f : x ⟶ x) : f = 𝟙 _ := PUnit.ext _ _
 
-lemma eq_iso_hom {A : Type u} {x y : Codiscrete A} (f : x ⟶ y) : f = (iso x y).hom := rfl
+lemma eq_iso_hom {A : Type u} {x y : Codiscrete A} (f : x ⟶ y) : f = (iso x y).hom :=
+  PUnit.ext _ _
 
-lemma eq_iso_inv {A : Type u} {x y : Codiscrete A} (f : x ⟶ y) : f = (iso y x).inv := rfl
+lemma eq_iso_inv {A : Type u} {x y : Codiscrete A} (f : x ⟶ y) : f = (iso y x).inv :=
+  PUnit.ext _ _
 
 @[simps]
 instance uniqueHom {A : Type u} (x y : Codiscrete A) : Unique (x ⟶ y) where
   default := (iso x y).hom
-  uniq _ := rfl
+  uniq _ := PUnit.ext _ _
 
 @[simps]
 instance uniqueIso {A : Type u} (x y : Codiscrete A) : Unique (x ≅ y) where
   default := iso x y
-  uniq _ := rfl
+  uniq _ := Iso.ext (PUnit.ext _ _)
 
 section
 variable {C : Type u} [Category.{v} C] {A : Type w}
@@ -94,6 +96,10 @@ variable {C : Type u} [Category.{v} C] {A : Type w}
 def functor (F : C → A) : C ⥤ Codiscrete A where
   obj := Codiscrete.mk ∘ F
   map _ := ⟨⟩
+
+/-- Functors into a codiscrete category are determined by their action on objects. -/
+lemma functor_ext {F G : C ⥤ Codiscrete A} (h : F.obj = G.obj) : F = G :=
+  Functor.ext (congrFun h) fun _ _ _ => PUnit.ext _ _
 
 /-- The underlying function `C → A` of a functor `C ⥤ Codiscrete A`. -/
 def invFunctor (F : C ⥤ Codiscrete A) : C → A := Codiscrete.as ∘ F.obj
@@ -111,7 +117,7 @@ def natIso {F G : C ⥤ Codiscrete A} : F ≅ G where
 /-- Every functor `F` to a codiscrete category is naturally isomorphic (actually, equal) to
 `Codiscrete.as ∘ F.obj`. -/
 @[simps!]
-def natIsoFunctor {F : C ⥤ Codiscrete A} : F ≅ functor (Codiscrete.as ∘ F.obj) := Iso.refl _
+def natIsoFunctor {F : C ⥤ Codiscrete A} : F ≅ functor (Codiscrete.as ∘ F.obj) := natIso
 
 end
 
@@ -132,6 +138,8 @@ def oppositeEquivalence (A : Type*) : (Codiscrete A)ᵒᵖ ≌ Codiscrete A wher
 def functorToCat : Type u ⥤ Cat.{0, u} where
   obj A := ↧(Codiscrete A)
   map f := (functorOfFun f).toCatHom
+  map_id _ := Cat.Hom.ext (functor_ext rfl)
+  map_comp _ _ := Cat.Hom.ext (functor_ext rfl)
 
 open Adjunction Cat
 
@@ -141,6 +149,7 @@ def equivFunctorToCodiscrete {C : Type u} [Category.{v} C] {A : Type w} :
     (C → A) ≃ (C ⥤ Codiscrete A) where
   toFun := functor
   invFun := invFunctor
+  right_inv _ := functor_ext rfl
 
 /-- The functor that turns a type into a codiscrete category is right adjoint to the objects
 functor. -/
@@ -171,7 +180,7 @@ lemma left_triangle_components (C : Type u) [Category.{v} C] :
 stated using a composition of functors. -/
 lemma right_triangle_components (X : Type u) :
     unitApp (Codiscrete X) ⋙ functorOfFun (counitApp X) = 𝟭 (Codiscrete X) :=
-  rfl
+  functor_ext rfl
 
 end Codiscrete
 

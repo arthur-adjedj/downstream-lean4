@@ -46,7 +46,9 @@ lemma essSurj_mapComposableArrows_of_hasRightCalculusOfFractions
       obtain ⟨f', hf'⟩ := exists_rightFraction L W
         ((L.objObjPreimageIso Z).hom ≫ f ≫ (e.app 0).inv)
       refine ⟨Y'.precomp f'.f,
-        ⟨isoMkSucc (isoOfHom L W _ f'.hs ≪≫ L.objObjPreimageIso Z) e ?_⟩⟩
+        ⟨isoMkSucc (isoOfHom L W _ f'.hs ≪≫ L.objObjPreimageIso Z)
+          (eqToIso (congrArg (· ⋙ L) (precomp_δ₀ (F := Y') f'.f)) ≪≫ e ≪≫
+            eqToIso (precomp_δ₀ (F := Y) f).symm) ?_⟩⟩
       rw [Iso.app_inv] at hf'
       dsimp
       simp [← cancel_mono (e.inv.app 0), hf']

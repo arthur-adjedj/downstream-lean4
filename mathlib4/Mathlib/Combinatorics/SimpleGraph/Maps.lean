@@ -666,9 +666,9 @@ theorem coe_comp (f' : G' ↪g G'') (f : G ↪g G') : ⇑(f'.comp f) = f' ∘ f 
 theorem comp_assoc (f : G'' ↪g G''') (g : G' ↪g G'') (h : G ↪g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-theorem comp_refl (f : G ↪g G') : f.comp .refl = f := rfl
+theorem comp_refl (f : G ↪g G') : f.comp .refl = f := RelEmbedding.refl_trans f
 
-theorem refl_comp (f : G ↪g G') : .comp .refl f = f := rfl
+theorem refl_comp (f : G ↪g G') : .comp .refl f = f := RelEmbedding.trans_refl f
 
 /-- Graph embeddings from `G` to `H` are the same thing as graph embeddings from `Gᶜ` to `Hᶜ`. -/
 def complEquiv : G ↪g H ≃ Gᶜ ↪g Hᶜ where

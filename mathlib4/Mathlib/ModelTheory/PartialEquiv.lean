@@ -294,8 +294,8 @@ theorem toPartialEquiv_injective :
 
 @[simp]
 theorem toEmbedding_toPartialEquiv (f : M ↪[L] N) :
-    PartialEquiv.toEmbeddingOfEqTop (f := f.toPartialEquiv) rfl = f :=
-  rfl
+    PartialEquiv.toEmbeddingOfEqTop (f := f.toPartialEquiv) rfl = f := by
+  ext; rfl
 
 @[simp]
 theorem toPartialEquiv_toEmbedding {f : M ≃ₚ[L] N} (h : f.dom = ⊤) :

@@ -167,18 +167,18 @@ lemma tensorToH1Cotangent_bijective_of_flat [Module.Flat R T] :
     simp
   · ext
     simp [CotangentSpace.map_cotangentComplex]
-  · tauto
+  · exact fun _ => ⟨fun _ => ⟨0, Subsingleton.elim _ _⟩, fun _ => LinearMap.zero_apply _⟩
   · simp only [LinearMap.exact_zero_iff_injective]
     apply Module.Flat.lTensor_preserves_injective_linearMap
     exact h1Cotangentι_injective
   · apply Module.Flat.lTensor_exact
     exact P.exact_hCotangentι_cotangentComplex
-  · tauto
+  · exact fun _ => ⟨fun _ => ⟨0, Subsingleton.elim _ _⟩, fun _ => LinearMap.zero_apply _⟩
   · rw [LinearMap.exact_zero_iff_injective]
     simp only [LinearMap.coe_restrictScalars]
     exact h1Cotangentι_injective
   · apply exact_hCotangentι_cotangentComplex
-  · tauto
+  · exact fun _ => ⟨0, Subsingleton.elim _ _⟩
   · simp
   · exact (P.tensorCotangentOfFlat T).bijective
   · exact (P.tensorCotangentSpace T).injective

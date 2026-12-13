@@ -293,8 +293,9 @@ theorem constantCoeff_subst_eq_zero (ha : a.constantCoeff = 0) (f : PowerSeries 
   rw [constantCoeff_subst_of_constantCoeff_zero ha, hf, map_zero]
 
 theorem map_algebraMap_eq_subst_X (f : R⟦X⟧) :
-    map (algebraMap R S) f = subst X f :=
-  MvPowerSeries.map_algebraMap_eq_subst_X f
+    map (algebraMap R S) f = subst X f := by
+  refine (MvPowerSeries.map_algebraMap_eq_subst_X f).trans ?_
+  rw [subst]; congr 1; funext ⟨⟩; rfl
 
 lemma coeff_subst_single {σ : Type*} [DecidableEq σ] (s : σ) (f : R⟦X⟧) (e : σ →₀ ℕ) :
     MvPowerSeries.coeff e (subst (MvPowerSeries.X s) f) =
@@ -409,6 +410,7 @@ lemma rescale_eq (r : R) (f : PowerSeries R) :
 lemma rescale_eq_subst (r : R) (f : PowerSeries R) :
     PowerSeries.rescale r f = PowerSeries.subst (r • X : R⟦X⟧) f := by
   rw [rescale_eq, MvPowerSeries.rescale_eq_subst, X, subst, Pi.smul_def']
+  congr 1; funext ⟨⟩; rfl
 
 /-- Rescale power series, as an `AlgHom` -/
 noncomputable abbrev rescaleAlgHom (r : R) : R⟦X⟧ →ₐ[R] R⟦X⟧ :=

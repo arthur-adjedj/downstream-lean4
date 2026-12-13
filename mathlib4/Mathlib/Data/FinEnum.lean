@@ -123,7 +123,7 @@ instance empty : FinEnum Empty :=
 @[simp] lemma card_empty : FinEnum.card Empty = 0 := rfl
 
 instance punit : FinEnum PUnit :=
-  ofList [PUnit.unit] fun x => by simp
+  ofList [PUnit.unit] fun ⟨⟩ => by simp
 
 @[simp] lemma card_punit : FinEnum.card PUnit = 1 := rfl
 
@@ -185,11 +185,6 @@ instance PSigma.finEnumPropRight {β : α → Prop} [FinEnum α] [∀ a, Decidab
     FinEnum (Σ' a, β a) :=
   FinEnum.ofEquiv { a // β a }
     ⟨fun ⟨x, y⟩ => ⟨x, y⟩, fun ⟨x, y⟩ => ⟨x, y⟩, fun ⟨_, _⟩ => rfl, fun ⟨_, _⟩ => rfl⟩
-
-instance PSigma.finEnumPropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
-    FinEnum (Σ' a, β a) :=
-  if h : ∃ a, β a then ofList [⟨h.fst, h.snd⟩] (by simp)
-  else ofList [] fun a => (h ⟨a.fst, a.snd⟩).elim
 
 instance [DecidableEq α] (xs : List α) : FinEnum { x : α // x ∈ xs } := ofList xs.attach (by simp)
 

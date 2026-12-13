@@ -136,7 +136,7 @@ def labellingStarEquiv (x : SchreierGraph V ι) :
   toFun := (labelling V ι).star x
   invFun := fun ⟨_, s⟩ => ⟨ι s • x, s, rfl⟩
   left_inv := fun ⟨_, _, rfl⟩ => rfl
-  right_inv := fun ⟨_, _⟩ => rfl
+  right_inv := fun ⟨⟨⟩, _⟩ => rfl
 
 /-- The costar map of the labelling prefunctor as an equivalence. -/
 @[simps]
@@ -149,7 +149,7 @@ def labellingCostarEquiv (x : SchreierGraph V ι) :
     simp only [Prefunctor.costar_apply, labelling_map]
     have : (ι s)⁻¹ • x = v := by rw [← hs, inv_smul_smul]
     subst this; rfl
-  right_inv := fun ⟨_, _⟩ => rfl
+  right_inv := fun ⟨⟨⟩, _⟩ => rfl
 
 /-- The labelling prefunctor is a covering for Schreier graphs with group actions. -/
 theorem labelling_isCovering : (labelling V ι).IsCovering where

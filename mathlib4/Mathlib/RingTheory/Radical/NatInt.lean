@@ -116,13 +116,14 @@ lemma UniqueFactorizationMonoid.primeFactors_eq_primeFactors_natAbs :
   obtain rfl | hz := eq_or_ne z 0; · simp
   ext p
   rw [mem_primeFactors, mem_normalizedFactors_iff' hz, irreducible_iff_prime,
-    Int.nonneg_iff_normalize_eq_self, Finset.mem_map, Function.Embedding.coeFn_mk]
+    Int.nonneg_iff_normalize_eq_self, Finset.mem_map]
+  simp only [Nat.castEmbedding_apply]
   refine ⟨fun ⟨pp, nnp, dp⟩ ↦ ?_, fun h ↦ ?_⟩
   · lift p to ℕ using nnp
     rw [← Nat.prime_iff_prime_int] at pp
     rw [Int.natCast_dvd] at dp
     exact ⟨p, by simp_all, rfl⟩
-  · simp_rw [Nat.mem_primeFactors, Function.Embedding.toFun_eq_coe, Nat.castEmbedding_apply] at h
+  · simp_rw [Nat.mem_primeFactors] at h
     obtain ⟨n, ⟨pn, dn, -⟩, rfl⟩ := h
     rw [Int.natCast_dvd, ← Nat.prime_iff_prime_int]
     exact ⟨pn, by simp, dn⟩

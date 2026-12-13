@@ -150,7 +150,8 @@ theorem order_eq_order {φ : R⟦X⟧} : φ.order = MvPowerSeries.order φ := by
   refine eq_of_le_of_ge ?_ ?_
   · refine MvPowerSeries.le_order fun d hd => by
       have : coeff ↑(Finsupp.degree d) φ = 0 := coeff_of_lt_order _ hd
-      have eq_aux : d.degree = d () := Finset.sum_eq_single _ (by simp) (by simp)
+      have eq_aux : d.degree = d () :=
+        Finset.sum_eq_single _ (by simp [eq_iff_true_of_subsingleton]) (by simp)
       exact (PowerSeries.coeff_def rfl (R := R)) ▸ (eq_aux ▸ this)
   · refine le_order φ (MvPowerSeries.order φ) fun i hi => by
       rw [← Finsupp.degree_single () i] at hi

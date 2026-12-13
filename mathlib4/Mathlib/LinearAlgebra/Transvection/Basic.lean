@@ -401,7 +401,8 @@ theorem mem_dilatransvections_iff_rank {e : V ≃ₗ[K] V} :
     suffices u.rangeRestrict x = u x by
       rw [← this, ← Submodule.coe_smul, Subtype.coe_inj]
       nth_rewrite 1 [← b.linearCombination_repr (u.rangeRestrict x)]
-      rw [Finsupp.linearCombination_apply, Finsupp.sum_eq_single default] <;> simp
+      rw [Finsupp.linearCombination_apply, Finsupp.sum_eq_single default] <;>
+        simp [eq_iff_true_of_subsingleton]
     exact codRestrict_apply (range u) u x
 
 open Cardinal in

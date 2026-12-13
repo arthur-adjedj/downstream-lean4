@@ -103,7 +103,8 @@ theorem HasEval.map (hφ : Continuous φ) {a : R} (ha : HasEval a) :
 protected theorem HasEval.X :
     HasEval (X : R⟦X⟧) := by
   rw [hasEval_iff]
-  exact MvPowerSeries.HasEval.X
+  convert MvPowerSeries.HasEval.X (σ := Unit) (R := R) using 1
+  funext ⟨⟩; rfl
 
 variable [IsTopologicalRing S] [IsLinearTopology S S]
 
@@ -228,8 +229,10 @@ theorem aeval_coe (ha : HasEval a) (p : Polynomial R) :
   rw [coe_aeval, Polynomial.aeval_def, eval₂_coe]
 
 theorem aeval_unique {ε : PowerSeries R →ₐ[R] S} (hε : Continuous ε) :
-    aeval (HasEval.X.map hε) = ε :=
-  MvPowerSeries.aeval_unique hε
+    aeval (HasEval.X.map hε) = ε := by
+  unfold aeval
+  convert MvPowerSeries.aeval_unique hε using 2
+  funext ⟨⟩; rfl
 
 theorem hasSum_aeval (ha : HasEval a) (f : PowerSeries R) :
     HasSum (fun d ↦ coeff d f • a ^ d) (f.aeval ha) := by

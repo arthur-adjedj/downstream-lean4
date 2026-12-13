@@ -144,7 +144,7 @@ instance inhabitedCone (F : Discrete PUnit ⥤ C) : Inhabited (Cone F) :=
   ⟨{  pt := F.obj ⟨⟨⟩⟩
       π := { app := fun ⟨⟨⟩⟩ => 𝟙 _
              naturality := by
-              intro ⟨X⟩ ⟨Y⟩ f
+              intro ⟨⟨⟩⟩ ⟨⟨⟩⟩ f
               simp
            }
   }⟩

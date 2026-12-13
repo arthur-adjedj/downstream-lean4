@@ -86,7 +86,10 @@ def monomial (n : ℕ) : R →ₗ[R] R⟦X⟧ :=
 
 theorem coeff_def {s : Unit →₀ ℕ} {n : ℕ} (h : s () = n) :
     coeff (R := R) n = MvPowerSeries.coeff s := by
-  rw [coeff, ← h, ← Finsupp.unique_single s]
+  rw [coeff, ← h]
+  congr 1
+  ext
+  simp
 
 @[simp]
 lemma coeff_coeToMvPowerSeries {f : R⟦X⟧} (n : ℕ) :
@@ -889,7 +892,7 @@ theorem _root_.MvPolynomial.toMvPowerSeries_pUnitAlgEquiv {f : MvPolynomial PUni
     --by any element.
     have : single () (d ()) = d := by ext; simp
     simp only [MvPolynomial.coe_monomial, MvPolynomial.uniqueAlgEquiv_monomial,
-      Polynomial.coe_monomial, PowerSeries.monomial, this]
+      Polynomial.coe_monomial, PowerSeries.monomial, PUnit.default_eq_unit, this]
   | add f g hf hg => simp [hf, hg]
 
 theorem pUnitAlgEquiv_symm_toPowerSeries {f : Polynomial R} :

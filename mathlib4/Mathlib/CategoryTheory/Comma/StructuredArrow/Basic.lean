@@ -44,7 +44,7 @@ and morphisms `C`-morphisms `Y ⟶ Y'` making the obvious triangle commute.
 has as its objects `D`-morphisms of the form `S Y ⟶ T`, for some `Y : C`,
 and morphisms `C`-morphisms `Y ⟶ Y'` making the obvious triangle commute.
 -/]
--- We explicitly come from `PUnit.{1}` here to obtain the correct universe for morphisms of
+-- We explicitly come from `PUnit.{0}` here to obtain the correct universe for morphisms of
 -- structured arrows.
 def StructuredArrow (S : D) (T : C ⥤ D) :=
   Comma (Functor.fromPUnit.{0} S) T
@@ -110,9 +110,16 @@ def ι (S : D) (T : C ⥤ D) :
 
 variable {S S' S'' : D} {Y Y' Y'' : C} {T T' : C ⥤ D}
 
-@[to_dual (attr := ext)]
+@[ext]
 lemma hom_ext {X Y : StructuredArrow S T} (f g : X ⟶ Y) (h : f.right = g.right) : f = g :=
-  CommaMorphism.ext (Subsingleton.elim _ _) h
+  CommaMorphism.ext Discrete.hom_eq h
+
+@[ext]
+lemma _root_.CategoryTheory.CostructuredArrow.hom_ext {S : C ⥤ D} {T : D}
+    {X Y : CostructuredArrow S T} (f g : X ⟶ Y) (h : f.left = g.left) : f = g :=
+  CommaMorphism.ext h Discrete.hom_eq
+
+attribute [to_dual existing] StructuredArrow.hom_ext StructuredArrow.hom_ext_iff
 
 attribute [simp] StructuredArrow.hom_ext_iff CostructuredArrow.hom_ext_iff
 
@@ -152,7 +159,7 @@ theorem eqToHom_right {X Y : StructuredArrow S T} (h : X = Y) :
   simp only [eqToHom_refl, id_right]
 
 @[to_dual (attr := simp)]
-theorem left_eq_id {X Y : StructuredArrow S T} (f : X ⟶ Y) : f.left = 𝟙 X.left := rfl
+theorem left_eq_id {X : StructuredArrow S T} (f : X ⟶ X) : f.left = 𝟙 X.left := Discrete.hom_eq
 
 /-- To construct a morphism of structured arrows,
 we need a morphism of the objects underlying the target,
@@ -165,7 +172,7 @@ and to check that the triangle commutes.
 -/, simps right]
 def homMk {f f' : StructuredArrow S T} (g : f.right ⟶ f'.right)
     (w : f.hom ≫ T.map g = f'.hom := by cat_disch) : f ⟶ f' where
-  left := 𝟙 f.left
+  left := eqToHom (Subsingleton.elim _ _)
   right := g
 
 attribute [simps left] CostructuredArrow.homMk
@@ -175,7 +182,7 @@ attribute [to_dual existing] homMk_right
 theorem homMk_surjective {f f' : StructuredArrow S T} (φ : f ⟶ f') :
     ∃ (ψ : f.right ⟶ f'.right) (hψ : f.hom ≫ T.map ψ = f'.hom),
       φ = StructuredArrow.homMk ψ hψ :=
-  ⟨φ.right, StructuredArrow.w φ, rfl⟩
+  ⟨φ.right, StructuredArrow.w φ, StructuredArrow.hom_ext _ _ rfl⟩
 
 /-- Given a structured arrow `X ⟶ T(Y)`, and an arrow `Y ⟶ Y'`, we can construct a morphism of
 structured arrows given by `(X ⟶ T(Y)) ⟶ (X ⟶ T(Y) ⟶ T(Y'))`. -/
@@ -183,7 +190,7 @@ structured arrows given by `(X ⟶ T(Y)) ⟶ (X ⟶ T(Y) ⟶ T(Y'))`. -/
 /-- Given a costructured arrow `S(Y) ⟶ X`, and an arrow `Y' ⟶ Y'`, we can construct a morphism of
 costructured arrows given by `(S(Y) ⟶ X) ⟶ (S(Y') ⟶ S(Y) ⟶ X)`. -/]
 def homMk' (f : StructuredArrow S T) (g : f.right ⟶ Y') : f ⟶ mk (f.hom ≫ T.map g) where
-  left := 𝟙 _
+  left := eqToHom (Subsingleton.elim _ _)
   right := g
 
 @[to_dual]

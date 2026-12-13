@@ -118,19 +118,21 @@ def defaultMkProxyType (ctors : Array (Name × Expr × Term))
   let mut patts := #[]
   for h : i in [0:ctors.size] do
     let (_ctorName, ty, patt) := ctors[i]
-    types := types.push ty
+    types := types.push (ty, patt)
     patts := patts.push <| ← wrapSumAccess i ctors.size patt
   let (type, pf) ← mkCType types.toList
   return (type, patts, pf)
 where
   /-- Construct the `Sum` expression, using `decorateSum` to adjust each `Sum`. -/
-  mkCType (ctypes : List Expr) : TermElabM (Expr × TSyntax `tactic) :=
+  mkCType (ctypes : List (Expr × Term)) : TermElabM (Expr × TSyntax `tactic) :=
     match ctypes with
     | [] => return (mkConst ``Empty, ← `(tactic| cases x))
-    | [x] => return (x, ← `(tactic| rfl))
-    | x :: xs => do
+    | [(x, patt)] => return (x, ← `(tactic| exact match x with | $patt:term => rfl))
+    | (x, patt) :: xs => do
       let (ty, pf) ← mkCType xs
-      let pf ← `(tactic| cases x with | inl _ => rfl | inr x => $pf:tactic)
+      let pf ← `(tactic| cases x with
+        | inl x => exact match x with | $patt:term => rfl
+        | inr x => $pf:tactic)
       return (← decorateSum (← mkAppM ``Sum #[x, ty]), pf)
   /-- Navigates into the sum type that we create in `mkCType` for the given constructor index. -/
   wrapSumAccess (cidx nctors : Nat) (spatt : Term) : TermElabM Term :=

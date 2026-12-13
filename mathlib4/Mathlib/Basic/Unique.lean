@@ -88,6 +88,7 @@ instance PUnit.instUnique : Unique PUnit.{u} where
 theorem PUnit.default_eq_unit : (default : PUnit) = PUnit.unit :=
   rfl
 
+set_option linter.defProp false in
 /-- Every provable proposition is unique, as all proofs are equal. -/
 @[instance_reducible]
 def uniqueProp {p : Prop} (h : p) : Unique.{0} p where

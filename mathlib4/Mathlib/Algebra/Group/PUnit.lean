@@ -32,8 +32,8 @@ instance commGroup : CommGroup PUnit where
   npow _ _ := unit
   zpow _ _ := unit
   mul_assoc _ _ _ := rfl
-  one_mul _ := rfl
-  mul_one _ := rfl
+  one_mul | unit => rfl
+  mul_one | unit => rfl
   inv_mul_cancel _ := rfl
   mul_comm _ _ := rfl
 

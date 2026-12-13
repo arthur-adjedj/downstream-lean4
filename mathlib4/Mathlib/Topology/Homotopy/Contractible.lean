@@ -61,6 +61,7 @@ theorem id_nullhomotopic (X : Type*) [TopologicalSpace X] [ContractibleSpace X] 
   obtain ⟨hv⟩ := ContractibleSpace.hequiv_unit X
   use hv.invFun ()
   convert! hv.left_inv.symm
+  exact ContinuousMap.ext fun _ => congrArg hv.invFun (Subsingleton.elim _ _)
 
 theorem contractible_iff_id_nullhomotopic (Y : Type*) [TopologicalSpace Y] :
     ContractibleSpace Y ↔ (ContinuousMap.id Y).Nullhomotopic := by
@@ -76,6 +77,7 @@ theorem contractible_iff_id_nullhomotopic (Y : Type*) [TopologicalSpace Y] :
             right_inv := ?_ }⟩ }
   · exact h.symm
   · convert! Homotopic.refl (ContinuousMap.id Unit)
+    exact ContinuousMap.ext fun _ => Subsingleton.elim _ _
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

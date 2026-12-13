@@ -1848,6 +1848,7 @@ OPTIONS:
   --toolchain=<name>              without --scope, set the toolchain
   --mappings-only                 only download mappings, delay artifacts
   --force-download                redownload existing files
+  --max-transfers=<n>             parallelize up to n artifacts (default: 100)
 
 Downloads build outputs for packages in the workspace from a remote cache
 service. The cache service used can be specified via the `--service` option.
@@ -1944,6 +1945,7 @@ OPTIONS:
   --toolchain=<name>              without --scope, sets the toolchain
   --platform=<target-triple>      without --scope, sets the platform
   --force-overwrite               overwrite artifacts already in the bucket
+  --max-transfers=<n>             parallelize up to n artifacts (default: 100)
 
 Uploads the input-to-output mappings contained in the specified file along
 with the corresponding output artifacts to a remote cache. The cache service
@@ -2199,6 +2201,7 @@ OPTIONS:
   --toolchain=<name>              without --scope, set the toolchain
   --platform=<target-triple>      without --scope, set the platform
   --force-overwrite               overwrite artifacts already in the bucket
+  --max-transfers=<n>             parallelize up to n artifacts (default: 100)
 
 Works like `lake cache put` but uploads outputs from the staging directory
 instead of the Lake cache.

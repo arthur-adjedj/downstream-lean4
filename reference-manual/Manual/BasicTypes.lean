@@ -89,7 +89,7 @@ There are two variants of the unit type:
 
  * {lean}`PUnit` is {tech (key := "universe polymorphism")}[universe polymorphic] and can be used in any non-propositional {tech}[universe].
 
-Behind the scenes, {lean}`Unit` is actually defined as {lean}`PUnit.{1}`.
+Behind the scenes, {lean}`Unit` is actually defined as {lean}`PUnit.{0}`.
 {lean}`Unit` should be preferred over {name}`PUnit` when possible to avoid unnecessary universe parameters.
 If in doubt, use {lean}`Unit` until universe errors occur.
 
@@ -101,71 +101,31 @@ If in doubt, use {lean}`Unit` until universe errors occur.
 
 ## Definitional Equality
 
-{deftech}_Unit-like types_ are inductive types that have a single constructor which takes no non-proof parameters.
-{lean}`PUnit` is one such type.
-All elements of unit-like types are {tech (key := "definitional equality")}[definitionally equal] to all other elements.
+Elements of {lean}`PUnit` and {lean}`Unit` are not {tech (key := "definitional equality")}[definitionally equal] to one another: types whose constructors have no fields other than proofs are not subject to an eta rule.
+Instead, any two elements are _propositionally_ equal, which can be proved by case analysis.
 
-:::example "Definitional Equality of {lean}`Unit`"
-Every term with type {lean}`Unit` is definitionally equal to every other term with type {lean}`Unit`:
-
-```lean
+:::example "Equality of {lean}`Unit` Elements"
+Two arbitrary terms of type {lean}`Unit` are not definitionally equal:
+```lean +error (name := UnitNotDefEq)
 example (e1 e2 : Unit) : e1 = e2 := rfl
 ```
-:::
-
-::::keepEnv
-:::example "Definitional Equality of Unit-Like Types"
-
-Both {lean}`CustomUnit` and {lean}`AlsoUnit` are unit-like types, with a single constructor that takes no parameters.
-Every pair of terms with either type is definitionally equal.
-
-```lean
-inductive CustomUnit where
-  | customUnit
-
-example (e1 e2 : CustomUnit) : e1 = e2 := rfl
-
-structure AlsoUnit where
-
-example (e1 e2 : AlsoUnit) : e1 = e2 := rfl
-```
-
-Types with parameters, such as {lean}`WithParam`, are also unit-like if they have a single constructor that does not take parameters.
-
-```lean
-inductive WithParam (n : Nat) where
-  | mk
-
-example (x y : WithParam 3) : x = y := rfl
-```
-
-Constructors with non-proof parameters are not unit-like, even if the parameters are all unit-like types.
-```lean
-inductive NotUnitLike where
-  | mk (u : Unit)
-```
-
-```lean +error (name := NotUnitLike)
-example (e1 e2 : NotUnitLike) : e1 = e2 := rfl
-```
-```leanOutput NotUnitLike
+```leanOutput UnitNotDefEq
 Type mismatch
   rfl
 has type
-  ?m.13 = ?m.13
+  ?m.3 = ?m.3
 but is expected to have type
   e1 = e2
 ```
 
-Constructors of unit-like types may take parameters that are proofs.
+They can be proved equal by case analysis, after which both sides are {lean}`()`:
 ```lean
-inductive ProofUnitLike where
-  | mk : 2 = 2 → ProofUnitLike
-
-example (e1 e2 : ProofUnitLike) : e1 = e2 := rfl
+example (e1 e2 : Unit) : e1 = e2 := by
+  cases e1
+  cases e2
+  rfl
 ```
 :::
-::::
 
 {include 0 Manual.BasicTypes.Empty}
 

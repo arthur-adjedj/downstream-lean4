@@ -110,10 +110,10 @@ theorem exists_mem_ne_zero_of_ne_bot {p : Submodule R M} (h : p ≠ ⊥) : ∃ b
   let ⟨b, hb₁, hb₂⟩ := p.ne_bot_iff.mp h
   ⟨b, hb₁, hb₂⟩
 
--- FIXME: we default PUnit to PUnit.{1} here without the explicit universe annotation
+-- FIXME: we default PUnit to PUnit.{0} here without the explicit universe annotation
 /-- The bottom submodule is linearly equivalent to punit as an `R`-module. -/
 @[simps]
-def botEquivPUnit : (⊥ : Submodule R M) ≃ₗ[R] PUnit.{v + 1} where
+def botEquivPUnit : (⊥ : Submodule R M) ≃ₗ[R] PUnit.{v} where
   toFun _ := PUnit.unit
   invFun _ := 0
   map_add' _ _ := rfl

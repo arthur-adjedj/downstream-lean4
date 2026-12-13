@@ -51,7 +51,7 @@ theorem coe_cons {n : ℕ} (x : Fin n ↪ α) {a : α} (ha : a ∉ range x) :
     ↑(cons x ha) = Fin.cons a x := rfl
 
 theorem tail_cons {n : ℕ} (x : Fin n ↪ α) {a : α} (ha : a ∉ range x) :
-    tail (cons x ha) = x := rfl
+    tail (cons x ha) = x := by ext; rfl
 
 /-- Remove the last element from an injective (n + 1)-tuple. -/
 def init {n : ℕ} (x : Fin (n + 1) ↪ α) : Fin n ↪ α :=

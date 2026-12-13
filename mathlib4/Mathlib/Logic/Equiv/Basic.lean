@@ -226,7 +226,7 @@ def natEquivNatSumPUnit : ℕ ≃ ℕ ⊕ PUnit where
   toFun n := Nat.casesOn n (inr PUnit.unit) inl
   invFun := Sum.elim Nat.succ fun _ => 0
   left_inv n := by cases n <;> rfl
-  right_inv := by rintro (_ | _) <;> rfl
+  right_inv := by rintro (_ | ⟨⟨⟩⟩) <;> rfl
 
 /-- `ℕ ⊕ PUnit` is equivalent to `ℕ`. -/
 @[deprecated "write `natEquivNatSumPUnit.symm`" (since := "2026-11-18")]

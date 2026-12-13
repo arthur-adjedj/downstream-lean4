@@ -172,7 +172,8 @@ scoped infixr:65 " △ " => BinaryTree.node ()
 @[elab_as_elim]
 def unitRecOn {motive : BinaryTree Unit → Sort*} (t : BinaryTree Unit) (base : motive nil)
     (ind : ∀ x y, motive x → motive y → motive (x △ y)) : motive t :=
-  t.recOn base fun _u ↦ ind
+  t.recOn base fun u ↦ PUnit.casesOn
+    (motive := fun u ↦ ∀ x y, motive x → motive y → motive (node u x y)) u ind
 
 /-- **Alias** of `BinaryTree.unitRecOn`. -/
 @[deprecated BinaryTree.unitRecOn (since := "2026-06-07")]
@@ -182,6 +183,6 @@ abbrev _root_.Tree.unitRecOn {motive : Tree Unit → Sort*} (t : Tree Unit) (bas
 
 theorem left_node_right_eq_self : ∀ {x : BinaryTree Unit} (_hx : x ≠ nil), x.left △ x.right = x
   | nil, h => by trivial
-  | node _ _ _, _ => rfl  -- Porting note: `a △ b` no longer works in pattern matching
+  | node () _ _, _ => rfl  -- Porting note: `a △ b` no longer works in pattern matching
 
 end BinaryTree

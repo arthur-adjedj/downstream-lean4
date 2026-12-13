@@ -256,9 +256,9 @@ def sumHomeomorph [OrderTop ι] : WithTop ι ≃ₜ ι ⊕ Unit where
   toFun x := if h : x = ⊤ then Sum.inr () else Sum.inl x.untopA
   invFun x := match x with
     | Sum.inl i => (i : WithTop ι)
-    | Sum.inr () => ⊤
+    | Sum.inr _ => ⊤
   left_inv x := by cases x <;> simp
-  right_inv x := by cases x <;> simp
+  right_inv x := by rcases x with _ | ⟨⟨⟩⟩ <;> simp
   continuous_toFun := by
     have h_fr : frontier ({⊤} : Set (WithTop ι)) = ∅ := by
       simp only [frontier, Set.finite_singleton, Set.Finite.isClosed, IsClosed.closure_eq]

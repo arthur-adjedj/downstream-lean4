@@ -376,7 +376,8 @@ instance monoid : Monoid Ordinal.{u} where
   mul_assoc a b c :=
     Quotient.inductionOn₃ a b c fun _ _ _ ↦
       .symm <| Quotient.sound ⟨⟨prodAssoc .., by grind [Prod.mk.injEq]⟩⟩
-  mul_one a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨punitProd α, by simp [Prod.lex_iff]⟩⟩
+  mul_one a := inductionOn a fun α _ _ ↦
+    Quotient.sound ⟨⟨punitProd α, by simp [Prod.lex_iff, eq_iff_true_of_subsingleton]⟩⟩
   one_mul a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨prodPUnit α, by simp [Prod.lex_iff]⟩⟩
 
 @[simp]

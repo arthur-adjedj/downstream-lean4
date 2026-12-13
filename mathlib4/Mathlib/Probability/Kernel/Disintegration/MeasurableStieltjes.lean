@@ -458,7 +458,7 @@ lemma stieltjesOfMeasurableRat_unit_prod (hf : Measurable f) (a : α) :
   congr 1 with x
   congr 1 with p : 1
   cases p with
-  | mk _ b => rw [← toRatCDF_unit_prod b]
+  | mk u b => cases u; rw [← toRatCDF_unit_prod b]
 
 lemma stieltjesOfMeasurableRat_nonneg (hf : Measurable f) (a : α) (r : ℝ) :
     0 ≤ stieltjesOfMeasurableRat f hf a r := IsMeasurableRatCDF.stieltjesFunction_nonneg _ a r

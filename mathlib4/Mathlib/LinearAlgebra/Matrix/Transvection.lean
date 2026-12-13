@@ -546,10 +546,10 @@ theorem isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow
     IsTwoBlockDiagonal ((listTransvecCol M).prod * M * (listTransvecRow M).prod) := by
   constructor
   · ext i j
-    have : j = unit := by simp only
+    have : j = unit := Subsingleton.elim _ _
     simp [toBlocks₁₂, this, listTransvecCol_mul_mul_listTransvecRow_last_row M hM]
   · ext i j
-    have : i = unit := by simp only
+    have : i = unit := Subsingleton.elim _ _
     simp [toBlocks₂₁, this, listTransvecCol_mul_mul_listTransvecRow_last_col M hM]
 
 /-- Multiplying by all the matrices in `listTransvecCol M` and `listTransvecRow M` does not change
@@ -656,6 +656,8 @@ theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction
     simpa [M', c, Matrix.mul_assoc]
   have : M' = fromBlocks M'' 0 0 (diagonal fun _ => c) := by
     rw [← fromBlocks_toBlocks M', hM.1, hM.2]
+    congr 1
+    ext ⟨⟩ ⟨⟩
     rfl
   simp [this, h₀]
 

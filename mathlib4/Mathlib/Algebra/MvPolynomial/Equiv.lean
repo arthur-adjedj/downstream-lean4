@@ -857,7 +857,7 @@ lemma Polynomial.toMvPolynomial_injective (i : σ) :
     Function.Injective (toMvPolynomial (R := R) i) := by
   simp only [toMvPolynomial_eq_rename_comp, AlgHom.coe_comp, AlgEquiv.coe_toAlgHom,
     EquivLike.injective_comp]
-  exact MvPolynomial.rename_injective (fun x ↦ i) fun _ _ _ ↦ rfl
+  exact MvPolynomial.rename_injective (fun x ↦ i) fun ⟨⟩ ⟨⟩ _ ↦ rfl
 
 lemma Polynomial.toMvPolynomial_inj {i : σ} {p q : R[X]} :
     toMvPolynomial (R := R) i p = toMvPolynomial i q ↔ p = q :=

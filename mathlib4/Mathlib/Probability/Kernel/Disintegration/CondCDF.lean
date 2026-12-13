@@ -250,8 +250,9 @@ lemma condCDF_eq_stieltjesOfMeasurableRat_unit_prod (ρ : Measure (α × ℝ)) (
 lemma isCondKernelCDF_condCDF (ρ : Measure (α × ℝ)) [IsFiniteMeasure ρ] :
     IsCondKernelCDF (fun p : Unit × α ↦ condCDF ρ p.2) (Kernel.const Unit ρ)
       (Kernel.const Unit ρ.fst) := by
-  simp_rw [condCDF_eq_stieltjesOfMeasurableRat_unit_prod ρ]
-  exact isCondKernelCDF_stieltjesOfMeasurableRat (isRatCondKernelCDF_preCDF ρ)
+  convert isCondKernelCDF_stieltjesOfMeasurableRat (isRatCondKernelCDF_preCDF ρ) using 1
+  funext ⟨⟨⟩, a⟩
+  exact condCDF_eq_stieltjesOfMeasurableRat_unit_prod ρ a
 
 /-- The conditional cdf is non-negative for all `a : α`. -/
 theorem condCDF_nonneg (ρ : Measure (α × ℝ)) (a : α) (r : ℝ) : 0 ≤ condCDF ρ a r :=

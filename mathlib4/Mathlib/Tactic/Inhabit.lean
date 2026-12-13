@@ -29,6 +29,7 @@ namespace Lean.Elab.Tactic
 noncomputable def nonempty_to_inhabited (α : Sort*) (_ : Nonempty α) : Inhabited α :=
   Inhabited.mk (Classical.ofNonempty)
 
+set_option linter.defProp false in
 /-- Derives `Inhabited α` from `Nonempty α` without `Classical.choice`
 assuming `α` is of type `Prop`. -/
 @[instance_reducible]

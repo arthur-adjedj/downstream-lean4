@@ -159,6 +159,7 @@ def punitProd (α) : PUnit × α ≃ α :=
 def sigmaPUnit (α) : (_ : α) × PUnit ≃ α where
   toFun := fun p => p.1
   invFun := fun a => ⟨a, PUnit.unit⟩
+  left_inv := fun ⟨_, ⟨⟩⟩ => rfl
 
 section Unique
 variable {α β : Type*} [Unique β]

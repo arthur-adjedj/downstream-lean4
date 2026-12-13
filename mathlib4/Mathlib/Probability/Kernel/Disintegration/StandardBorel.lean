@@ -166,7 +166,9 @@ instance condKernelUnitReal.instIsCondKernel (κ : Kernel Unit (α × ℝ)) [IsF
     κ.IsCondKernel κ.condKernelUnitReal where
   disintegrate := by
     rw [condKernelUnitReal]
-    exact compProd_toKernel (isCondKernelCDF_condCDF (κ ()))
+    have hκ : κ = const Unit (κ ()) := by ext ⟨⟩ : 1; simp
+    convert compProd_toKernel (isCondKernelCDF_condCDF (κ ()))
+    exact congrArg _ hκ
 
 end Real
 
@@ -379,7 +381,7 @@ instance _root_.MeasureTheory.Measure.condKernel.instIsCondKernel (ρ : Measure 
       ext
       simp only [fst_apply, Measure.fst, const_apply]
     have h2 : prodMkLeft Unit (Measure.condKernel ρ) = condKernelUnitBorel (const Unit ρ) := by
-      ext
+      ext ⟨⟨⟩, _⟩
       simp only [prodMkLeft_apply, Measure.condKernel_apply]
     rw [Measure.compProd, h1, h2, disintegrate]
     simp

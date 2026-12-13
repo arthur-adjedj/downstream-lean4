@@ -445,7 +445,7 @@ def fromProd (L : A ⥤ Discrete PUnit) (R : B ⥤ Discrete PUnit) :
   obj X :=
     { left := X.1
       right := X.2
-      hom := Discrete.eqToHom rfl }
+      hom := Discrete.eqToHom (Subsingleton.elim _ _) }
   map {X} {Y} f :=
     { left := f.1
       right := f.2 }
@@ -457,7 +457,7 @@ def equivProd (L : A ⥤ Discrete PUnit) (R : B ⥤ Discrete PUnit) :
     Comma L R ≌ A × B where
   functor := (fst L R).prod' (snd L R)
   inverse := fromProd L R
-  unitIso := Iso.refl _
+  unitIso := NatIso.ofComponents fun X => Comma.isoMk (Iso.refl _) (Iso.refl _)
   counitIso := Iso.refl _
 
 /-- Taking the comma category of a functor into `A ⥤ Discrete PUnit` and the identity

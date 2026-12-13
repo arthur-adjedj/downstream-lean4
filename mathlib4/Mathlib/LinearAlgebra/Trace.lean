@@ -408,8 +408,8 @@ lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing
     .map (.tensorProduct (.dualBasis <| basisUnique Unit h) (basisUnique Unit h))
       (dualTensorHomEquiv R S S)
   have h2 : (f ∘ₗ Algebra.linearMap R S) ∘ₗ LinearMap.trace R S = LinearMap.id :=
-    b.ext fun i ↦
-      (basisUnique Unit h).ext fun j ↦ (by simp [f, b, Basis.tensorProduct, dualTensorHomEquiv])
+    b.ext fun ⟨⟨⟩, ⟨⟩⟩ ↦
+      (basisUnique Unit h).ext fun ⟨⟩ ↦ (by simp [f, b, Basis.tensorProduct, dualTensorHomEquiv])
   let eq : R ≃ₗ[R] End R S := .ofLinearMap (f ∘ₗ Algebra.linearMap R S) (.trace R S) h2 h1
   have hf : Function.Bijective f := ⟨Algebra.lmul_injective, .of_comp eq.surjective⟩
   exact (Function.Bijective.of_comp_iff' hf _).mp eq.bijective

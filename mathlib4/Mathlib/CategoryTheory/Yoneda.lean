@@ -246,7 +246,10 @@ theorem isIso {X Y : Cᵒᵖ} (f : X ⟶ Y) [IsIso (coyoneda.map f)] : IsIso f :
 def punitIso : coyoneda.obj (Opposite.op PUnit) ≅ 𝟭 (Type v₁) :=
   NatIso.ofComponents fun X =>
     { hom := ↾fun f => f.hom ⟨⟩
-      inv := ↾fun x => ↾fun _ => x }
+      inv := ↾fun x => ↾fun _ => x
+      hom_inv_id := by
+        apply ConcreteCategory.hom_ext; intro f
+        apply ConcreteCategory.hom_ext; rintro ⟨⟩; rfl }
 
 /-- Taking the `unop` of morphisms is a natural isomorphism. -/
 @[simps! inv_app hom_app]

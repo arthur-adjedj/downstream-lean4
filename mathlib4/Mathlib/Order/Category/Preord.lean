@@ -167,10 +167,16 @@ end Preord
 def preordToCat : Preord.{u} ⥤ Cat where
   obj X := ↧X.carrier
   map f := f.hom.monotone.functor.toCatHom
+  map_id _ := Cat.Hom.ext
+    (Functor.ext (fun _ => rfl) (fun _ _ _ => Subsingleton.elim (α := ULift (PLift _)) _ _))
+  map_comp _ _ := Cat.Hom.ext
+    (Functor.ext (fun _ => rfl) (fun _ _ _ => Subsingleton.elim (α := ULift (PLift _)) _ _))
 
 instance : preordToCat.{u}.Faithful where
   map_injective h := by ext x; exact Functor.congr_obj congr(($h).toFunctor) x
 
 instance : preordToCat.{u}.Full where
   map_surjective {X Y} f := ⟨⟨f.toFunctor.obj,
-    @CategoryTheory.Functor.monotone X Y _ _ f.toFunctor⟩, rfl⟩
+    @CategoryTheory.Functor.monotone X Y _ _ f.toFunctor⟩,
+    Cat.Hom.ext (Functor.ext (fun _ => rfl)
+      (fun _ _ _ => Subsingleton.elim (α := ULift (PLift _)) _ _))⟩

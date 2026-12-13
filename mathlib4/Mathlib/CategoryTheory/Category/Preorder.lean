@@ -88,7 +88,7 @@ theorem leOfHom {x y : X} (h : x ⟶ y) : x ≤ y :=
 alias _root_.Quiver.Hom.le := leOfHom
 
 theorem homOfLE_leOfHom {x y : X} (h : x ⟶ y) : h.le.hom = h :=
-  rfl
+  Subsingleton.elim _ _
 
 lemma homOfLE_isIso_of_eq {x y : X} (h : x ≤ y) (heq : x = y) :
     IsIso (homOfLE h) :=
@@ -130,7 +130,7 @@ theorem le_of_op_hom {x y : Xᵒᵖ} (h : x ⟶ y) : unop y ≤ unop x :=
 @[to_dual uniqueFromBot]
 instance uniqueToTop [OrderTop X] {x : X} : Unique (x ⟶ ⊤) where
   default := homOfLE le_top
-  uniq := fun a => by rfl
+  uniq := fun _ => Subsingleton.elim _ _
 
 variable (X) in
 /-- The equivalence of categories from the order dual of a preordered type `X`
@@ -143,8 +143,8 @@ def orderDualEquivalence : Xᵒᵈ ≌ Xᵒᵖ where
   inverse :=
     { obj := fun x => OrderDual.toDual x.unop
       map := fun f => (homOfLE (leOfHom f.unop)) }
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents fun _ => Iso.refl _
+  counitIso := NatIso.ofComponents fun _ => Iso.refl _
 
 end CategoryTheory
 
@@ -171,7 +171,7 @@ lemma Monotone.functor_map_homOfLE {f : X → Y} (hf : Monotone f) {a b : X} (h 
 
 -- Faithfulness is automatic because preorder categories are thin
 instance (f : X ↪o Y) : f.monotone.functor.Full where
-  map_surjective h := ⟨homOfLE (f.map_rel_iff.1 h.le), rfl⟩
+  map_surjective h := ⟨homOfLE (f.map_rel_iff.1 h.le), Subsingleton.elim _ _⟩
 
 /-- The equivalence of categories `X ≌ Y` induced by `e : X ≃o Y`. -/
 @[simps]
@@ -214,6 +214,7 @@ abbrev toFunctor (f : X →o Y) : X ⥤ Y := f.monotone.functor
 def equivFunctor : (X →o Y) ≃ (X ⥤ Y) where
   toFun := toFunctor
   invFun F := F.toOrderHom
+  right_inv F := Functor.ext (fun _ => rfl) (fun _ _ _ => Subsingleton.elim _ _)
 
 /-- The categorical equivalence between the category of monotone functions `X →o Y` and the category
 of functors `X ⥤ Y`, where `X` and `Y` are preorder categories. -/
@@ -226,8 +227,8 @@ def equivalenceFunctor : (X →o Y) ≌ (X ⥤ Y) where
   inverse :=
     { obj F := F.toOrderHom
       map f := homOfLE fun x ↦ leOfHom <| f.app x }
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents fun _ => Iso.refl _
+  counitIso := NatIso.ofComponents fun _ => NatIso.ofComponents fun _ => Iso.refl _
 
 end OrderHom
 

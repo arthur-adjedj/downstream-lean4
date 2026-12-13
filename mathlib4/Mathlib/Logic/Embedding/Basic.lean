@@ -23,7 +23,7 @@ universe u v w x
 namespace Function
 
 /-- `α ↪ β` is a bundled injective function. -/
-structure Embedding (α : Sort*) (β : Sort*) where
+structure Embedding (α : Sort u) (β : Sort v) : Sort (imax u v) where
   /-- An embedding as a function. Use coercion instead. -/
   toFun : α → β
   /-- An embedding is an injective function. Use `Function.Embedding.injective` instead. -/
@@ -110,8 +110,8 @@ theorem coeFn_mk {α β} (f : α → β) (i) : (@mk _ _ f i : α → β) = f :=
   rfl
 
 @[simp]
-theorem mk_coe {α β : Type*} (f : α ↪ β) (inj) : (⟨f, inj⟩ : α ↪ β) = f :=
-  rfl
+theorem mk_coe {α β : Type*} (f : α ↪ β) (inj) : (⟨f, inj⟩ : α ↪ β) = f := by
+  cases f; rfl
 
 @[grind! .] -- This adds `Injective f` into the grind context for every embedding `f : α ↪ β`.
 protected theorem injective {α β} (f : α ↪ β) : Injective f :=
@@ -137,12 +137,12 @@ protected def trans {α β γ} (f : α ↪ β) (g : β ↪ γ) : α ↪ γ :=
 theorem coe_trans {α β γ} (f : α ↪ β) (g : β ↪ γ) : ⇑(f.trans g) = ⇑g ∘ ⇑f := rfl
 
 @[simp]
-theorem refl_trans {α β : Type*} (f : α ↪ β) : .trans (.refl α) f = f :=
-  rfl
+theorem refl_trans {α β : Type*} (f : α ↪ β) : .trans (.refl α) f = f := by
+  cases f; rfl
 
 @[simp]
-theorem trans_refl {α β : Type*} (f : α ↪ β) : .trans f (.refl β) = f :=
-  rfl
+theorem trans_refl {α β : Type*} (f : α ↪ β) : .trans f (.refl β) = f := by
+  cases f; rfl
 
 theorem trans_assoc {α β γ δ : Type*} (f : α ↪ β) (g : β ↪ γ) (h : γ ↪ δ) :
     (f.trans g).trans h = f.trans (g.trans h) :=
@@ -183,7 +183,7 @@ noncomputable def _root_.Equiv.embeddingSurjectiveEquiv {α β} :
     { f : α ↪ β // Surjective f } ≃ (α ≃ β) where
   toFun f := f.val.equivOfSurjective f.prop
   invFun f := ⟨f, f.surjective⟩
-  left_inv _ := rfl
+  left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
 
 /-- There is always an embedding from an empty type. -/
@@ -430,8 +430,8 @@ def embeddingCongr {α β γ δ : Sort*} (h : α ≃ β) (h' : γ ≃ δ) : (α 
 
 @[simp]
 theorem embeddingCongr_refl {α β : Sort*} :
-    embeddingCongr (Equiv.refl α) (Equiv.refl β) = Equiv.refl (α ↪ β) :=
-  rfl
+    embeddingCongr (Equiv.refl α) (Equiv.refl β) = Equiv.refl (α ↪ β) := by
+  ext; rfl
 
 @[simp]
 theorem embeddingCongr_trans {α₁ β₁ α₂ β₂ α₃ β₃ : Sort*} (e₁ : α₁ ≃ α₂) (e₁' : β₁ ≃ β₂)

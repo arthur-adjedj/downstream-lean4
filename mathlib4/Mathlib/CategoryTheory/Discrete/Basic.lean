@@ -97,6 +97,9 @@ The "Discrete" category on a type, whose morphisms are equalities.
 Because we do not allow morphisms in `Prop` (only in `Type`),
 somewhat annoyingly we have to define `X ⟶ Y` as `ULift (PLift (X = Y))`.
 -/
+theorem Discrete.Hom.eq_of_hom {α : Type u₁} {a b : α} (f g : Discrete.Hom a b) : f = g := by
+  cases f; cases g; rfl
+
 @[stacks 001A]
 instance discreteCategory (α : Type u₁) : SmallCategory (Discrete α) where
   Hom X Y := Discrete.Hom X.as Y.as
@@ -107,6 +110,9 @@ instance discreteCategory (α : Type u₁) : SmallCategory (Discrete α) where
     cases Z
     rcases f with ⟨⟨⟩⟩
     exact g
+  id_comp _ := Discrete.Hom.eq_of_hom _ _
+  comp_id _ := Discrete.Hom.eq_of_hom _ _
+  assoc _ _ _ := Discrete.Hom.eq_of_hom _ _
 
 namespace Discrete
 
@@ -118,7 +124,7 @@ instance [Inhabited α] : Inhabited (Discrete α) :=
 instance [Subsingleton α] : Subsingleton (Discrete α) :=
   ⟨by cat_disch⟩
 
-theorem hom_eq {X Y : Discrete α} {f g : X ⟶ Y} : f = g := congrArg Discrete.Hom.mk rfl
+theorem hom_eq {X Y : Discrete α} {f g : X ⟶ Y} : f = g := Discrete.Hom.eq_of_hom f g
 
 instance instSubsingletonDiscreteHom (X Y : Discrete α) : Subsingleton (X ⟶ Y) where
   allEq _ _ := hom_eq
@@ -197,10 +203,7 @@ attribute [local aesop safe tactic (rule_sets := [CategoryTheory])]
 @[implicit_reducible]
 def functor {I : Type u₁} (F : I → C) : Discrete I ⥤ C where
   obj := F ∘ Discrete.as
-  map {X Y} f := by
-    dsimp
-    rcases f with ⟨h⟩
-    exact eqToHom (congrArg _ h)
+  map {X Y} f := eqToHom (congrArg F f.eq)
 
 theorem functor_obj {I : Type u₁} (F : I → C) (i : I) :
     (Discrete.functor F).obj (Discrete.mk i) = F i :=
@@ -357,7 +360,7 @@ def piEquivalenceFunctorDiscrete (J : Type u₂) (C : Type u₁) [Category.{v₁
     (by
       rintro ⟨x⟩ ⟨y⟩ f
       obtain rfl : x = y := Discrete.eq_of_hom f
-      obtain rfl : f = 𝟙 _ := rfl
+      obtain rfl : f = 𝟙 _ := Discrete.hom_eq
       simp))) (by cat_disch)
 
 /-- `piEquivalenceFunctorDiscrete` is compatible with `evaluation`. -/

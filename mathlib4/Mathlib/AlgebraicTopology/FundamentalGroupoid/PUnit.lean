@@ -35,15 +35,16 @@ end Path
 namespace FundamentalGroupoid
 
 instance {x y : FundamentalGroupoid PUnit} : Subsingleton (x ⟶ y) := by
-  convert_to! Subsingleton (Path.Homotopic.Quotient PUnit.unit PUnit.unit)
-  apply Quotient.instSubsingletonQuotient
+  rcases x with ⟨⟨⟩⟩
+  rcases y with ⟨⟨⟩⟩
+  exact Quotient.instSubsingletonQuotient _
 
 /-- Equivalence of groupoids between fundamental groupoid of punit and punit -/
 @[simps]
-def punitEquivDiscretePUnit : FundamentalGroupoid PUnit.{u + 1} ≌ Discrete PUnit.{v + 1} where
+def punitEquivDiscretePUnit : FundamentalGroupoid PUnit.{u} ≌ Discrete PUnit.{v} where
   functor := Functor.star _
   inverse := (CategoryTheory.Functor.const _).obj ⟨PUnit.unit⟩
-  unitIso := NatIso.ofComponents (fun _ => Iso.refl _)
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun ⟨⟨⟩⟩ => Iso.refl _) fun _ => Subsingleton.elim _ _
+  counitIso := NatIso.ofComponents (fun ⟨⟨⟩⟩ => Iso.refl _) fun _ => Subsingleton.elim _ _
 
 end FundamentalGroupoid

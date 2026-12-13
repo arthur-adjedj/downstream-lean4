@@ -302,10 +302,10 @@ theorem trans_assoc (f : r ↪r s) (g : s ↪r t) (h : t ↪r u) :
   (f.trans g).trans h = f.trans (g.trans h) := rfl
 
 @[simp]
-theorem trans_refl (f : r ↪r s) : f.trans (.refl s) = f := rfl
+theorem trans_refl (f : r ↪r s) : f.trans (.refl s) = f := by ext; rfl
 
 @[simp]
-theorem refl_trans (f : r ↪r s) : .trans (.refl r) f = f := rfl
+theorem refl_trans (f : r ↪r s) : .trans (.refl r) f = f := by ext; rfl
 
 /-- A relation embedding is also a relation embedding between dual relations. -/
 protected def swap (f : r ↪r s) : swap r ↪r swap s :=
@@ -828,7 +828,7 @@ noncomputable def embeddingSurjectiveEquivIso :
     { f : r ↪r s // Function.Surjective f } ≃ (r ≃r s) where
   toFun f := ofSurjective f f.prop
   invFun f := ⟨f, f.surjective⟩
-  left_inv _ := rfl
+  left_inv _ := by ext; rfl
   right_inv _ := by ext; rfl
 
 /--
@@ -865,7 +865,8 @@ def relEmbeddingCongr {α₁ β₁ α₂ β₂}
 
 attribute [simps! -isSimp apply_apply symm_apply_apply] relEmbeddingCongr
 
-@[simp] lemma relEmbeddingCongr_refl : relEmbeddingCongr (.refl r) (.refl s) = .refl (r ↪r s) := rfl
+@[simp] lemma relEmbeddingCongr_refl : relEmbeddingCongr (.refl r) (.refl s) = .refl (r ↪r s) := by
+  ext; rfl
 
 @[simp]
 lemma relEmbeddingCongr_trans_relEmbeddingCongr {α₁ β₁ α₂ β₂ α₃ β₃ : Type*}

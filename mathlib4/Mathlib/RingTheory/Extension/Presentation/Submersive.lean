@@ -249,7 +249,7 @@ of `S` as `R`-algebra. -/
 noncomputable def localizationAway : PreSubmersivePresentation R S Unit Unit where
   __ := Presentation.localizationAway S r
   map _ := ()
-  map_inj _ _ h := h
+  map_inj := fun ⟨⟩ ⟨⟩ _ => rfl
 
 @[simp]
 lemma localizationAway_jacobiMatrix :
@@ -611,7 +611,7 @@ noncomputable def ofSubsingleton [Subsingleton S] : SubmersivePresentation R S P
   span_range_relation_eq_ker := by
     simp [Generators.ker, Extension.ker, RingHom.ker_eq_top_of_subsingleton]
   map _ := ⟨⟩
-  map_inj _ _ _ := rfl
+  map_inj := fun ⟨⟩ ⟨⟩ _ => rfl
   jacobian_isUnit := isUnit_of_subsingleton _
 
 end Constructions

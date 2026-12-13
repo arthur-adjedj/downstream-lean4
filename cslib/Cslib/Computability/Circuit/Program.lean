@@ -114,7 +114,7 @@ inductive Program (σ : Signature.{v}) (inputCount : Nat) : Nat → Type v where
         Program σ inputCount (gateCount + 1)
 
 /-- The empty program is the only program with no gates. -/
-def Program.emptyEquiv (σ : Signature) (inputCount : Nat) : Program σ inputCount 0 ≃ PUnit.{1} where
+def Program.emptyEquiv (σ : Signature) (inputCount : Nat) : Program σ inputCount 0 ≃ PUnit.{0} where
   toFun _ := PUnit.unit
   invFun _ := .empty
   left_inv p := by cases p; rfl

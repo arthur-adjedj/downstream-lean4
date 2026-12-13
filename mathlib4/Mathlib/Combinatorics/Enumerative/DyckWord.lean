@@ -519,7 +519,7 @@ decreasing_by exacts [semilength_insidePart_lt h, semilength_outsidePart_lt h]
 
 lemma toTree_ofTree : ∀ t, (ofTree t).toTree = t
   | BinaryTree.nil => by simp [ofTree, toTree]
-  | BinaryTree.node _ _ _ => by simp [ofTree, toTree, toTree_ofTree]
+  | BinaryTree.node () _ _ => by simp [ofTree, toTree, toTree_ofTree]
 
 /-- Equivalence between Dyck words and rooted binary trees. -/
 @[simps] def equivTree : DyckWord ≃ BinaryTree Unit where

@@ -311,8 +311,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The constructed basis indeed is given by the images of the relations. -/
 lemma basis_apply [Nontrivial S] (r : Unit ⊕ σ) :
     D.basis r = Extension.Cotangent.mk ⟨D.pres.relation r, D.pres.relation_mem_ker r⟩ := by
-  obtain (r | r) := r
-  · rw [basis_inl, cotangentEquivProd_symm_apply]
+  obtain (u | r) := r
+  · cases u
+    rw [basis_inl, cotangentEquivProd_symm_apply]
     exact cotangentCompLocalizationAwayEquiv_symm_inr _ _ _
   · rw [basis_inr, cotangentEquivProd_symm_apply, cotangentCompLocalizationAwayEquiv_symm_inl,
       basisLeft, Module.Basis.map_apply, tensorCotangentEquiv_symm_apply,

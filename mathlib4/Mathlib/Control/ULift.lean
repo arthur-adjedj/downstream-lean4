@@ -65,7 +65,7 @@ instance : LawfulFunctor PLift where
 
 instance : LawfulApplicative PLift where
   seqLeft_eq := @fun _ _ _ _ => rfl
-  seqRight_eq := @fun _ _ _ _ => rfl
+  seqRight_eq := @fun _ _ ⟨_⟩ ⟨_⟩ => rfl
   pure_seq := @fun _ _ _ ⟨_⟩ => rfl
   map_pure := @fun _ _ _ _ => rfl
   seq_pure := @fun _ _ ⟨_⟩ _ => rfl
@@ -79,7 +79,7 @@ instance : LawfulMonad PLift where
 
 @[simp]
 theorem rec.constant {α : Sort u} {β : Type v} (b : β) :
-    (@PLift.rec α (fun _ => β) fun _ => b) = fun _ => b := rfl
+    (@PLift.rec α (fun _ => β) fun _ => b) = fun _ => b := funext fun ⟨_⟩ => rfl
 
 end PLift
 
