@@ -46,7 +46,7 @@ instance small_inverseImage_proj_of_locallySmall
   ext X
   simp only [ObjectProperty.prop_inverseImage_iff, proj_obj, ObjectProperty.ofObj_iff,
     Sigma.exists, Subtype.exists, exists_prop]
-  exact ⟨fun h ↦ ⟨_, h, _, rfl⟩, by rintro ⟨_, h, _, rfl⟩; exact h⟩
+  exact ⟨fun h ↦ ⟨_, h, _, (eq_mk X).symm⟩, by rintro ⟨_, h, _, rfl⟩; exact h⟩
 
 instance essentiallySmall [EssentiallySmall.{w} C] [LocallySmall.{w} D] :
     EssentiallySmall.{w} (StructuredArrow S T) := by
@@ -75,7 +75,7 @@ instance small_inverseImage_proj_of_locallySmall
   ext X
   simp only [ObjectProperty.prop_inverseImage_iff, proj_obj, ObjectProperty.ofObj_iff,
     Sigma.exists, Subtype.exists, exists_prop]
-  exact ⟨fun h ↦ ⟨_, h, _, rfl⟩, by rintro ⟨_, h, _, rfl⟩; exact h⟩
+  exact ⟨fun h ↦ ⟨_, h, _, (eq_mk X).symm⟩, by rintro ⟨_, h, _, rfl⟩; exact h⟩
 
 variable (S T) in
 lemma essentiallySmall' [EssentiallySmall.{w} C] [∀ (Y : C), Small.{w} (S.obj Y ⟶ T)] :
@@ -85,7 +85,8 @@ lemma essentiallySmall' [EssentiallySmall.{w} C] [∀ (Y : C), Small.{w} (S.obj 
   have : Small.{w} (CostructuredArrow ((equivSmallModel C).inverse ⋙ S) T) :=
     small_of_surjective.{w}
       (α := Σ (X : SmallModel.{w} C), S.obj ((equivSmallModel C).inverse.obj X) ⟶ T)
-      (f := fun ⟨X, f⟩ ↦ CostructuredArrow.mk (Y := X) f) (fun g ↦ ⟨⟨g.left, g.hom⟩, rfl⟩)
+      (f := fun ⟨X, f⟩ ↦ CostructuredArrow.mk (Y := X) f)
+      (fun g ↦ ⟨⟨g.left, g.hom⟩, (eq_mk g).symm⟩)
   exact essentiallySmall_of_small_of_locallySmall _
 
 instance essentiallySmall [EssentiallySmall.{w} C] [LocallySmall.{w} D] :

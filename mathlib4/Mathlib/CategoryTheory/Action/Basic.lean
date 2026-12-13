@@ -219,7 +219,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `functorCategoryEquivalence`. -/
 @[simps!]
 def counitIso : inverse ⋙ functor ≅ 𝟭 (SingleObj G ⥤ V) :=
-  NatIso.ofComponents fun M => NatIso.ofComponents fun _ => Iso.refl _
+  NatIso.ofComponents fun M => NatIso.ofComponents (fun ⟨⟩ => Iso.refl _) fun {X Y} f => by
+    cases X; cases Y; simp; rfl
 
 end FunctorCategoryEquivalence
 

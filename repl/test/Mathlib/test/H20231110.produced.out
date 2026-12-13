@@ -1,0 +1,18 @@
+{"messages":
+ [{"severity": "error",
+   "pos": {"line": 2, "column": 5},
+   "endPos": {"line": 2, "column": 9},
+   "data": "unknown namespace `Real`"},
+  {"severity": "error",
+   "pos": {"line": 3, "column": 25},
+   "endPos": null,
+   "data": "expected token"}],
+ "env": 0}
+
+{"messages":
+ [{"severity": "error",
+   "pos": {"line": 1, "column": 39},
+   "endPos": {"line": 1, "column": 41},
+   "data": "unexpected token '+'; expected ')'"}],
+ "env": 1}
+

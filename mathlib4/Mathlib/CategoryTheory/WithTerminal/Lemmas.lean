@@ -33,7 +33,7 @@ instance [IsCofilteredOrEmpty C] : IsCofiltered (WithTerminal C) where
     | of x, of y => ⟨.of <| min x y, minToLeft _ _, minToRight _ _, trivial⟩
   cone_maps x y f g :=
     match x, y with
-    | star, _ => ⟨star, 𝟙 _, (IsIso.eq_comp_inv f).mp rfl⟩
+    | star, _ => ⟨star, 𝟙 _, (IsIso.eq_comp_inv f).mp (hom_to_star_ext _ _)⟩
     | x, star => ⟨x, 𝟙 _, Subsingleton.elim _ _⟩
     | of _, of _ => ⟨.of <| eq f g, eqHom _ _, eq_condition _ _⟩
 

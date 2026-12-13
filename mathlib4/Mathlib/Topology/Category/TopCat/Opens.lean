@@ -55,7 +55,7 @@ the morphisms `U ⟶ V` are not just proofs `U ≤ V`, but rather
 @[macro_inline]
 instance opensHom.instFunLike : FunLike (U ⟶ V) U V where
   coe f := Set.inclusion f.le
-  coe_injective := by rintro ⟨⟨_⟩⟩ _ _; congr!
+  coe_injective _ _ _ := Subsingleton.elim _ _
 
 lemma apply_def (f : U ⟶ V) (x : U) : f x = ⟨x, f.le x.property⟩ := rfl
 
@@ -246,8 +246,8 @@ def mapId : map (𝟙 X) ≅ 𝟭 (Opens X) where
   hom := { app := fun U => eqToHom (map_id_obj U) }
   inv := { app := fun U => eqToHom (map_id_obj U).symm }
 
-theorem map_id_eq : map (𝟙 X) = 𝟭 (Opens X) := by
-  rfl
+theorem map_id_eq : map (𝟙 X) = 𝟭 (Opens X) :=
+  CategoryTheory.Functor.ext map_id_obj (fun _ _ _ => Subsingleton.elim _ _)
 
 end
 
@@ -360,7 +360,7 @@ instance IsOpenMap.functorFullOfMono {X Y : TopCat.{u}} {f : X ⟶ Y} (hf : IsOp
   map_surjective i :=
     ⟨homOfLE fun x hx => by
       obtain ⟨y, hy, eq⟩ := i.le ⟨x, hx, rfl⟩
-      exact (TopCat.mono_iff_injective f).mp H eq ▸ hy, rfl⟩
+      exact (TopCat.mono_iff_injective f).mp H eq ▸ hy, Subsingleton.elim _ _⟩
 
 instance IsOpenMap.functor_faithful {X Y : TopCat.{u}} {f : X ⟶ Y} (hf : IsOpenMap f) :
     hf.functor.Faithful where

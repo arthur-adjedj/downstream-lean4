@@ -380,7 +380,7 @@ def IsPointwiseLeftKanExtension.isUniversal : E.IsUniversal :=
 
 lemma IsPointwiseLeftKanExtension.isLeftKanExtension :
     E.right.IsLeftKanExtension E.hom where
-  nonempty_isUniversal := ⟨h.isUniversal⟩
+  nonempty_isUniversal := ⟨IsInitial.ofIso h.isUniversal (eqToIso (StructuredArrow.eq_mk _))⟩
 
 lemma IsPointwiseLeftKanExtension.hasLeftKanExtension :
     HasLeftKanExtension L F :=
@@ -551,7 +551,7 @@ def IsPointwiseRightKanExtension.isUniversal : E.IsUniversal :=
 
 lemma IsPointwiseRightKanExtension.isRightKanExtension :
     E.left.IsRightKanExtension E.hom where
-  nonempty_isUniversal := ⟨h.isUniversal⟩
+  nonempty_isUniversal := ⟨IsTerminal.ofIso h.isUniversal (eqToIso (CostructuredArrow.eq_mk _))⟩
 
 lemma IsPointwiseRightKanExtension.hasRightKanExtension :
     HasRightKanExtension L F :=

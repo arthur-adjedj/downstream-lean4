@@ -191,7 +191,8 @@ def structuredArrowEquivalence : F.Elements ≌ StructuredArrow PUnit F where
   functor := toStructuredArrow F
   inverse := fromStructuredArrow F
   unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  counitIso := NatIso.ofComponents
+    (fun X => by refine StructuredArrow.isoMk (Iso.refl _) ?_; ext ⟨⟩; simp)
 
 /-- The forward direction of the equivalence `F.Elementsᵒᵖ ≅ (yoneda, F)`,
 given by `CategoryTheory.yonedaEquiv`.

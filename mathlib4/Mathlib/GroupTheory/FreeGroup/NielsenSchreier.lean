@@ -6,6 +6,7 @@ Authors: David Wärn
 module
 
 public import Mathlib.CategoryTheory.Action
+public import Mathlib.CategoryTheory.Conj
 public import Mathlib.Combinatorics.Quiver.Arborescence
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
@@ -125,8 +126,9 @@ instance actionGroupoidIsFree {G A : Type u} [Group G] [IsFreeGroup G] [MulActio
       rw [MonoidHom.comp_apply, hF']
       rfl
     · intro a b e
-      induction a with | mk a
-      induction b with | mk b
+      induction a with | @mk ao a
+      induction b with | @mk bo b
+      cases ao; cases bo
       induction e with | mk e h
       change A at a b
       change IsFreeGroup.of e • a = b at h
@@ -249,11 +251,15 @@ lemma endIsFree : IsFreeGroup (End (root' T)) :=
       let f' : Labelling (Generators G) X := fun a b e =>
         if h : e ∈ wideSubquiverSymmetrify T a b then 1 else f ⟨⟨a, b, e⟩, h⟩
       rcases unique_lift f' with ⟨F', hF', uF'⟩
-      refine ⟨(SingleObj.toEnd X).symm.toMonoidHom.comp (F'.mapEnd _), ?_, ?_⟩
+      refine ⟨(SingleObj.toEnd X).symm.toMonoidHom.comp
+        ((eqToIso (Subsingleton.elim (F'.obj (root' T)) (CategoryTheory.SingleObj.star X))).conj
+          |>.toMonoidHom.comp (F'.mapEnd (root' T))), ?_, ?_⟩
       · suffices ∀ {x y} (q : x ⟶ y), F'.map (loopOfHom T q).asHom = (F'.map q : X) by
           rintro ⟨⟨a, b, e⟩, h⟩
           dsimp
-          rw [toEnd_symm_apply]
+          rw [toEnd_symm_apply, Iso.conj_apply_asHom]
+          simp only [eqToIso.inv, eqToIso.hom, SingleObj.eqToHom_eq_one, SingleObj.comp_as_mul,
+            one_mul, mul_one]
           erw [F'.mapEnd_apply_asHom]
           rw [this, hF']
           apply dite_eq_right h
@@ -273,6 +279,9 @@ lemma endIsFree : IsFreeGroup (End (root' T)) :=
             exact dite_eq_left (Or.inr eT)
       · intro E hE
         ext x
+        simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, toEnd_symm_apply,
+          Iso.conj_apply_asHom, eqToIso.inv, eqToIso.hom, SingleObj.eqToHom_eq_one,
+          SingleObj.comp_as_mul, one_mul, mul_one]
         suffices (functorOfMonoidHom T E).map x.asHom = F'.map x.asHom by
           simpa only [loopOfHom, functorOfMonoidHom, IsIso.inv_id, treeHom_root,
             Category.id_comp, Category.comp_id] using! this

@@ -191,7 +191,8 @@ the category associated to this preorder. -/
 def isLimitBinaryFan [SemilatticeInf C] (X Y : C) :
     IsLimit (BinaryFan.mk (P := X ⊓ Y) (homOfLE inf_le_left) (homOfLE inf_le_right)) :=
   BinaryFan.isLimitMk (fun s ↦ homOfLE (le_inf (leOfHom s.fst) (leOfHom s.snd)))
-    (by intros; rfl) (by intros; rfl) (by intros; rfl)
+    (fun _ => Subsingleton.elim _ _) (fun _ => Subsingleton.elim _ _)
+    (fun _ _ _ _ => Subsingleton.elim _ _)
 
 instance (priority := low) [SemilatticeInf C] : HasBinaryProducts C where
   has_limit F := by
@@ -204,7 +205,8 @@ in the category associated to this preorder. -/
 def isColimitBinaryCofan [SemilatticeSup C] (X Y : C) :
     IsColimit (BinaryCofan.mk (P := X ⊔ Y) (homOfLE le_sup_left) (homOfLE le_sup_right)) :=
   BinaryCofan.isColimitMk (fun s ↦ homOfLE (sup_le (leOfHom s.inl) (leOfHom s.inr)))
-    (by intros; rfl) (by intros; rfl) (by intros; rfl)
+    (fun _ => Subsingleton.elim _ _) (fun _ => Subsingleton.elim _ _)
+    (fun _ _ _ _ => Subsingleton.elim _ _)
 
 instance (priority := low) [SemilatticeSup C] : HasBinaryCoproducts C where
   has_colimit F := by

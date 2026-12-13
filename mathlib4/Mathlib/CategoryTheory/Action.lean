@@ -80,7 +80,8 @@ theorem coe_back (x : X) : ActionCategory.back (x : ActionCategory M X) = x :=
   rfl
 
 @[simp]
-theorem back_coe (x : ActionCategory M X) : ↑x.back = x := by cases x; rfl
+theorem back_coe (x : ActionCategory M X) : ↑x.back = x := by
+  cases x with | @mk o v => cases o; rfl
 
 variable (M X)
 
@@ -164,8 +165,9 @@ theorem homOfPair_hom (t : X) (g : G) : (homOfPair t g).hom = g :=
 protected def cases {P : ∀ ⦃a b : ActionCategory G X⦄, (a ⟶ b) → Sort*}
     (hyp : ∀ t g, P (homOfPair t g)) ⦃a b⦄ (f : a ⟶ b) : P f := by
   refine cast ?_ (hyp b.back f.hom)
-  induction a with | mk a
-  induction b with | mk b
+  induction a with | @mk ao a
+  induction b with | @mk bo b
+  cases ao; cases bo
   induction f with | mk f hf
   change X at a b
   change G at f

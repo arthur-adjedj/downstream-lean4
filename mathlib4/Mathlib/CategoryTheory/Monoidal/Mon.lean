@@ -1105,6 +1105,10 @@ set_option backward.defeqAttrib.useBackward true in
 instance (A : Mon C) : (monToLaxMonoidalObj A).LaxMonoidal where
   ε := η[A.X]
   «μ» _ _ := μ[A.X]
+  μ_natural_left _ _ := by simp [monToLaxMonoidalObj]
+  μ_natural_right _ _ := by simp [monToLaxMonoidalObj]
+  left_unitality _ := by simp [monToLaxMonoidalObj]
+  right_unitality _ := by simp [monToLaxMonoidalObj]
 
 @[to_additive (attr := simp) addMonToLaxMonoidalObj_ε]
 lemma monToLaxMonoidalObj_ε (A : Mon C) :
@@ -1124,8 +1128,10 @@ set_option backward.isDefEq.respectTransparency false in
 def monToLaxMonoidal : Mon C ⥤ LaxMonoidalFunctor (Discrete PUnit.{w}) C where
   obj A := LaxMonoidalFunctor.of (monToLaxMonoidalObj A)
   map f :=
-    { hom := { app _ := f.hom }
-      isMonoidal := { } }
+    { hom := { app _ := f.hom, naturality _ _ _ := by simp [monToLaxMonoidalObj] }
+      isMonoidal :=
+        { unit := show η[_] ≫ f.hom = η[_] by simp
+          tensor _ _ := by simp } }
 
 attribute [local aesop safe tactic (rule_sets := [CategoryTheory])]
   CategoryTheory.Discrete.discreteCases
@@ -1138,7 +1144,11 @@ set_option backward.isDefEq.respectTransparency false in
 def unitIso :
     𝟭 (LaxMonoidalFunctor (Discrete PUnit.{w}) C) ≅ laxMonoidalToMon C ⋙ monToLaxMonoidal C :=
   NatIso.ofComponents
-    (fun F ↦ LaxMonoidalFunctor.isoOfComponents (fun _ ↦ F.mapIso (eqToIso (by ext))))
+    (fun F ↦ LaxMonoidalFunctor.isoOfComponents (fun _ ↦ F.mapIso (eqToIso (Subsingleton.elim _ _)))
+      (by
+        rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ f
+        obtain rfl : f = 𝟙 _ := Discrete.hom_eq
+        simp [monToLaxMonoidalObj]))
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/

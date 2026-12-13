@@ -522,7 +522,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 def counitForward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v)
     (s : CostructuredArrow yoneda A) :
     F.obj (op s) → OverArrows (yonedaCollectionPresheafToA F) s.hom :=
-  fun x => ⟨YonedaCollection.mk s.hom x, ⟨by simp [YonedaCollection.yonedaEquivFst_eq]⟩⟩
+  fun x => ⟨YonedaCollection.mk s.hom (F.map (eqToHom (by rw [← CostructuredArrow.eq_mk])) x),
+    ⟨by simp [YonedaCollection.yonedaEquivFst_eq]⟩⟩
 
 lemma counitForward_val_fst (s : CostructuredArrow yoneda A) (x : F.obj (op s)) :
     (counitForward F s x).val.fst = s.hom := by
@@ -530,8 +531,10 @@ lemma counitForward_val_fst (s : CostructuredArrow yoneda A) (x : F.obj (op s)) 
 
 @[simp]
 lemma counitForward_val_snd (s : CostructuredArrow yoneda A) (x : F.obj (op s)) :
-    (counitForward F s x).val.snd = F.map (eqToHom (by simp [← CostructuredArrow.eq_mk])) x :=
-  YonedaCollection.mk_snd _ _
+    (counitForward F s x).val.snd = F.map (eqToHom (by simp [← CostructuredArrow.eq_mk])) x := by
+  change (YonedaCollection.mk _ _).snd = _
+  rw [YonedaCollection.mk_snd, ← ConcreteCategory.comp_apply, ← F.map_comp, eqToHom_trans]
+  rfl
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -548,15 +551,13 @@ lemma counitForward_naturality₂ (s t : (CostructuredArrow yoneda A)ᵒᵖ) (f 
     counitForward F s.unop (F.map f x) =
       OverArrows.map₂ (counitForward F t.unop x) f.unop.left (by simp) := by
   refine OverArrows.ext <| YonedaCollection.ext (by simp) ?_
-  have : (CostructuredArrow.mkPrecomp t.unop.hom f.unop.left).op =
-      f ≫ eqToHom (by simp [← CostructuredArrow.eq_mk]) := by
-    apply Quiver.Hom.unop_inj
-    simp
-  have : F.map (CostructuredArrow.mkPrecomp
-      (YonedaCollection.fst (counitForward F (unop t) x).val) f.unop.left).op
-      (F.map (eqToHom (by simp; rfl)) x) = _ :=
-    map_mkPrecomp_eqToHom (h := by simp)
-  cat_disch
+  simp
+  simp only [← ConcreteCategory.comp_apply, ← F.map_comp]
+  congr 2
+  congr 1
+  apply Quiver.Hom.unop_inj
+  ext
+  simp
 
 /-- Backward direction of the counit. -/
 def counitBackward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v)

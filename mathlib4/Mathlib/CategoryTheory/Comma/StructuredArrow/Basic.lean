@@ -194,8 +194,10 @@ def homMk' (f : StructuredArrow S T) (g : f.right ⟶ Y') : f ⟶ mk (f.hom ≫ 
   right := g
 
 @[to_dual]
-lemma homMk'_id (f : StructuredArrow S T) : homMk' f (𝟙 f.right) = eqToHom (by cat_disch) := by
-  simp [eqToHom_right]
+lemma homMk'_id (f : StructuredArrow S T) :
+    homMk' f (𝟙 f.right) =
+      eqToHom (by rw [T.map_id, Category.comp_id]; obtain ⟨⟨⟨⟩⟩, _, _⟩ := f; rfl) := by
+  ext; simp [eqToHom_right]
 
 @[to_dual]
 lemma homMk'_mk_id (f : S ⟶ T.obj Y) : homMk' (mk f) (𝟙 Y) = eqToHom (by simp) :=
@@ -238,8 +240,8 @@ def isoMk {f f' : StructuredArrow S T} (g : f.right ≅ f'.right)
 
 theorem obj_ext (x y : StructuredArrow S T) (hr : x.right = y.right)
     (hh : x.hom ≫ T.map (eqToHom hr) = y.hom) : x = y := by
-  cases x
-  cases y
+  obtain ⟨⟨⟨⟩⟩, _, _⟩ := x
+  obtain ⟨⟨⟨⟩⟩, _, _⟩ := y
   cases hr
   cat_disch
 
@@ -271,8 +273,8 @@ objects tends to cause problems. -/
 @[to_dual
 /-- Eta rule for costructured arrows. Prefer `CostructuredArrow.eta` for rewriting, as equality of
 objects tends to cause problems. -/]
-theorem eq_mk (f : StructuredArrow S T) : f = mk f.hom :=
-  rfl
+theorem eq_mk (f : StructuredArrow S T) : f = mk f.hom := by
+  obtain ⟨⟨⟨⟩⟩, _, _⟩ := f; rfl
 
 /-- Eta rule for structured arrows. -/
 @[simps! hom_right inv_right]
@@ -352,10 +354,9 @@ open CategoryTheory.Limits
 noncomputable def mkIdInitial [T.Full] [T.Faithful] : IsInitial (mk (𝟙 (T.obj Y))) where
   desc c := homMk (T.preimage c.pt.hom)
   uniq c m _ := by
-    apply CommaMorphism.ext
-    · simp
-    · apply T.map_injective
-      simp [← w m]
+    apply StructuredArrow.hom_ext
+    apply T.map_injective
+    simp [← w m]
 
 /-- The functor `(S, F ⋙ G) ⥤ (S, G)`. -/
 @[to_dual (reorder := S G F) (attr := simps!, implicit_reducible)
@@ -588,10 +589,20 @@ def isoMk {f f' : CostructuredArrow S T} (g : f.left ≅ f'.left)
     (w : S.map g.hom ≫ f'.hom = f.hom := by cat_disch) : f ≅ f' :=
   Comma.isoMk g (eqToIso (by ext)) (by simpa using w)
 
+/-- Variant of `isoMk` which is the dual of `StructuredArrow.isoMk`. -/
+@[simps! hom_left inv_left]
+def isoMk' {Y : D} {F : C ⥤ D} {f f' : CostructuredArrow F Y} (g : f.left ≅ f'.left)
+    (w : F.map g.inv ≫ f.hom = f'.hom := by cat_disch) : f ≅ f' :=
+  Comma.isoMk g (eqToIso (by ext)) (by simp [← w])
+
+attribute [to_dual existing CostructuredArrow.isoMk'] StructuredArrow.isoMk
+attribute [to_dual existing CostructuredArrow.isoMk'_inv_left] StructuredArrow.isoMk_hom_right
+attribute [to_dual existing CostructuredArrow.isoMk'_hom_left] StructuredArrow.isoMk_inv_right
+
 theorem obj_ext (x y : CostructuredArrow S T) (hl : x.left = y.left)
     (hh : S.map (eqToHom hl) ≫ y.hom = x.hom) : x = y := by
-  cases x
-  cases y
+  obtain ⟨_, ⟨⟨⟩⟩, _⟩ := x
+  obtain ⟨_, ⟨⟨⟩⟩, _⟩ := y
   cases hl
   cat_disch
 
@@ -784,13 +795,13 @@ def structuredArrowOpEquivalence (F : C ⥤ D) (d : D) :
   functor := StructuredArrow.toCostructuredArrow F d
   inverse := (CostructuredArrow.toStructuredArrow' F d).rightOp
   unitIso := NatIso.ofComponents
-    (fun X ↦ (StructuredArrow.isoMk (Iso.refl _)).op) (by
+    (fun X ↦ by refine Iso.op (StructuredArrow.isoMk (Iso.refl _) ?_); simp) (by
       rintro ⟨X⟩ ⟨Y⟩ f
       obtain ⟨X, x, rfl⟩ := X.mk_surjective
       obtain ⟨Y, y, rfl⟩ := Y.mk_surjective
       exact Quiver.Hom.unop_inj (by ext; apply Quiver.Hom.op_inj (by simp)))
   counitIso := NatIso.ofComponents
-    (fun X => CostructuredArrow.isoMk (Iso.refl _))
+    (fun X => CostructuredArrow.isoMk (f' := X) (Iso.refl _))
 
 /-- For a functor `F : C ⥤ D` and an object `d : D`, the category of costructured arrows
 `F.obj c ⟶ d` is contravariantly equivalent to the category of structured arrows
@@ -802,13 +813,13 @@ def costructuredArrowOpEquivalence (F : C ⥤ D) (d : D) :
   functor := CostructuredArrow.toStructuredArrow F d
   inverse := (StructuredArrow.toCostructuredArrow' F d).rightOp
   unitIso := NatIso.ofComponents
-    (fun X => (CostructuredArrow.isoMk (Iso.refl _)).op) (by
+    (fun X => by refine Iso.op (CostructuredArrow.isoMk (Iso.refl _) ?_); simp) (by
       rintro ⟨X⟩ ⟨Y⟩ f
       obtain ⟨X, x, rfl⟩ := X.mk_surjective
       obtain ⟨Y, y, rfl⟩ := Y.mk_surjective
       exact Quiver.Hom.unop_inj (by ext; apply Quiver.Hom.op_inj (by simp)))
   counitIso := NatIso.ofComponents
-      (fun X => StructuredArrow.isoMk (Iso.refl _))
+      (fun X => StructuredArrow.isoMk (f' := X) (Iso.refl _))
 
 section Pre
 
@@ -934,8 +945,14 @@ def StructuredArrow.prodEquivalence :
     StructuredArrow (S, S') (T.prod T') ≌ StructuredArrow S T × StructuredArrow S' T' where
   functor := StructuredArrow.prodFunctor S S' T T'
   inverse := StructuredArrow.prodInverse S S' T T'
-  unitIso := NatIso.ofComponents (fun f => Iso.refl _) (by simp)
-  counitIso := NatIso.ofComponents (fun f => Iso.refl _) (by intros; ext; all_goals simp)
+  unitIso := NatIso.ofComponents
+    (fun f => by refine StructuredArrow.isoMk (Iso.refl _) ?_; simp) (by intros; ext <;> simp)
+  counitIso := NatIso.ofComponents
+    (fun f => by
+      refine Iso.prod (StructuredArrow.isoMk (Iso.refl _) ?_)
+        (StructuredArrow.isoMk (Iso.refl _) ?_)
+      all_goals simp)
+    (by intros; ext <;> simp)
 
 end
 
@@ -976,8 +993,14 @@ def CostructuredArrow.prodEquivalence :
     CostructuredArrow (S.prod S') (T, T') ≌ CostructuredArrow S T × CostructuredArrow S' T' where
   functor := CostructuredArrow.prodFunctor S S' T T'
   inverse := CostructuredArrow.prodInverse S S' T T'
-  unitIso := NatIso.ofComponents (fun f => Iso.refl _) (by simp)
-  counitIso := NatIso.ofComponents (fun f => Iso.refl _) (by intros; ext; all_goals simp)
+  unitIso := NatIso.ofComponents
+    (fun f => by refine CostructuredArrow.isoMk (Iso.refl _) ?_; simp) (by intros; ext <;> simp)
+  counitIso := NatIso.ofComponents
+    (fun f => by
+      refine Iso.prod (CostructuredArrow.isoMk (Iso.refl _) ?_)
+        (CostructuredArrow.isoMk (Iso.refl _) ?_)
+      all_goals simp)
+    (by intros; ext <;> simp)
 
 end
 

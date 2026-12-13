@@ -691,13 +691,13 @@ protected def Over.homMk {A B : P.Over Q X} (f : A.left ⟶ B.left)
 @[simps! hom_left inv_left]
 protected def Over.isoMk [Q.RespectsIso] {A B : P.Over Q X} (f : A.left ≅ B.left)
     (w : f.hom ≫ B.hom = A.hom := by cat_disch) : A ≅ B :=
-  Comma.isoMk f (Discrete.eqToIso' rfl)
+  Comma.isoMk f (Discrete.eqToIso' (Subsingleton.elim _ _))
 
 @[ext]
 lemma Over.Hom.ext {A B : P.Over Q X} {f g : A ⟶ B} (h : f.left = g.left) : f = g := by
   ext
   · exact h
-  · simp
+  · exact Discrete.hom_eq
 
 @[reassoc]
 lemma Over.w {A B : P.Over Q X} (f : A ⟶ B) :
@@ -777,12 +777,12 @@ protected def Under.homMk {A B : P.Under Q X} (f : A.right ⟶ B.right)
 @[simps! hom_right inv_right]
 protected def Under.isoMk [Q.RespectsIso] {A B : P.Under Q X} (f : A.right ≅ B.right)
     (w : A.hom ≫ f.hom = B.hom := by cat_disch) : A ≅ B :=
-  Comma.isoMk (Discrete.eqToIso' rfl) f
+  Comma.isoMk (Discrete.eqToIso' (Subsingleton.elim _ _)) f
 
 @[ext]
 lemma Under.Hom.ext {A B : P.Under Q X} {f g : A ⟶ B} (h : f.right = g.right) : f = g := by
   ext
-  · simp
+  · exact Discrete.hom_eq
   · exact h
 
 @[reassoc]
@@ -829,7 +829,9 @@ variable {P Q F X} in
 @[ext]
 lemma CostructuredArrow.Hom.ext {A B : P.CostructuredArrow Q F X} {f g : A ⟶ B}
     (h : f.left = g.left) : f = g := by
-  ext <;> simp [h]
+  ext
+  · exact h
+  · exact Discrete.hom_eq
 
 variable {P Q F X} in
 /-- Construct an isomorphism in `P.CostructuredArrow Q F X` by giving the isomorphism

@@ -398,6 +398,8 @@ def grothendieckTypeToCatFunctor : Grothendieck (G ⋙ typeToCat) ⥤ G.Elements
 def grothendieckTypeToCatInverse : G.Elements ⥤ Grothendieck (G ⋙ typeToCat) where
   obj X := ⟨X.obj, ⟨X.val⟩⟩
   map f := ⟨f.hom, ⟨f.map_val⟩⟩
+  map_id _ := Grothendieck.ext _ _ rfl Discrete.hom_eq
+  map_comp _ _ := Grothendieck.ext _ _ rfl Discrete.hom_eq
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The Grothendieck construction applied to a functor to `Type`
@@ -408,8 +410,9 @@ is the same as the 'category of elements' construction.
 def grothendieckTypeToCat : Grothendieck (G ⋙ typeToCat) ≌ G.Elements where
   functor := grothendieckTypeToCatFunctor G
   inverse := grothendieckTypeToCatInverse G
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun _ => Iso.refl _)
+    fun _ => Grothendieck.ext _ _ (by simp) Discrete.hom_eq
+  counitIso := NatIso.ofComponents (fun _ => Iso.refl _)
 
 section Pre
 

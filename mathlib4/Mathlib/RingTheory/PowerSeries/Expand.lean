@@ -39,7 +39,8 @@ noncomputable def expand : PowerSeries R →ₐ[R] PowerSeries R :=
   MvPowerSeries.expand p hp
 
 theorem expand_apply (f : PowerSeries R) : expand p hp f = subst (X ^ p) f := by
-  simp [expand, MvPowerSeries.expand, subst, X]
+  simp only [expand, MvPowerSeries.expand, subst, X, MvPowerSeries.coe_substAlgHom]
+  congr; funext ⟨⟩; rfl
 
 theorem expand_C (r : R) : expand p hp (C r : PowerSeries R) = C r := by
   conv_lhs => rw [← mul_one (C r), ← smul_eq_C_mul, expand, AlgHom.map_smul_of_tower,
@@ -58,8 +59,8 @@ theorem expand_smul (a : R) (φ : PowerSeries R) :
     expand p hp (a • φ) = a • φ.expand p hp := AlgHom.map_smul_of_tower _ _ _
 
 @[simp]
-theorem expand_X : expand p hp (X (R := R)) = X ^ p :=
-  substAlgHom_X (HasSubst.X_pow hp)
+theorem expand_X : expand p hp (X (R := R)) = X ^ p := by
+  rw [expand_apply, subst_X (HasSubst.X_pow hp)]
 
 @[simp]
 theorem expand_monomial (d : ℕ) (r : R) :

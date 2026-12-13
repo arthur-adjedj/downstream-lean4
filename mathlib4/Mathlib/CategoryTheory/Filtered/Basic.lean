@@ -155,10 +155,15 @@ example (α : Type u) [SemilatticeSup α] [OrderBot α] : IsFiltered α := by in
 
 example (α : Type u) [SemilatticeSup α] [OrderTop α] : IsFiltered α := by infer_instance
 
-@[to_dual]
 instance : IsFiltered (Discrete PUnit) where
-  cocone_objs X Y := ⟨⟨PUnit.unit⟩, ⟨by trivial⟩, ⟨by subsingleton⟩, trivial⟩
-  cocone_maps X Y f g := ⟨⟨PUnit.unit⟩, ⟨by trivial⟩, by subsingleton⟩
+  cocone_objs X Y := ⟨⟨PUnit.unit⟩, ⟨Subsingleton.elim _ _⟩, ⟨by subsingleton⟩, trivial⟩
+  cocone_maps X Y f g := ⟨⟨PUnit.unit⟩, ⟨Subsingleton.elim _ _⟩, by subsingleton⟩
+
+instance : IsCofiltered (Discrete PUnit) where
+  cone_objs X Y := ⟨⟨PUnit.unit⟩, ⟨Subsingleton.elim _ _⟩, ⟨by subsingleton⟩, trivial⟩
+  cone_maps X Y f g := ⟨⟨PUnit.unit⟩, ⟨Subsingleton.elim _ _⟩, by subsingleton⟩
+
+attribute [to_dual existing] instIsFilteredDiscretePUnit
 
 namespace IsFiltered
 

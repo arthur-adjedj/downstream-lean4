@@ -292,7 +292,8 @@ noncomputable def rightKanExtensionCounit : L ⋙ rightKanExtension L F ⟶ F :=
   (⊤_ _ : RightExtension L F).hom
 
 instance : (L.rightKanExtension F).IsRightKanExtension (L.rightKanExtensionCounit F) where
-  nonempty_isUniversal := ⟨terminalIsTerminal⟩
+  nonempty_isUniversal :=
+    ⟨IsTerminal.ofIso terminalIsTerminal (eqToIso (CostructuredArrow.eq_mk _))⟩
 
 @[ext]
 lemma rightKanExtension_hom_ext {G : D ⥤ H} (γ₁ γ₂ : G ⟶ rightKanExtension L F)
@@ -315,7 +316,8 @@ noncomputable def leftKanExtensionUnit : F ⟶ L ⋙ leftKanExtension L F :=
   (⊥_ _ : LeftExtension L F).hom
 
 instance : (L.leftKanExtension F).IsLeftKanExtension (L.leftKanExtensionUnit F) where
-  nonempty_isUniversal := ⟨initialIsInitial⟩
+  nonempty_isUniversal :=
+    ⟨IsInitial.ofIso initialIsInitial (eqToIso (StructuredArrow.eq_mk _))⟩
 
 @[ext]
 lemma leftKanExtension_hom_ext {G : D ⥤ H} (γ₁ γ₂ : leftKanExtension L F ⟶ G)

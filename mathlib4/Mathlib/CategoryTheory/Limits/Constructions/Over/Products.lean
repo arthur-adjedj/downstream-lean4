@@ -177,8 +177,10 @@ section BinaryProduct
 variable {X : C} {Y Z : Over X}
 
 lemma isPullback_of_binaryFan_isLimit (c : BinaryFan Y Z) (hc : IsLimit c) :
-    IsPullback c.fst.left c.snd.left Y.hom Z.hom :=
-  ⟨by simp, ⟨hc.pullbackConeEquivBinaryFanInverse⟩⟩
+    IsPullback c.fst.left c.snd.left Y.hom Z.hom := by
+  obtain ⟨_, _, rfl⟩ := Y.mk_surjective
+  obtain ⟨_, _, rfl⟩ := Z.mk_surjective
+  exact ⟨⟨(Over.w c.fst).trans (Over.w c.snd).symm⟩, ⟨hc.pullbackConeEquivBinaryFanInverse⟩⟩
 
 variable (Y Z) [HasPullback Y.hom Z.hom] [HasBinaryProduct Y Z]
 

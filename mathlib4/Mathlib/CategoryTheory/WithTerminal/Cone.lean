@@ -117,7 +117,7 @@ and we can recover the structure morphism as `π.app X : t ⟶ X`. -/
 def coneEquiv : Cone K ≌ Cone (liftFromOver.obj K) where
   functor := coneLift
   inverse := coneBack
-  unitIso := .refl _
+  unitIso := NatIso.ofComponents fun t ↦ Cone.ext <| by refine Over.isoMk (.refl _) ?_; simp
   counitIso := NatIso.ofComponents fun t ↦ Cone.ext <| .refl _
 
 @[simp]
@@ -235,7 +235,7 @@ and we can recover the structure morphism as `ι.app X : X ⟶ t`. -/
 def coconeEquiv : Cocone K ≌ Cocone (liftFromUnder.obj K) where
   functor := coconeLift
   inverse := coconeBack
-  unitIso := .refl _
+  unitIso := NatIso.ofComponents fun t ↦ Cocone.ext <| by refine Under.isoMk (.refl _) ?_; simp
   counitIso := NatIso.ofComponents fun t ↦ Cocone.ext <| .refl _
 
 @[simp]

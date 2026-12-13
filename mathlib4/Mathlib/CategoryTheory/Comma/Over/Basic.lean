@@ -94,7 +94,7 @@ theorem OverMorphism.ext {X : T} {U V : Over X} {f g : U ⟶ V} (h : f.left = g.
   CostructuredArrow.ext f g h
 
 @[to_dual (attr := simp)]
-theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := by simp only
+theorem over_right (U : Over X) : U.right = ⟨⟨⟩⟩ := Subsingleton.elim _ _
 
 @[to_dual (attr := simp)]
 theorem id_left (U : Over X) : Hom.left (𝟙 U) = 𝟙 U.left :=
@@ -144,7 +144,7 @@ attribute [to_dual existing] homMk_left
 @[to_dual (attr := simp)]
 lemma homMk_eta {U V : Over X} (f : U ⟶ V) (h) :
     homMk f.left h = f :=
-  rfl
+  OverMorphism.ext rfl
 
 /-- This is useful when `homMk (· ≫ ·)` appears under `Functor.map` or a natural equivalence. -/
 @[to_dual
@@ -192,13 +192,13 @@ lemma inv_left_hom_left {f g : Over X} (e : f ≅ g) :
 
 @[to_dual]
 lemma forall_iff (P : Over X → Prop) :
-    (∀ Y, P Y) ↔ (∀ (Y) (f : Y ⟶ X), P (.mk f)) := by
-  aesop
+    (∀ Y, P Y) ↔ (∀ (Y) (f : Y ⟶ X), P (.mk f)) :=
+  ⟨fun h _ _ => h _, fun h Y => by obtain ⟨_, f, rfl⟩ := Y.mk_surjective; exact h _ f⟩
 
 @[to_dual]
 lemma mk_surjective {S : T} (X : Over S) :
     ∃ (Y : T) (f : Y ⟶ S), Over.mk f = X :=
-  ⟨_, X.hom, rfl⟩
+  ⟨_, X.hom, (CostructuredArrow.eq_mk X).symm⟩
 
 @[to_dual]
 lemma homMk_surjective
@@ -440,7 +440,7 @@ def iteratedSliceBackward : Over f.left ⥤ Over f where
 
 theorem iteratedSliceBackward_forget (f : Over X) :
     iteratedSliceBackward f ⋙ Over.forget f = Over.map f.hom :=
-  rfl
+  Functor.ext (fun g => CostructuredArrow.obj_ext _ _ rfl (by simp)) (fun _ _ _ => by ext; simp)
 
 /-- Given f : Y ⟶ X, we have an equivalence between (T/X)/f and T/Y -/
 @[simps, implicit_reducible]
@@ -728,9 +728,11 @@ def costructuredArrowToOverEquivalence (F : D ⥤ T) {X : T} (Y : Over X) :
   functor := costructuredArrowToOverEquivalence.functor F Y
   inverse := costructuredArrowToOverEquivalence.inverse F Y
   unitIso :=
-    NatIso.ofComponents (fun f ↦
-      CostructuredArrow.isoMk (CostructuredArrow.isoMk (Iso.refl _)))
-  counitIso := Iso.refl _
+    NatIso.ofComponents (fun f ↦ by
+      refine CostructuredArrow.isoMk (CostructuredArrow.isoMk (Iso.refl _) ?_) ?_
+      · simp
+      · ext; simp)
+  counitIso := NatIso.ofComponents (fun _ ↦ by refine CostructuredArrow.isoMk (Iso.refl _) ?_; simp)
 
 end CostructuredArrow
 
@@ -814,8 +816,12 @@ def ofStructuredArrowProjEquivalence (F : D ⥤ T) (Y : T) (X : D) :
     StructuredArrow X (StructuredArrow.proj Y F) ≌ StructuredArrow Y (Under.forget X ⋙ F) where
   functor := ofStructuredArrowProjEquivalence.functor F Y X
   inverse := ofStructuredArrowProjEquivalence.inverse F Y X
-  unitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by simp)
-  counitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by cat_disch)
+  unitIso := NatIso.ofComponents
+    (fun _ => by refine StructuredArrow.isoMk (StructuredArrow.isoMk (Iso.refl _) ?_) ?_ <;> simp)
+    (by intros; ext; exact (Category.comp_id _).trans (Category.id_comp _).symm)
+  counitIso := NatIso.ofComponents
+    (fun _ => by refine StructuredArrow.isoMk (Under.isoMk (Iso.refl _) ?_) ?_ <;> simp)
+    (by intros; ext; exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
 /-- The canonical functor from the structured arrow category on the diagonal functor
 `T ⥤ T × T` to the structured arrow category on `Under.forget`. -/
@@ -844,9 +850,14 @@ def ofDiagEquivalence (X : T × T) :
     StructuredArrow X (Functor.diag _) ≌ StructuredArrow X.2 (Under.forget X.1) where
   functor := ofDiagEquivalence.functor X
   inverse := ofDiagEquivalence.inverse X
-  unitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by simp)
-  counitIso := NatIso.ofComponents (fun _ => Iso.refl _) (by cat_disch)
+  unitIso := NatIso.ofComponents
+    (fun _ => by refine StructuredArrow.isoMk (Iso.refl _) ?_; simp)
+    (by intros; ext; exact (Category.comp_id _).trans (Category.id_comp _).symm)
+  counitIso := NatIso.ofComponents
+    (fun _ => by refine StructuredArrow.isoMk (Under.isoMk (Iso.refl _) ?_) ?_ <;> simp)
+    (by intros; ext; exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
+set_option linter.translate.warnInvalid false in
 /-- A version of `StructuredArrow.ofDiagEquivalence` with the roles of the first and second
 projection swapped. -/
 @[to_dual (attr := simps!, implicit_reducible) ofDiagEquivalence'
@@ -889,8 +900,11 @@ def ofCommaFstEquivalence (c : C) :
     StructuredArrow c (Comma.fst F G) ≌ Comma (Under.forget c ⋙ F) G where
   functor := ofCommaFstEquivalenceFunctor F G c
   inverse := ofCommaFstEquivalenceInverse F G c
-  unitIso := NatIso.ofComponents (fun _ => Iso.refl _)
-  counitIso := NatIso.ofComponents (fun _ => Iso.refl _)
+  unitIso := NatIso.ofComponents (fun _ => by refine StructuredArrow.isoMk (Iso.refl _) ?_; simp)
+    (by intros; ext <;> simp)
+  counitIso := NatIso.ofComponents
+    (fun _ => by refine Comma.isoMk (Under.isoMk (Iso.refl _) ?_) (Iso.refl _) ?_ <;> simp)
+    (by intros; ext <;> simp)
 
 @[deprecated (since := "2026-11-27")]
 alias ofCommaSndEquivalenceFunctor := ofCommaFstEquivalenceFunctor
@@ -916,8 +930,9 @@ def Over.opEquivOpUnder : Over (op X) ≌ (Under X)ᵒᵖ where
   functor.map {Z Y} f := ⟨Under.homMk (f.left.unop) (by dsimp; rw [← unop_comp, Over.w])⟩
   inverse.obj Y := Over.mk (Y.unop.hom.op)
   inverse.map {Z Y} f := Over.homMk f.unop.right.op <| by dsimp; rw [← Under.w f.unop, op_comp]
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := NatIso.ofComponents (fun _ => by refine Over.isoMk (Iso.refl _) ?_; simp)
+  counitIso := NatIso.ofComponents (fun _ => by refine Iso.op (Under.isoMk (Iso.refl _) ?_); simp)
+    fun _ => Quiver.Hom.unop_inj (by ext; simp)
 
 end Opposite
 

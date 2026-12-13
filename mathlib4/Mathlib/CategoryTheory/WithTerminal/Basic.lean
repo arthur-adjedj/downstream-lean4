@@ -114,6 +114,11 @@ def down {X Y : C} (f : of X ⟶ of Y) : X ⟶ Y := f
 @[to_dual (attr := aesop safe destruct (rule_sets := [CategoryTheory])) false_of_to_star]
 lemma false_of_from_star {X : C} (f : star ⟶ of X) : False := (f : PEmpty).elim
 
+/-- Morphisms into `star` are unique. -/
+@[to_dual (attr := aesop safe apply (rule_sets := [CategoryTheory])) hom_from_star_ext]
+lemma hom_to_star_ext {X : WithTerminal C} (f g : X ⟶ star) : f = g := by
+  cases X <;> exact PUnit.ext _ _
+
 /-- The inclusion from `C` into `WithTerminal C`. -/
 @[to_dual (attr := implicit_reducible) /-- The inclusion of `C` into `WithInitial C`. -/]
 def incl : C ⥤ WithTerminal C where
@@ -147,7 +152,8 @@ def map {D : Type*} [Category* D] (F : C ⥤ D) : WithTerminal C ⥤ WithTermina
 def mapId (C : Type*) [Category* C] : map (𝟭 C) ≅ 𝟭 (WithTerminal C) :=
   NatIso.ofComponents (fun X => match X with
     | of _ => Iso.refl _
-    | star => Iso.refl _) (by cat_disch)
+    | star => Iso.refl _)
+    (by rintro (_ | _) (_ | _) f <;> first | exact PUnit.ext _ _ | cat_disch)
 
 /-- A natural isomorphism between the functor `map (F ⋙ G) ` and `map F ⋙ map G `. -/
 @[to_dual (attr := simps!)
@@ -481,7 +487,7 @@ private def widePullbackShapeEquivMap {J : Type*} (x y : WidePullbackShape J) :
   | some x, some y => Subsingleton.allEq _ _
   | none, some y => by cases f
   | some x, none
-  | none, none => rfl
+  | none, none => PUnit.ext _ _
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in

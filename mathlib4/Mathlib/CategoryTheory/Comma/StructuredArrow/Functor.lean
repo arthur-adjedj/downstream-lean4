@@ -96,7 +96,10 @@ the comma category `Comma L R`. -/
 def grothendieckPrecompFunctorEquivalence : Grothendieck (R ⋙ functor L) ≌ Comma L R where
   functor := grothendieckPrecompFunctorToComma _ _
   inverse := commaToGrothendieckPrecompFunctor _ _
-  unitIso := NatIso.ofComponents (fun _ => Iso.refl _)
+  unitIso := NatIso.ofComponents
+    (fun _ => Grothendieck.isoMk (Iso.refl _) (by refine isoMk (Iso.refl _) ?_; simp))
+    (fun _ => Grothendieck.ext _ _ (by simp [Grothendieck.isoMk])
+      (by apply CostructuredArrow.hom_ext; simp [Grothendieck.isoMk]))
   counitIso := NatIso.ofComponents (fun _ => Iso.refl _)
 
 /-- The functor projecting out the domain of arrows from the Grothendieck construction on

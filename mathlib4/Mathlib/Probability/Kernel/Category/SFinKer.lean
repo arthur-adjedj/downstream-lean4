@@ -100,7 +100,7 @@ instance : MonoidalCategory SFinKer.{u} where
     · ext : 1; dsimp
       rw [Kernel.id_map hf₁, Kernel.deterministic_comp_eq_map hf₁, Kernel.id_map hf₂,
         Kernel.deterministic_map hf₂ hf₁]
-      ext : 1
+      ext ⟨⟨⟩, _⟩ : 1
       simp [Kernel.deterministic_apply, Kernel.id_apply, f₁]
     · ext : 1; dsimp
       rw [Kernel.id_map hf₂, Kernel.deterministic_comp_eq_map hf₂, Kernel.id_map hf₁,
@@ -116,7 +116,7 @@ instance : MonoidalCategory SFinKer.{u} where
     · ext : 1; dsimp
       rw [Kernel.id_map hf₁, Kernel.deterministic_comp_eq_map hf₁, Kernel.id_map hf₂,
         Kernel.deterministic_map hf₂ hf₁]
-      ext : 1
+      ext ⟨_, ⟨⟩⟩ : 1
       simp [Kernel.deterministic_apply, Kernel.id_apply, f₁]
     · ext : 1; dsimp
       rw [Kernel.id_map hf₂, Kernel.deterministic_comp_eq_map hf₂, Kernel.id_map hf₁,
@@ -226,6 +226,8 @@ instance {X : SFinKer} : ComonObj X where
     rfl
 
 instance : CopyDiscardCategory SFinKer.{u} where
+  discard_unit := by
+    ext : 1; dsimp; ext ⟨⟩ : 1; simp [Kernel.discard_apply, Kernel.id_apply]
   isCommComonObj X := ⟨by ext : 1; dsimp; exact Kernel.swap_copy⟩
   copy_tensor X Y := by
     ext : 1; dsimp [MonoidalCategory.tensorμ]
@@ -242,7 +244,7 @@ instance : CopyDiscardCategory SFinKer.{u} where
     simp [Kernel.discard_apply]
   copy_unit := by
     ext : 1; dsimp
-    ext
+    ext ⟨⟩
     rw [Kernel.id_map (by fun_prop)]
     simp [Kernel.copy_apply, Kernel.deterministic_apply]
 

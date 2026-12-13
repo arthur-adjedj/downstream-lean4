@@ -309,6 +309,10 @@ set_option backward.defeqAttrib.useBackward true in
 instance (A : CommMon C) : (commMonToLaxBraidedObj A).LaxMonoidal where
   ε := η[A.X]
   «μ» _ _ := μ[A.X]
+  μ_natural_left _ _ := by simp [commMonToLaxBraidedObj]
+  μ_natural_right _ _ := by simp [commMonToLaxBraidedObj]
+  left_unitality _ := by simp [commMonToLaxBraidedObj]
+  right_unitality _ := by simp [commMonToLaxBraidedObj]
 
 open Functor.LaxMonoidal
 
@@ -333,8 +337,10 @@ def commMonToLaxBraided : CommMon C ⥤ LaxBraidedFunctor (Discrete PUnit.{u}) C
   obj A := LaxBraidedFunctor.of (commMonToLaxBraidedObj A)
   map f :=
     { hom :=
-      { hom := { app _ := f.hom.hom }
-        isMonoidal := { } } }
+      { hom := { app _ := f.hom.hom, naturality _ _ _ := by simp [commMonToLaxBraidedObj] }
+        isMonoidal :=
+          { unit := show η[_] ≫ f.hom.hom = η[_] by simp
+            tensor _ _ := by simp } } }
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -344,8 +350,12 @@ def unitIso :
     𝟭 (LaxBraidedFunctor (Discrete PUnit.{u}) C) ≅
         laxBraidedToCommMon C ⋙ commMonToLaxBraided C :=
   NatIso.ofComponents
-    (fun F ↦ LaxBraidedFunctor.isoOfComponents (fun _ ↦ F.mapIso (eqToIso (by ext))))
-    (fun f ↦ by ext ⟨⟨⟩⟩; dsimp; simp)
+    (fun F ↦ LaxBraidedFunctor.isoOfComponents (fun _ ↦ F.mapIso (eqToIso (Subsingleton.elim _ _)))
+      (by
+        rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ f
+        obtain rfl : f = 𝟙 _ := Discrete.hom_eq
+        simp [commMonToLaxBraidedObj]))
+    (fun f ↦ by ext ⟨⟨⟩⟩; dsimp; simp; rfl)
 
 @[simp]
 theorem counitIso_aux_one (A : CommMon C) :
