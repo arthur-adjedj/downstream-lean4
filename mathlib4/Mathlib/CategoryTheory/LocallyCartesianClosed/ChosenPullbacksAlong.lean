@@ -365,7 +365,7 @@ theorem pullbackIsoOverPullback_inv_app_comp_fst (T : Over X) :
       pullback.fst _ _ := by
   simp [← pullbackIsoOverPullback_hom_app_comp_fst, ← Over.comp_left_assoc]
 
-@[reassoc (attr := simp)]
+@[reassoc]
 theorem pullbackIsoOverPullback_inv_app_comp_snd (T : Over X) :
     ((pullbackIsoOverPullback g).inv.app T).left ≫ ((pullback g).obj T).hom =
       pullback.snd _ _ :=

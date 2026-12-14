@@ -290,6 +290,9 @@ variable [HasBinaryCoproducts C]
 @[simps! obj_left obj_hom]
 def costar : C ⥤ Under X := Monad.free _ ⋙ algebraToUnder X
 
+-- provable by `simp` from `Under.under_left`, but no longer by `rfl` (no eta for `PUnit`)
+attribute [nolint simpNF] costar_obj_left
+
 /--
 The functor `Under.forget X : Under X ⥤ C` has a left adjoint given by `costar X`.
 

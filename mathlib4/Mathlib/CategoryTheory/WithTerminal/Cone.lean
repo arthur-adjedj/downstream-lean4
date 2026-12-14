@@ -120,6 +120,9 @@ def coneEquiv : Cone K ≌ Cone (liftFromOver.obj K) where
   unitIso := NatIso.ofComponents fun t ↦ Cone.ext <| by refine Over.isoMk (.refl _) ?_; simp
   counitIso := NatIso.ofComponents fun t ↦ Cone.ext <| .refl _
 
+-- provable by `simp` from `Over.over_right`, but no longer by `rfl` (no eta for `PUnit`)
+attribute [nolint simpNF] coneEquiv_inverse_obj_pt_right_as
+
 @[simp]
 lemma coneEquiv_functor_obj_π_app_star : (coneEquiv.functor.obj t).π.app star = t.pt.hom := rfl
 
@@ -237,6 +240,9 @@ def coconeEquiv : Cocone K ≌ Cocone (liftFromUnder.obj K) where
   inverse := coconeBack
   unitIso := NatIso.ofComponents fun t ↦ Cocone.ext <| by refine Under.isoMk (.refl _) ?_; simp
   counitIso := NatIso.ofComponents fun t ↦ Cocone.ext <| .refl _
+
+-- provable by `simp` from `Under.under_left`, but no longer by `rfl` (no eta for `PUnit`)
+attribute [nolint simpNF] coconeEquiv_inverse_obj_pt_left_as
 
 @[simp]
 lemma coconeEquiv_functor_obj_ι_app_star : (coconeEquiv.functor.obj t).ι.app star = t.pt.hom := rfl

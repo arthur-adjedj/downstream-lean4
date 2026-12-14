@@ -51,6 +51,9 @@ def overEquivalence : Over U ≌ Opens ↥U where
     apply leOfHom V.hom)))
   counitIso := NatIso.ofComponents (fun V ↦ eqToIso (by aesop))
 
+-- provable by `simp` from `Over.over_right`, but no longer by `rfl` (no eta for `PUnit`)
+attribute [nolint simpNF] overEquivalence_inverse_obj_right_as
+
 variable {U} in
 @[simp] lemma mem_overEquivalence_functor_obj {V : Over U} {x : U} :
   x ∈ U.overEquivalence.functor.obj V ↔ x.val ∈ V.left := .rfl

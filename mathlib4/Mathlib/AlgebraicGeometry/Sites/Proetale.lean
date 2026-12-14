@@ -113,6 +113,9 @@ variable {S} in
 protected def mk {X : Scheme.{u}} (f : X ⟶ S) [WeaklyEtale f] : S.ProEt :=
   MorphismProperty.Over.mk _ f ‹_›
 
+-- provable by `simp` from `Over.over_right`, but no longer by `rfl` (no eta for `PUnit`)
+attribute [nolint simpNF] ProEt.mk_right_as
+
 /-- The forgetful functor the pro-étale site of `S` to schemes over `S`. -/
 @[simps!]
 protected def forget : S.ProEt ⥤ Over S :=
